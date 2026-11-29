@@ -63,6 +63,14 @@
       "types": "./dist/types/modal/index.d.ts",
       "import": "./dist/modal.js"
     },
+    "./ground": {
+      "types": "./dist/types/ground/index.d.ts",
+      "import": "./dist/ground.js"
+    },
+    "./ground/cases": {
+      "types": "./dist/types/ground/cases/index.d.ts",
+      "import": "./dist/ground-cases.js"
+    },
     "./causal/engine": {
       "types": "./dist/types/engine/index.d.ts",
       "import": "./dist/engine.js"
@@ -72,7 +80,8 @@
       "import": "./dist/data.js"
     },
     "./causal/style.css": "./dist/style.css",
-    "./modal/style.css": "./dist/modal.css"
+    "./modal/style.css": "./dist/modal.css",
+    "./ground/style.css": "./dist/ground.css"
   },
   "imports": {
     "#case-preload": {
@@ -85,7 +94,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "build": "tsc -b && vite build",
-    "build:lib": "vite build -c vite.lib.config.ts && vite build -c vite.lib.modal.config.ts && tsc -p tsconfig.lib.json && node scripts/fix-dts.mjs dist/types && pnpm check:dist",
+    "build:lib": "vite build -c vite.lib.config.ts && vite build -c vite.lib.modal.config.ts && vite build -c vite.lib.ground.config.ts && tsc -p tsconfig.lib.json && node scripts/fix-dts.mjs dist/types && pnpm check:dist",
     "check:dist": "node scripts/check-size.mjs && node scripts/check-dist-ssr.mjs",
     "lint": "oxlint",
     "preview": "vite preview",

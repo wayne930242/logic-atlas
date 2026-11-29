@@ -19,6 +19,9 @@ export const BUDGETS = {
   './causal/playground': { raw: 420_000, gzip: 133_000 },
   // Set at 0.25.0 from the measured size plus about 10% (102.7 kB raw, 27.8 kB gzip, one file).
   './modal': { raw: 113_000, gzip: 30_600 },
+  // Set from the first ground build plus about 10% (113.8 kB raw, 30.8 kB gzip; the four cases 16.9 kB, 3.7 kB).
+  './ground': { raw: 125_000, gzip: 34_000 },
+  './ground/cases': { raw: 18_600, gzip: 4_100 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -96,6 +99,12 @@ function main() {
   for (const [key, r] of Object.entries(report)) {
     if (key !== './modal' && r.files.some((f) => /(^|[/\\])modal(-chunks[/\\]|\.js$)/.test(f))) failures.push(`${key} statically imports the modal build`)
   }
+  // The ground figures and cases are built apart too (vite.lib.ground.config.ts); the figures never load the cases.
+  const GROUND_BUILD = /(^|[/\\])(ground(-cases)?\.js$|ground-chunks[/\\])/
+  for (const [key, r] of Object.entries(report)) {
+    if (!key.startsWith('./ground') && r.files.some((f) => GROUND_BUILD.test(f))) failures.push(`${key} statically imports the ground build`)
+  }
+  if (report['./ground']?.files.some((f) => /ground-cases\.js$/.test(f))) failures.push('./ground statically imports the ground cases')
   const playground = report['./causal/playground']
   const caseChunks = playground?.files.filter((f) => /[/\\]cases[/\\]/.test(f)) ?? []
   if (caseChunks.length > 0) failures.push(`./causal/playground statically imports case data: ${caseChunks.join(', ')}`)

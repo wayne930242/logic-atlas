@@ -1,6 +1,7 @@
 // Server rendering from the built package, as a host such as Astro runs it under Node: each component
 // entry renders a bundled case by id with the figure in the markup, because `#case-preload` resolves to
-// every case under Node; each modal figure renders an example model passed as a prop. Run after
+// every case under Node; each modal figure renders an example model passed as a prop; each ground figure
+// renders a case from logic-atlas/ground/cases. Run after
 // `pnpm build:lib`: `node scripts/check-dist-ssr.mjs`.
 import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
@@ -34,6 +35,16 @@ checks.push(
   ['logic-atlas/modal', 'SurgeryVsSimilarity', { model: md('md-nixon') }, 'data-agree="false"'],
 )
 
+// The ground figures take bundled cases from logic-atlas/ground/cases.
+const { getGroundCase } = await import('logic-atlas/ground/cases')
+const gc = getGroundCase
+checks.push(
+  ['logic-atlas/ground', 'StructureView', { doc: gc('black-spheres-2mi') }, 'data-individual="castor"'],
+  ['logic-atlas/ground', 'DiscernibilityPanel', { doc: gc('coinciding-spheres'), initialPreset: 'coinciding' }, 'data-verdict="no-ground"'],
+  ['logic-atlas/ground', 'ProposalTable', { rows: [{ doc: gc('eiffel-self'), pair: ['eiffel', 'eiffel'] }, { doc: gc('black-spheres-2mi'), pair: ['castor', 'pollux'] }] }, 'data-verdict="necessitation-conflict"'],
+  ['logic-atlas/ground', 'GroundChecker', { doc: gc('black-spheres-2mi'), initialPreset: 'irr-conditional' }, 'data-rule="claim:weak-distinct"'],
+)
+
 const failures = []
 for (const [entry, name, props, expected] of checks) {
   const mod = await import(entry)
@@ -44,6 +55,9 @@ for (const [entry, name, props, expected] of checks) {
 const modal = await import('logic-atlas/modal')
 const english = renderToString(createElement(modal.LocaleProvider, { locale: 'en' }, createElement(modal.KripkeView, { model: md('md-rain-access') })))
 if (!english.includes('a counterexample')) failures.push('logic-atlas/modal LocaleProvider: markup is not in English')
+const ground = await import('logic-atlas/ground')
+const groundEnglish = renderToString(createElement(ground.LocaleProvider, { locale: 'en' }, createElement(ground.GroundChecker, { doc: gc('black-spheres-2mi') })))
+if (!groundEnglish.includes('partially grounds itself')) failures.push('logic-atlas/ground LocaleProvider: markup is not in English')
 if (failures.length > 0) {
   console.error(`server render check failed:\n  ${failures.join('\n  ')}`)
   process.exit(1)
