@@ -1,0 +1,373 @@
+/*
+ * logic-atlas/ground figures. Built on the shared .ca-root tokens (styles.css): colours come only from
+ * the host's tokens and the --ca-* set; every class here starts with ca-ground-.
+ */
+
+.ca-ground {
+  margin: 0;
+  container-type: inline-size;
+  display: grid;
+  gap: 14px;
+}
+
+.ca-ground-caption {
+  font-size: 13px;
+}
+
+.ca-ground-split {
+  display: grid;
+  gap: 16px;
+}
+
+@container (min-width: 680px) {
+  .ca-ground-split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}
+
+.ca-ground-figure,
+.ca-ground-strip {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.ca-ground-side {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.ca-ground-scroll {
+  overflow-x: auto;
+}
+
+.ca-ground-pair,
+.ca-ground-side > p,
+.ca-ground-result > p {
+  margin: 0;
+}
+
+/* ---- structure ---- */
+
+.ca-ground-structure {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.ca-ground-edge path {
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+}
+
+.ca-ground-edge .ca-ground-head {
+  fill: var(--foreground);
+  stroke: none;
+}
+
+.ca-ground-edge-label rect {
+  fill: var(--background);
+  stroke: var(--ca-guide);
+  stroke-width: 1;
+}
+
+.ca-ground-edge-label text {
+  font-size: 12px;
+  fill: var(--foreground);
+}
+
+.ca-ground-individual {
+  outline: none;
+}
+
+.ca-ground-individual[role="button"] {
+  cursor: pointer;
+}
+
+.ca-ground-disc {
+  fill: var(--background);
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+}
+
+.ca-ground-individual[data-highlight="true"] .ca-ground-disc {
+  fill: var(--ca-amber-fill);
+  stroke: var(--ca-amber);
+  stroke-width: 2.75;
+}
+
+.ca-ground-individual:focus-visible .ca-ground-disc {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.ca-ground-symbol {
+  font-size: 15px;
+  font-style: italic;
+  font-family: "KaTeX_Math", "Times New Roman", serif;
+  fill: var(--foreground);
+}
+
+.ca-ground-name {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--foreground);
+}
+
+.ca-ground-prop text {
+  font-size: 12px;
+  fill: var(--muted-foreground);
+}
+
+.ca-ground-prop rect {
+  fill: none;
+  stroke: var(--ca-guide);
+  stroke-dasharray: 3 2;
+}
+
+/* ---- tables and lines ---- */
+
+.ca-ground-table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ca-ground-table caption {
+  text-align: left;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  padding-bottom: 4px;
+}
+
+.ca-ground-table :where(th, td) {
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ca-ground-table th[scope="row"] {
+  text-align: left;
+}
+
+.ca-ground-table tr[data-differs="true"] th {
+  font-weight: 700;
+}
+
+.ca-ground-matrix td {
+  text-align: left;
+  vertical-align: top;
+}
+
+.ca-ground-yn[data-value="yes"] {
+  color: var(--ca-green);
+  font-weight: 600;
+}
+
+.ca-ground-yn[data-value="no"] {
+  color: var(--muted-foreground);
+}
+
+.ca-ground-kinds {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.ca-ground-kinds > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.ca-ground-kinds dt {
+  min-width: 9em;
+}
+
+.ca-ground-kinds dd {
+  margin: 0;
+}
+
+.ca-ground-verdict {
+  display: inline;
+}
+
+.ca-ground-verdict[data-verdict="explained"] strong,
+.ca-ground-verdict[data-verdict="same-ground"] strong {
+  color: var(--ca-green);
+}
+
+.ca-ground-verdict[data-verdict="no-ground"] strong,
+.ca-ground-verdict[data-verdict="necessitation-conflict"] strong,
+.ca-ground-verdict[data-verdict="trivial"] strong {
+  color: var(--ca-amber-text);
+}
+
+.ca-ground-cell {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  border-radius: 4px;
+}
+
+.ca-ground-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ca-ground-cell[aria-expanded="true"] {
+  background: var(--ca-soft);
+}
+
+.ca-ground-note {
+  font-size: 12px;
+}
+
+/* ---- switches and presets ---- */
+
+.ca-ground-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+
+.ca-ground-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ca-ground-switch-label {
+  color: var(--muted-foreground);
+}
+
+.ca-ground-presets {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.ca-ground-preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ca-ground-preset {
+  font: inherit;
+  font-size: 13px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.ca-ground-preset[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.ca-ground-preset-check {
+  margin: 0;
+}
+
+.ca-ground-preset-check[data-ok="true"] {
+  color: var(--ca-green);
+}
+
+.ca-ground-preset-check[data-ok="false"] {
+  color: var(--ca-amber-text);
+}
+
+/* ---- the derivation ---- */
+
+.ca-ground-result {
+  display: grid;
+  gap: 8px;
+}
+
+.ca-ground-verdict-line {
+  font-size: 15px;
+}
+
+.ca-ground-mark[data-value="no"] {
+  color: var(--ca-amber-text);
+  font-weight: 700;
+}
+
+.ca-ground-mark[data-value="ok"] {
+  color: var(--ca-green);
+  font-weight: 700;
+}
+
+.ca-ground-chain {
+  margin: 0;
+  padding-left: 1.5em;
+  display: grid;
+  gap: 4px;
+}
+
+.ca-ground-chain li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+}
+
+.ca-ground-step {
+  min-width: 18em;
+}
+
+.ca-ground-rule {
+  font-size: 13px;
+}
+
+.ca-ground-factbtn {
+  all: unset;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.ca-ground-factbtn:hover,
+.ca-ground-factbtn:focus-visible {
+  background: var(--ca-soft);
+  outline: 1px solid var(--ca-guide);
+}
+
+.ca-ground-sets ul {
+  margin: 4px 0 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 2px;
+}
+
+.ca-ground-sets li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.ca-ground-sets p {
+  margin: 0;
+}
+
+.ca-ground-partial summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.ca-ground-partial p {
+  margin: 4px 0 0;
+}
