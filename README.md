@@ -72,16 +72,16 @@ There is no root export: choose `logic-atlas/causal`, `logic-atlas/modal` or `lo
 Please cite logic-atlas when using it for research or teaching.
 The citation is also available in [CITATION.cff](CITATION.cff) and the `CiteBlock` component.
 
-> 洪偉（Wei Hung）（2026）。logic-atlas（0.26.0 版）。https://github.com/wayne930242/logic-atlas
+> 洪偉（Wei Hung）（2026）。logic-atlas（0.26.1 版）。https://github.com/wayne930242/logic-atlas
 
-> Hung, W. (2026). logic-atlas (Version 0.26.0) [Software and dataset]. https://github.com/wayne930242/logic-atlas
+> Hung, W. (2026). logic-atlas (Version 0.26.1) [Software and dataset]. https://github.com/wayne930242/logic-atlas
 
 ```bibtex
 @software{hung_causal_atlas_2026,
   author  = {Hung, Wei},
   title   = {logic-atlas},
   year    = {2026},
-  version = {0.26.0},
+  version = {0.26.1},
   url     = {https://github.com/wayne930242/logic-atlas},
   note    = {Code: MIT; data and teaching text: CC BY 4.0}
 }

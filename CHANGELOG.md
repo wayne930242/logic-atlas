@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.26.1
+The ground figures put the structure above the tables until the figure is 1200 px wide (was 680 px). Side by side in an article column, the relation table was squeezed into tall, scrolling rows.
+
 ## 0.26.0
 Identity and grounding: a new entry, `logic-atlas/ground`, with phases 0 and 1 of docs/identity-grounding-figures.md, each figure in zh-TW and en and rendered on the server. `StructureView` draws a case's finite structure; `DiscernibilityPanel` gives one pair's shared properties, property, absolute, relative and weak discernibility with witnesses, the irreflexivity and reflexivity of every relation between them (with `checkRelation`'s counterexample) and the verdicts of the property, weak-discernibility and existence proposals, with a switch for grounding necessitation; `ProposalTable` sets cases against proposals, every cell computed; `GroundChecker` derives the grounds of a target under switchable rules (conjunction, disjunction, existential and unrestricted universal instances, shared grounds of equivalents, transitivity, definition variants, claims) and reports whether some fact partially grounds itself, with the chain as text rows. Case documents (`kind: "ground-case"`) carry presets with expected results, which `checkPresets` checks. See [Identity and grounding figures](docs/components.md#identity-and-grounding-figures).
 A second new entry, `logic-atlas/ground/cases`, ships four cases (CC BY 4.0) with presets that reproduce identity-fundamental and 29.identity: `black-spheres-2mi`, `black-spheres-10m`, `eiffel-self`, `coinciding-spheres`. The figures never import it. The shared finite structure is `src/logic/structure.ts` (domain, names, extensions, automorphisms), on top of `src/logic/relations.ts`.
