@@ -1,0 +1,58 @@
+{
+  "kind": "ground-case",
+  "id": "eiffel-self",
+  "title": { "zh-TW": "艾菲爾鐵塔與自身", "en": "The Eiffel Tower and itself" },
+  "sources": [{ "cite": "shumener2017fundamental", "pages": "1–6" }],
+  "structure": {
+    "individuals": [
+      { "id": "eiffel", "symbol": "e", "label": { "zh-TW": "艾菲爾鐵塔", "en": "the Eiffel Tower" } },
+      { "id": "louvre", "symbol": "l", "label": { "zh-TW": "羅浮宮", "en": "the Louvre" } }
+    ],
+    "properties": [
+      { "id": "Tower", "symbol": "T", "qualitative": true, "label": { "zh-TW": "是塔", "en": "is a tower" }, "holds": ["eiffel"] },
+      { "id": "Museum", "symbol": "M", "qualitative": true, "label": { "zh-TW": "是美術館", "en": "is a museum" }, "holds": ["louvre"] }
+    ],
+    "relations": [
+      {
+        "id": "sameHeight",
+        "symbol": "H",
+        "qualitative": true,
+        "label": { "zh-TW": "與……等高", "en": "as tall as" },
+        "pairs": [
+          ["eiffel", "eiffel"],
+          ["louvre", "louvre"]
+        ]
+      },
+      {
+        "id": "taller",
+        "symbol": "L",
+        "qualitative": true,
+        "label": { "zh-TW": "比……高", "en": "taller than" },
+        "pairs": [["eiffel", "louvre"]]
+      }
+    ]
+  },
+  "presets": [
+    {
+      "id": "self",
+      "label": { "zh-TW": "鐵塔與自身", "en": "The tower and itself" },
+      "query": { "kind": "pair", "pair": ["eiffel", "eiffel"] },
+      "test": { "zh-TW": "兩個方案能否說明鐵塔與自身同一", "en": "Can both proposals explain the tower's self-identity?" },
+      "expect": { "shared": true, "allReflexive": true, "proposals": { "property": "explained", "weak": "explained", "existence": "explained" } }
+    },
+    {
+      "id": "tower-louvre",
+      "label": { "zh-TW": "鐵塔與羅浮宮", "en": "The tower and the Louvre" },
+      "query": { "kind": "pair", "pair": ["eiffel", "louvre"] },
+      "test": { "zh-TW": "兩個方案能否說明鐵塔與羅浮宮相異", "en": "Can both proposals explain that the tower is not the Louvre?" },
+      "expect": {
+        "propertyDiscernible": true,
+        "absolute": true,
+        "relative": true,
+        "weak": true,
+        "irreflexiveWitness": "taller",
+        "proposals": { "property": "explained", "weak": "explained" }
+      }
+    }
+  ]
+}

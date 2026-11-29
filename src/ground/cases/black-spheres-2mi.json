@@ -1,0 +1,137 @@
+{
+  "kind": "ground-case",
+  "id": "black-spheres-2mi",
+  "title": { "zh-TW": "Black 的兩球（相距兩英里）", "en": "Black's two spheres (two miles apart)" },
+  "sources": [{ "cite": "shumener2017fundamental", "pages": "4–8" }],
+  "structure": {
+    "individuals": [
+      { "id": "castor", "symbol": "a", "label": "Castor" },
+      { "id": "pollux", "symbol": "b", "label": "Pollux" }
+    ],
+    "properties": [
+      { "id": "Sphere", "symbol": "S", "qualitative": true, "label": { "zh-TW": "是球", "en": "is a sphere" }, "holds": ["castor", "pollux"] },
+      { "id": "Iron", "symbol": "I", "qualitative": true, "label": { "zh-TW": "鐵製", "en": "iron" }, "holds": ["castor", "pollux"] },
+      {
+        "id": "TwoMilesFromASphere",
+        "symbol": "T",
+        "qualitative": true,
+        "label": { "zh-TW": "距離某個球兩英里", "en": "two miles from a sphere" },
+        "define": "exists y (Sphere(y) & d2(x, y))"
+      },
+      {
+        "id": "TwoMilesFromCastor",
+        "symbol": "C",
+        "qualitative": false,
+        "label": { "zh-TW": "距離 Castor 兩英里", "en": "two miles from Castor" },
+        "define": "d2(x, castor)"
+      }
+    ],
+    "relations": [
+      {
+        "id": "d2",
+        "symbol": "R",
+        "qualitative": true,
+        "label": { "zh-TW": "相距兩英里", "en": "two miles apart" },
+        "pairs": [
+          ["castor", "pollux"],
+          ["pollux", "castor"]
+        ]
+      }
+    ],
+    "haecceities": "available"
+  },
+  "ground": {
+    "claims": [
+      { "id": "weak-distinct", "proposal": "weak", "clause": "distinctness" },
+      { "id": "existence-identity", "proposal": "existence", "clause": "identity" },
+      { "id": "existence-distinct", "proposal": "existence", "clause": "distinctness" }
+    ],
+    "targets": ["castor != pollux", "castor = castor"]
+  },
+  "premises": { "claim:existence-identity": "off", "claim:existence-distinct": "off" },
+  "switches": ["def:Irr", "equivalents", "transitivity", "existence", "claim:weak-distinct", "claim:existence-identity", "claim:existence-distinct"],
+  "presets": [
+    {
+      "id": "shared-qualities",
+      "label": { "zh-TW": "兩球共有一切質性性質", "en": "The spheres share every qualitative property" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "性質方案能否說明兩球相異", "en": "Can the property proposal explain the spheres' distinctness?" },
+      "expect": {
+        "shared": true,
+        "propertyDiscernible": false,
+        "absolute": false,
+        "relative": false,
+        "proposals": { "property": "necessitation-conflict" }
+      }
+    },
+    {
+      "id": "haecceity",
+      "label": { "zh-TW": "把「與 Castor 同一」算成性質", "en": "Count “being identical to Castor” as a property" },
+      "premises": { "scope": "all" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "以此性區分兩球是否流於瑣碎", "en": "Is telling the spheres apart by a haecceity trivial?" },
+      "expect": { "propertyDiscernible": false, "proposals": { "property": "trivial" } }
+    },
+    {
+      "id": "weak",
+      "label": { "zh-TW": "從性質到關係：相距兩英里", "en": "From properties to relations: two miles apart" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "弱可分辨性方案能否說明兩球相異", "en": "Can the weak-discernibility proposal explain the spheres' distinctness?" },
+      "expect": { "weak": true, "irreflexiveWitness": "d2", "allReflexive": false, "proposals": { "weak": "explained" } }
+    },
+    {
+      "id": "irr-conditional",
+      "label": { "zh-TW": "第 1–4 步：以條件句定義非自反性", "en": "Steps 1–4: irreflexivity as a conditional" },
+      "premises": { "def:Irr": "conditional", "equivalents": "on" },
+      "query": { "kind": "cycle", "target": "castor != pollux" },
+      "test": { "zh-TW": "相異事實是否部分立基自身", "en": "Does the distinctness fact partially ground itself?" },
+      "expect": {
+        "selfGround": true,
+        "selfGroundFact": "castor != pollux",
+        "chainRules": ["disjunction", "equivalents", "universal", "claim:weak-distinct"]
+      }
+    },
+    {
+      "id": "no-equivalents",
+      "label": { "zh-TW": "不承認等值式共享立基", "en": "Equivalents do not share grounds" },
+      "premises": { "def:Irr": "conditional", "equivalents": "off" },
+      "query": { "kind": "cycle", "target": "castor != pollux" },
+      "test": { "zh-TW": "相異事實是否部分立基自身", "en": "Does the distinctness fact partially ground itself?" },
+      "expect": { "selfGround": false }
+    },
+    {
+      "id": "irr-negation",
+      "label": { "zh-TW": "改用 ∀x¬Rxx", "en": "Use ∀x¬Rxx instead" },
+      "premises": { "def:Irr": "negation", "equivalents": "on" },
+      "query": { "kind": "cycle", "target": "castor != pollux" },
+      "test": { "zh-TW": "相異事實是否部分立基自身", "en": "Does the distinctness fact partially ground itself?" },
+      "expect": { "selfGround": false, "partial": ["d2(castor, pollux)", "~d2(castor, castor)"], "notPartial": ["castor != pollux"] }
+    },
+    {
+      "id": "existence-quantified",
+      "label": { "zh-TW": "存在方案：把存在讀成 ∃y(y=a)", "en": "Existence proposal: existence as ∃y(y = a)" },
+      "premises": {
+        "claim:weak-distinct": "off",
+        "claim:existence-identity": "on",
+        "claim:existence-distinct": "on",
+        "existence": "quantified"
+      },
+      "query": { "kind": "cycle", "target": "castor = castor" },
+      "test": { "zh-TW": "自我同一是否部分立基自身", "en": "Does self-identity partially ground itself?" },
+      "expect": { "selfGround": true, "selfGroundFact": "castor = castor", "chainRules": ["existential", "claim:existence-identity"] }
+    },
+    {
+      "id": "existence-predicate",
+      "label": { "zh-TW": "存在方案：把存在當成性質 E", "en": "Existence proposal: existence as a predicate E" },
+      "premises": {
+        "claim:weak-distinct": "off",
+        "claim:existence-identity": "on",
+        "claim:existence-distinct": "on",
+        "existence": "predicate"
+      },
+      "query": { "kind": "grounds", "target": "castor != pollux" },
+      "test": { "zh-TW": "相異事實是否以兩項存在事實為完整立基", "en": "Is distinctness fully grounded in the two existence facts?" },
+      "expect": { "selfGround": false, "fullGrounds": [["E(castor)", "E(pollux)"]] }
+    }
+  ]
+}

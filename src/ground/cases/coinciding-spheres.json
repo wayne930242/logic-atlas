@@ -1,0 +1,53 @@
+{
+  "kind": "ground-case",
+  "id": "coinciding-spheres",
+  "title": { "zh-TW": "重合的兩球", "en": "Two coinciding spheres" },
+  "sources": [{ "cite": "shumener2017fundamental", "pages": "6–7" }],
+  "structure": {
+    "individuals": [
+      { "id": "castor", "symbol": "a", "label": "Castor" },
+      { "id": "pollux", "symbol": "b", "label": "Pollux" }
+    ],
+    "properties": [
+      { "id": "Sphere", "symbol": "S", "qualitative": true, "label": { "zh-TW": "是球", "en": "is a sphere" }, "holds": ["castor", "pollux"] },
+      { "id": "Iron", "symbol": "I", "qualitative": true, "label": { "zh-TW": "鐵製", "en": "iron" }, "holds": ["castor", "pollux"] }
+    ],
+    "relations": [
+      {
+        "id": "d0",
+        "symbol": "R",
+        "qualitative": true,
+        "label": { "zh-TW": "相距 0", "en": "zero distance apart" },
+        "pairs": [
+          ["castor", "castor"],
+          ["castor", "pollux"],
+          ["pollux", "castor"],
+          ["pollux", "pollux"]
+        ]
+      }
+    ]
+  },
+  "presets": [
+    {
+      "id": "coinciding",
+      "label": { "zh-TW": "兩球重合", "en": "The spheres coincide" },
+      "premises": { "necessitation": "off" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "弱可分辨性方案與存在方案能否說明兩球相異", "en": "Can the weak-discernibility and existence proposals explain the spheres' distinctness?" },
+      "expect": {
+        "shared": true,
+        "weak": false,
+        "irreflexiveWitness": null,
+        "proposals": { "weak": "no-ground", "existence": "explained" }
+      }
+    },
+    {
+      "id": "coinciding-necessitation",
+      "label": { "zh-TW": "重合，並接受立基的必然性", "en": "Coinciding, with grounding necessitation" },
+      "premises": { "necessitation": "on" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "弱可分辨性方案的判決", "en": "The weak-discernibility proposal's verdict" },
+      "expect": { "proposals": { "weak": "necessitation-conflict", "existence": "explained" } }
+    }
+  ]
+}

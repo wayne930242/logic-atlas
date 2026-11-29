@@ -1,0 +1,110 @@
+{
+  "kind": "ground-case",
+  "id": "black-spheres-10m",
+  "title": { "zh-TW": "Black 的球體世界（相距十公尺的銀球）", "en": "Black's sphere world (silver spheres ten metres apart)" },
+  "sources": [{ "cite": "shumener2020identity", "pages": "10–14" }],
+  "structure": {
+    "individuals": [
+      { "id": "castor", "symbol": "c", "label": "Castor" },
+      { "id": "pollux", "symbol": "p", "label": "Pollux" }
+    ],
+    "properties": [
+      { "id": "Silver", "symbol": "S", "qualitative": true, "label": { "zh-TW": "銀製", "en": "silver" }, "holds": ["castor", "pollux"] },
+      { "id": "FiveKg", "symbol": "K", "qualitative": true, "label": { "zh-TW": "重五公斤", "en": "weighs five kilograms" }, "holds": ["castor", "pollux"] },
+      {
+        "id": "TenMetresFromSilverSphere",
+        "symbol": "T",
+        "qualitative": true,
+        "label": { "zh-TW": "離一個銀球十公尺", "en": "ten metres from a silver sphere" },
+        "define": "exists y (Silver(y) & d10(x, y))"
+      }
+    ],
+    "relations": [
+      {
+        "id": "d10",
+        "symbol": "R",
+        "qualitative": true,
+        "label": { "zh-TW": "相距十公尺", "en": "ten metres apart" },
+        "pairs": [
+          ["castor", "pollux"],
+          ["pollux", "castor"]
+        ]
+      }
+    ]
+  },
+  "ground": {
+    "claims": [
+      { "id": "existence-identity", "proposal": "existence", "clause": "identity" },
+      { "id": "existence-distinct", "proposal": "existence", "clause": "distinctness" },
+      {
+        "id": "existence-partial",
+        "grounded": "E(x)",
+        "partial": ["exists y (y = x)"],
+        "label": { "zh-TW": "∃y(y=x) 部分立基 Ex", "en": "∃y(y = x) partially grounds Ex" }
+      }
+    ],
+    "targets": ["castor = castor", "castor != pollux"]
+  },
+  "premises": { "claim:existence-partial": "off" },
+  "switches": ["necessitation", "existence", "transitivity", "claim:existence-identity", "claim:existence-partial"],
+  "presets": [
+    {
+      "id": "clause-distinct",
+      "label": { "zh-TW": "第 1 步：相異條款", "en": "Step 1: the distinctness clause" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "有沒有只屬於一球的質性性質", "en": "Is there a qualitative property only one sphere has?" },
+      "expect": { "shared": true, "propertyDiscernible": false, "clauses": { "property": { "distinctness": false } } }
+    },
+    {
+      "id": "clause-identity",
+      "label": { "zh-TW": "第 2 步：同一條款", "en": "Step 2: the identity clause" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "同一條款所列的立基是否成立", "en": "Does the identity clause's ground obtain?" },
+      "expect": { "clauses": { "property": { "identity": true } } }
+    },
+    {
+      "id": "necessitation",
+      "label": { "zh-TW": "第 3 步：接受立基的必然化", "en": "Step 3: grounding necessitation" },
+      "premises": { "necessitation": "on" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "性質提議的判決", "en": "The property proposal's verdict" },
+      "expect": { "proposals": { "property": "necessitation-conflict" } }
+    },
+    {
+      "id": "no-necessitation",
+      "label": { "zh-TW": "不接受立基的必然化", "en": "Without grounding necessitation" },
+      "premises": { "necessitation": "off" },
+      "query": { "kind": "pair", "pair": ["castor", "pollux"] },
+      "test": { "zh-TW": "性質提議的判決", "en": "The property proposal's verdict" },
+      "expect": { "proposals": { "property": "no-ground" } }
+    },
+    {
+      "id": "existence-quantified",
+      "label": { "zh-TW": "存在讀成 ∃y(y=c)", "en": "Existence as ∃y(y = c)" },
+      "premises": { "existence": "quantified" },
+      "query": { "kind": "cycle", "target": "castor = castor" },
+      "test": { "zh-TW": "Castor 的自我同一是否部分立基自身", "en": "Does Castor's self-identity partially ground itself?" },
+      "expect": { "selfGround": true, "selfGroundFact": "castor = castor", "chainRules": ["existential", "claim:existence-identity"] }
+    },
+    {
+      "id": "existence-predicate",
+      "label": { "zh-TW": "存在當成原子事實 Ec", "en": "Existence as the atomic fact Ec" },
+      "premises": { "existence": "predicate" },
+      "query": { "kind": "cycle", "target": "castor = castor" },
+      "test": { "zh-TW": "Castor 的自我同一是否部分立基自身", "en": "Does Castor's self-identity partially ground itself?" },
+      "expect": { "selfGround": false, "fullGrounds": [["E(castor)"]] }
+    },
+    {
+      "id": "predicate-but-partial",
+      "label": { "zh-TW": "Ec 仍部分立基於 ∃y(y=c)", "en": "Ec still partly grounded in ∃y(y = c)" },
+      "premises": { "existence": "predicate", "claim:existence-partial": "on" },
+      "query": { "kind": "cycle", "target": "castor = castor" },
+      "test": { "zh-TW": "Castor 的自我同一是否部分立基自身", "en": "Does Castor's self-identity partially ground itself?" },
+      "expect": {
+        "selfGround": true,
+        "selfGroundFact": "castor = castor",
+        "chainRules": ["existential", "claim:existence-partial", "claim:existence-identity"]
+      }
+    }
+  ]
+}
