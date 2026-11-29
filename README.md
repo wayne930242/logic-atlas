@@ -10,6 +10,7 @@ Interactive structural causal models and a dataset of philosophical causation an
 - React components for embedding interactive causal graphs or building and editing models.
 - A bundled case dataset with stories, models, verdicts, and sources.
 - Modal-logic figures (Kripke models, frame conditions, spheres) for a modal-logic lesson series.
+- Identity and grounding figures (discernibility on finite structures, grounding derivations) and their cases.
 - A Traditional Chinese (`zh-TW`) and English (`en`) interface and bilingual case text.
 
 ## Install
@@ -31,7 +32,7 @@ import 'logic-atlas/causal/style.css'
 
 ## Entries
 
-There is no root export: choose `logic-atlas/causal` or `logic-atlas/modal` explicitly. `logic-atlas/set` is reserved, not published.
+There is no root export: choose `logic-atlas/causal`, `logic-atlas/modal` or `logic-atlas/ground` explicitly. `logic-atlas/set` is reserved, not published.
 
 | Import | Contents |
 | --- | --- |
@@ -47,8 +48,11 @@ There is no root export: choose `logic-atlas/causal` or `logic-atlas/modal` expl
 | `logic-atlas/causal/engine` | The causal-model engine |
 | `logic-atlas/causal/data` | The bundled cases: `listCases`, `getCase`, `caseIds`, `loadCase`, the schemas; model documents: `caseToDoc`, `docToCase`, `parseModelJson`, `encodeShare`, `decodeShare`, `sameModel` |
 | `logic-atlas/modal` | Modal-logic figures: `IntensionTable`, `KripkeView`, `FrameConditions`, `StrictImplication`, `TcsCheck`, `SphereView`, `SurgeryVsSimilarity`; `parseModalJson`; the modal engine (see [Modal logic figures](docs/components.md#modal-logic-figures)) |
+| `logic-atlas/ground` | Identity and grounding figures: `StructureView`, `DiscernibilityPanel`, `ProposalTable`, `GroundChecker`; `parseGroundJson`, `checkPresets`; the ground engine (see [Identity and grounding figures](docs/components.md#identity-and-grounding-figures)) |
+| `logic-atlas/ground/cases` | The bundled ground cases: `getGroundCase`, `groundCaseIds`, `listGroundCases` |
 | `logic-atlas/causal/style.css` | Styles for the components; import it once |
 | `logic-atlas/modal/style.css` | Styles for the modal figures, loaded with `style.css` |
+| `logic-atlas/ground/style.css` | Styles for the ground figures, loaded with `style.css` |
 
 ## Documentation
 

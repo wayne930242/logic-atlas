@@ -5,11 +5,13 @@
 - [Identification experiment](#identification-experiment)
 - [Probability views](#probability-views)
 - [Modal logic figures](#modal-logic-figures)
+- [Identity and grounding figures](#identity-and-grounding-figures)
 
 ## Package
 
-`logic-atlas` (0.25.1) ships ESM with type declarations and two CSS files (`./causal/style.css`, and
-`./modal/style.css` for the [modal logic figures](#modal-logic-figures)):
+`logic-atlas` (0.25.1) ships ESM with type declarations and CSS files (`./causal/style.css`,
+`./modal/style.css` for the [modal logic figures](#modal-logic-figures), and, unreleased,
+`./ground/style.css` for the [identity and grounding figures](#identity-and-grounding-figures)):
 [see the package entries](../README.md#entries).
 
 React 19 is a peer dependency. Importing the components touches no browser globals, so they render on
@@ -494,3 +496,103 @@ The same entry exports the engine, which needs no React: `parseFormula`, `formul
 `distances`, `similaritySpheres`; `surgery`, `literalsOf`, `equationOrder`; and the document functions
 `parseModalJson`, `modelOfDoc`, `frameOfDoc`. `oracle/modal.py`, an independent Python evaluator,
 checks it in the tests (see oracle/README.md).
+
+## Identity and grounding figures
+
+`logic-atlas/ground` (unreleased) draws two figure families for articles on identity and ground:
+discernibility on a finite structure, and grounding derivations checked for self-grounding. It is
+built apart (`vite.lib.ground.config.ts`) like the modal entry, so no causal or modal entry loads its
+code. The bundled cases are a separate entry, `logic-atlas/ground/cases` (CC BY 4.0, each with its
+sources and pages), which the figures never import. Load both stylesheets:
+
+```mdx
+import { GroundChecker, DiscernibilityPanel, ProposalTable } from 'logic-atlas/ground'
+import { getGroundCase } from 'logic-atlas/ground/cases'
+import 'logic-atlas/causal/style.css'
+import 'logic-atlas/ground/style.css'
+
+<GroundChecker client:visible doc={getGroundCase('black-spheres-2mi')} presets={['irr-conditional', 'no-equivalents', 'irr-negation']} initialPreset="irr-conditional" />
+<DiscernibilityPanel client:visible doc={getGroundCase('coinciding-spheres')} initialPreset="coinciding" />
+<ProposalTable client:visible proposals={['property', 'weak']} rows={[
+  { doc: getGroundCase('eiffel-self'), pair: ['eiffel', 'eiffel'] },
+  { doc: getGroundCase('black-spheres-2mi'), pair: ['castor', 'pollux'] },
+]} />
+```
+
+Every figure takes its case as `doc`: a document value (as written, or `getGroundCase(id)`) or its
+JSON text. A figure checks it with `parseGroundJson` and shows each problem with its code when it
+cannot draw it. Common props: `locale` and `caption`; the figures with presets take `presets` (`true`,
+the default, for all of the case's presets of the figure's kind; `false`; ids in the order shown; or
+inline presets) and `initialPreset`. `LocaleProvider` from `logic-atlas/ground` sets the language of the
+ground figures inside it. Every figure renders on the server with its result in the markup.
+
+Hosts that want a build to fail run `checkPresets(doc)`: it runs the engine on every preset and returns
+the expectations not met (empty when all hold); a document that does not check throws a `GroundError`.
+`groundCaseIds` and `listGroundCases()` list the bundled cases.
+
+### Case documents
+
+`kind: "ground-case"` with `id`, `title`, `sources` (`{ cite, pages? }`), and:
+
+- `structure`: `individuals` (`{ id, symbol?, label? }`, at most 8), `names` (extra name → individual),
+  `properties` (`{ id, symbol?, qualitative, label?, holds | define }`, `define` a formula in `x`),
+  `relations` (`{ id, symbol?, qualitative, label?, pairs | define }`, `define` in `x` and `y`), and
+  `haecceities: "available"`, which gives each individual the non-qualitative property λx.(x = o).
+  Properties and relations together: at most 24. `symbol` is the letter facts are written with: [Rab].
+- `defs`: `"Name(params)": body`, or `{ variants: { name: body }, default, label? }`, chosen by the
+  premise `def:Name`; `label` (`"{R} is irreflexive"`) is how its facts are shown. Built in: `Refl(R)`,
+  `Irr(R)` (variants `conditional`, ∀x∀y(Rxy → x ≠ y), and `negation`, ∀x¬Rxx) and `Exists(x)`, read by
+  the `existence` premise as ∃y(y = x) or Ex.
+- `proposals`: proposals besides the built-in `property` (∀X∈Prop(Xx ↔ Xy); ∃X∈Prop(Xx ∧ ¬Xy) ∨
+  ∃X∈Prop(¬Xx ∧ Xy)), `weak` (∀R∈Rel(Rxy → Refl(R)); Rxy and Irr(R) for some R) and `existence`
+  (Exists(x); Exists(x) and Exists(y)): `{ id, label, identity: { full, some? }, distinctness }`.
+- `ground`: `claims`, each a proposal's clause (`{ id, proposal, clause }`) or written out
+  (`{ id, grounded, full | partial, some? }`, schematic in its free variables); `targets`, closed formulas.
+- `premises`: defaults over the built-in ones; `switches`: the premises `GroundChecker` shows.
+- `presets`: `{ id, label, premises?, query, test?, expect }`. `query` is `{ kind: "pair", pair }`
+  (expect `shared`, `propertyDiscernible`, `absolute`, `relative`, `weak`, `irreflexiveWitness`,
+  `allReflexive`, `proposals: { id: verdict }`, `clauses: { id: { identity?, distinctness? } }`),
+  `{ kind: "cycle", target? }` or `{ kind: "grounds", target }` (expect `selfGround`, `selfGroundFact`,
+  `chainRules`, `partial`, `notPartial`, `fullGrounds`, `claimFails`).
+
+Formulas, ASCII or Unicode: `Iron(castor)`, `d2(castor, pollux)`, `E(a)`; `a = b`, `a != b` `a ≠ b`;
+`~` `¬`, `&` `∧`, `|` `∨`, `->` `→`, `<->` `↔`; `forall x φ` `∀x φ`, `exists x φ` `∃x φ`;
+`(forall x : ψ) φ`; `forall X in Qual φ` over `Qual` (qualitative properties), `Prop` (as the `scope`
+premise admits) or `Rel`. A quantifier's scope is the one formula after it; then ∧, ∨, → and ↔.
+Second-order quantifiers range over the listed properties and relations only, as the figures say.
+
+Premises (default first): `conjunction`, `disjunction`, `existential`, `equivalents`, `transitivity`
+and `necessitation` (`on`/`off`); `universal` (`unrestricted`/`restricted`); `existence`
+(`quantified`/`predicate`); `scope` (`qualitative`/`nonhaecceitistic`/`all`); `def:<name>`; and
+`claim:<id>` (`on`/`off`). Facts are individuated by their sentences, with [a = b] and [b = a] one fact.
+
+### Figures
+
+- `StructureView` (`doc`, `highlight?`): individuals as discs with their names and properties
+  (non-qualitative ones in a dashed box), relations as edges labelled on the line (a symmetric pair is
+  one line without heads; a reflexive pair a loop marked with the symbol). It judges nothing.
+- `DiscernibilityPanel` (`doc`, `pair?`, `proposals?`, `switches?` `['scope', 'necessitation']`,
+  `presets?`, `initialPreset?`): the structure, where clicking two individuals picks a pair; the
+  properties table; property, absolute (no automorphism of the qualitative structure swaps them),
+  relative and weak discernibility with their witnesses; Wörner's four facts and, for each relation
+  between them, whether it is irreflexive or reflexive on the whole domain with the counterexample; and
+  each proposal's verdict: `explained`, `no-ground`, `necessitation-conflict` (the identity clause's
+  ground obtains for a distinct pair and grounding necessitation is on), `trivial` (only through
+  non-qualitative properties or haecceities) or `same-ground`.
+- `ProposalTable` (`rows: [{ doc, pair, label?, premises? }]`, `proposals?`): cases as rows, proposals
+  as columns, each cell a verdict and its reason; a cell opens the row's report below the table.
+- `GroundChecker` (`doc`, `target?`, `switches?`, `presets?`, `initialPreset?`): the premise switches,
+  the structure with its relational facts, the target and whether some fact partially grounds itself,
+  and the engine's chain as text rows (`[X] ≺ [Y]` and the rule; consecutive instance steps of one
+  quantifier merge into one row; the last row is transitivity). With no cycle it lists the target's
+  direct grounds and partial grounds; a claim whose ground fails says so; any fact opens its grounds.
+  It never draws the argument as boxes and arrows.
+
+### Engine
+
+The same entry exports the engine, which needs no React: `parseRaw`, `resolveFormula`, `printFact`;
+`discern`, `proposalVerdict`; `buildGroundGraph`, `selfGrounding`, `shortestCycle`, `chainRows`,
+`partialGrounds`; the finite-structure helpers `automorphisms`, `sameOrbit` and `checkRelation`; and
+the document functions `parseGroundJson`, `compileCase`, `analyzePair`, `analyzeGround`, `checkPresets`.
+`oracle/ground.py`, an independent Python checker, checks discernibility and closure in the tests (see
+oracle/README.md). The design is docs/identity-grounding-figures.md.
