@@ -64,3 +64,27 @@ counterfactual by ranks instead of his clause over spheres), □ and ◇ are che
 condition must agree with its axiom's validity, which is found by trying every assignment. Append
 `--break-truth` to corrupt one stored truth set in memory: validation must exit nonzero without
 writing. `src/modal/engine/oracle.test.ts` compares the engine with the fixture.
+
+# Ground oracle
+
+`ground.py` is an independent checker for `logic-atlas/ground`, written from the definitions rather
+than ported from the TypeScript engine. It needs only the Python standard library: from the repository
+root run `python3 -I oracle/ground.py`; it writes `fixtures/ground.json` and records its seed
+(`20261130`) and Python version there.
+
+The fixture holds 40 random finite structures (two to five individuals, up to three unary properties
+and three binary relations, each qualitative or not) with every ordered pair's discernibility: whether
+the pair shares every qualitative property, is discernible by a property, absolutely (no permutation
+preserving the qualitative vocabulary sends one to the other), relatively or weakly, the first relation
+holding from a to b that is irreflexive on the whole domain, and whether every relation holding from a
+to b is reflexive. It also holds 60 random ground graphs (three to nine facts, direct grounds as sets)
+with the self-grounding facts with and without transitivity, each fact's partial grounds, and the
+shortest cycle through each self-grounding fact.
+
+Before writing, every value is computed a second way: orbits from all automorphisms instead of a
+search for one with a fixed image, discernibility from 0/1 matrices, the closure by Warshall's
+algorithm instead of depth-first search, and cycle lengths from boolean matrix powers. The design
+names clingo for the closure; this pure-Python closure is the fallback it allows. Append
+`--break-truth` to corrupt one stored verdict in memory: validation must exit nonzero without writing.
+`src/ground/engine/oracle.test.ts` compares the engine with the fixture. The bundled cases' presets
+are checked by `checkPresets` in `src/ground/data/presets.test.ts`, not by this oracle.
