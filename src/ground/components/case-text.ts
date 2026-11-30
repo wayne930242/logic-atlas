@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import type { GroundProblem } from '../engine/errors.ts'
 import { groundProblem } from '../engine/errors.ts'
 import type { Printed, Symbols } from '../engine/print.ts'
-import { printPred } from '../engine/print.ts'
 import type { GroundCase } from '../data/case.ts'
 import { groundText, parseGroundJson } from '../data/load.ts'
 import type { GroundPreset } from '../data/schema.ts'
@@ -23,7 +22,11 @@ export function useGroundCase(doc: GroundDocInput): LoadedCase {
 }
 
 /** The presets a figure shows, or the problem with the prop. */
-export function resolvePresets(c: GroundCase, prop: GroundPresetsProp | undefined, kinds: readonly GroundPreset['query']['kind'][]): { readonly presets: readonly GroundPreset[]; readonly errors: readonly GroundProblem[] } {
+export function resolvePresets(
+  c: GroundCase,
+  prop: GroundPresetsProp | undefined,
+  kinds: readonly GroundPreset['query']['kind'][],
+): { readonly presets: readonly GroundPreset[]; readonly errors: readonly GroundProblem[] } {
   const own = c.doc.presets.filter((p) => kinds.includes(p.query.kind))
   if (prop === undefined || prop === true) return { presets: own, errors: [] }
   if (prop === false) return { presets: [], errors: [] }
@@ -82,7 +85,7 @@ export function labelOf(c: GroundCase, id: string, t: GroundMessages): string {
   const s = c.doc.structure
   const found = [...s.individuals, ...s.properties, ...s.relations].find((x) => x.id === id)
   if (found !== undefined) return groundText(found.label, t.locale) ?? found.symbol ?? id
-  if (id.startsWith('=')) return printPred(id, caseSymbols(c, t)).text
+  if (id.startsWith('=')) return t.identicalTo(labelOf(c, id.slice(1), t))
   return id
 }
 
@@ -107,4 +110,3 @@ export function proposalLabel(c: GroundCase, id: string, t: GroundMessages): str
   const p = c.proposals.find((x) => x.id === id)
   return groundText(p?.label, t.locale) ?? t.proposalNames[id] ?? id
 }
-

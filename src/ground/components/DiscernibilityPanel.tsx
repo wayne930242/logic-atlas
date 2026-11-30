@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { groundText } from '../data/load.ts'
+import { PropertyGrid } from './PropertyGrid.tsx'
 import { PairDetails } from './PairDetails.tsx'
 import { groundProblemOf } from '../engine/errors.ts'
 import type { PairAnalysis } from '../data/analyze.ts'
@@ -91,20 +93,38 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
   const d = a.discernment
   const expect = topic?.expect as PairExpect | undefined
   const proposal = a.proposals.find((p) => expect?.proposals?.[p.id] !== undefined || expect?.clauses?.[p.id] !== undefined) ?? a.proposals[0]
-  const clause = proposal && expect?.clauses?.[proposal.id]
-  let title = d.sharesQualitative ? t.sharesAll : t.sharesNotAll
-  let note = d.same ? t.sameIndividual : t.distinctIndividuals
+  const clause = state.active && proposal && expect?.clauses?.[proposal.id]
+  const relationStep = initial === 'relations' || initial === 'discern'
+  const names = shownPair
+  const question = groundText(state.active?.test, t.locale)
+  let title = d.sharesQualitative ? t.alike : t.apart
+  let note = d.sharesQualitative ? t.missing : t.distinctTest
+  const wantsVerdict = initial === 'verdicts' || (expect?.proposals && !focus?.includes('structure') && expect.weak === undefined)
+  const identityProperty = proposal?.verdict === 'trivial' && scopeAll && d.properties.some((p) => p.haecceity && p.a !== p.b)
   if (clause && proposal) {
     const identity = clause.identity !== undefined
-    title = t.answered(identity ? t.identityClause : t.distinctnessClause, (identity ? proposal.identity : proposal.distinctness).holds ? t.clauseHolds : t.clauseFails)
-    note = proposalLabel(c, proposal.id, t)
-  } else if ((initial === 'relations' || initial === 'discern' || expect?.weak !== undefined) && (expect?.weak !== undefined || !expect?.proposals)) {
-    title = t.answered(t.discernKinds.weak, d.weak.holds ? t.yes : t.no)
-    if (d.weak.witness) note = t.witnessRelation(labelOf(c, d.weak.witness, t))
-    else if (!d.irreflexiveWitness) note = t.noIrreflexiveWitness
-  } else if (proposal && (initial === 'verdicts' || (expect?.proposals && !focus?.includes('structure')))) {
-    title = t.answered(proposalLabel(c, proposal.id, t), t.verdict[proposal.verdict])
-    note = t.verdictReason(proposal.verdict, proposal.same, proposal.necessitationOff)
+    const holds = (identity ? proposal.identity : proposal.distinctness).holds
+    title =
+      proposal.id === 'property' && !identity && state.premises.scope === 'qualitative'
+        ? holds
+          ? t.apart
+          : t.alike
+        : t.answered(holds ? t.yes : t.no, identity && proposal.id === 'property' && holds ? t.counted : holds ? t.clauseHolds : t.clauseFails)
+    note = identity ? t.identityTest : t.distinctTest
+  } else if (relationStep && (expect?.weak !== undefined || !expect?.proposals)) {
+    title = d.weak.witness ? t.relationYes(labelOf(c, d.weak.witness, t)) : t.relationNo
+    note = d.weak.holds ? t.distanceWhy : t.noIrreflexiveWitness
+  } else if (proposal && wantsVerdict) {
+    title = identityProperty ? t.circularIdentity(labelOf(c, d.a, t)) : t.verdictReason(proposal.verdict, proposal.same, proposal.necessitationOff)
+    note = identityProperty
+      ? t.assumesName
+      : proposal.id === 'property'
+        ? proposal.identity.holds
+          ? t.counted
+          : t.distinctTest
+        : proposal.id === 'weak' && !d.irreflexiveWitness
+          ? t.noIrreflexiveWitness
+          : t.scopeNote
   }
   const switches = props.switches ?? ['scope', 'necessitation']
   const controls = (
@@ -112,6 +132,7 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
       c={c}
       keys={switches}
       values={state.values}
+      preset={state.active}
       onChange={(key, value) => {
         setPair(shownPair)
         setEditedPreset(topic)
@@ -119,15 +140,22 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
       }}
     />
   )
-  const extra = switches.length && !focus?.includes('controls') ? { id: 'controls', label: t.premisesHeading, body: controls } : undefined
+  const extra = switches.length ? { id: 'controls', label: t.premisesHeading, body: controls } : undefined
   return (
     <>
       <FigureHead mode="discern" title={t.pairHeading(labelOf(c, d.a, t), labelOf(c, d.b, t))} />
       <div className="ca-ground-stage ca-ground-side" data-pair={`${d.a},${d.b}`}>
-        <StructurePicture c={c} highlight={shownPair} onSelect={select} witness={d.irreflexiveWitness ?? d.weak.witness} haecceities={scopeAll} />
-        <Headline note={note}>{title}</Headline>
+        <div className="ca-ground-evidence">
+          <StructurePicture c={c} highlight={shownPair} onSelect={select} relations={relationStep} witness={d.irreflexiveWitness ?? d.weak.witness} />
+          {!relationStep && <PropertyGrid c={c} names={names} scope={state.premises.scope} onlyHaecceities={identityProperty} />}
+        </div>
+        <Headline
+          question={question ?? (relationStep && !wantsVerdict ? t.relationQ : wantsVerdict && proposal ? t.proposalQ(proposalLabel(c, proposal.id, t), d.same) : t.propertyQ)}
+          note={note}
+        >
+          {title}
+        </Headline>
       </div>
-      {focus?.includes('controls') && controls}
       <PresetBar
         presets={presetList}
         active={state.active?.id}
@@ -137,7 +165,7 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
         }}
         mismatches={state.mismatches}
       />
-      <PairDetails key={`${topic?.id ?? ''}:${initial ?? ''}`} c={c} a={a} t={t} scopeAll={scopeAll} extra={extra} initial={initial} />
+      <PairDetails step={topic?.id} c={c} a={a} t={t} scopeAll={scopeAll} extra={extra} initial={initial} />
     </>
   )
 }

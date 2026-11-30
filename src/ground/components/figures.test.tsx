@@ -15,7 +15,7 @@ describe('GroundChecker', () => {
     expect(container.querySelector('.ca-ground-preset-check')?.getAttribute('data-ok')).toBe('true')
     fireEvent.click(screen.getByText('計算細節'))
     const definition = screen.getByRole('group', { name: '非自反性的定義' })
-    fireEvent.click(within(definition).getByRole('button', { name: '∀x¬Rxx' }))
+    fireEvent.click(within(definition).getByRole('button', { name: '沒有對象與自身有此關係' }))
     expect(rules(container)).toEqual([])
     expect(container.querySelector('.ca-ground-result')?.getAttribute('data-self-ground')).toBe('false')
     expect(container.querySelector('.ca-ground-preset-check')).toBeNull()
@@ -23,32 +23,55 @@ describe('GroundChecker', () => {
 
   it('presses a preset and reports the expectation; a chain fact opens its grounds', () => {
     const { container } = render(<GroundChecker doc={getGroundCase('black-spheres-10m')} locale="en" />)
-    fireEvent.click(screen.getByRole('button', { name: 'Ec still partly grounded in ∃y(y = c)' }))
-    expect(screen.getByRole('button', { name: 'Ec still partly grounded in ∃y(y = c)' }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: 'Existence still needs an instance' }))
+    expect(screen.getByRole('button', { name: 'Existence still needs an instance' }).getAttribute('aria-pressed')).toBe('true')
     expect(rules(container)).toEqual(['existential', 'claim:existence-partial', 'claim:existence-identity', 'transitivity'])
-    expect(container.querySelector('.ca-ground-preset-check')?.textContent).toContain('matches')
+    expect(container.querySelector('.ca-ground-preset-check')?.getAttribute('data-ok')).toBe('true')
+    fireEvent.click(screen.getByText('Calculation details'))
+    fireEvent.click(screen.getByRole('button', { name: 'Grounds' }))
     fireEvent.click(screen.getAllByRole('button', { name: 'Show the grounds of [Ec]' })[0] as Element)
     const sets = [...container.querySelectorAll('.ca-ground-sets')].at(-1)
-    expect(sets?.textContent).toContain('partially grounds Ex')
+    expect(sets?.textContent).toContain('existence needs an instance of identity')
   })
 })
 
 describe('DiscernibilityPanel', () => {
-  it('switches focus with the preset and keeps every table inside a closed drawer', () => {
+  it('shows only qualitative rows beside a property question, then shows the relation instead', () => {
     const { container } = render(<DiscernibilityPanel doc={getGroundCase('black-spheres-2mi')} initialPreset="shared-qualities" locale="en" />)
     const drawer = () => container.querySelector('details') as HTMLDetailsElement
     expect(drawer()).not.toBeNull()
     expect(drawer().open).toBe(false)
-    expect([...container.querySelectorAll('table')].every((table) => drawer().contains(table))).toBe(true)
+    const card = container.querySelector('.ca-ground-stage')!
+    expect(card.querySelectorAll('table')).toHaveLength(1)
+    expect(card.querySelector('[data-property=TwoMilesFromCastor]')).toBeNull()
+    expect(card.querySelector('.ca-ground-edge')).toBeNull()
+    expect(card.querySelector('.ca-ground-question')?.textContent).toContain('Castor')
     expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('share every qualitative property')
     fireEvent.click(container.querySelector('[data-preset="weak"]') as Element)
-    expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('Weakly discernible')
+    expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('two miles apart')
     expect(container.querySelector('.ca-ground-edge[data-witness="true"]')).not.toBeNull()
     fireEvent.click(drawer().querySelector('summary') as Element)
     expect(drawer().querySelector('[data-mode="relations"]')?.hasAttribute('hidden')).toBe(false)
     fireEvent.click(within(drawer()).getByRole('button', { name: 'Properties' }))
     expect(drawer().querySelector('[data-mode="properties"]')?.hasAttribute('hidden')).toBe(false)
     expect(drawer().querySelectorAll('[data-mode]:not([hidden])')).toHaveLength(1)
+  })
+
+  it('keeps an open drawer usable after switching article steps', () => {
+    const { container } = render(<DiscernibilityPanel doc={getGroundCase('black-spheres-2mi')} initialPreset="shared-qualities" />)
+    fireEvent.click(screen.getByText('計算細節'))
+    for (const preset of ['weak', 'haecceity', 'shared-qualities']) {
+      fireEvent.click(container.querySelector(`[data-preset="${preset}"]`)!)
+      const drawer = container.querySelector('details')!
+      expect(drawer.open).toBe(true)
+      for (const [name, id] of [
+        ['可分辨性', 'discern'],
+        ['性質', 'properties'],
+      ]) {
+        fireEvent.click(within(drawer).getByRole('button', { name }))
+        expect(drawer.querySelector('[data-mode]:not([hidden])')?.getAttribute('data-mode')).toBe(id)
+      }
+    }
   })
 
   it('uses the host focus again when a reader leaves the preset', () => {
@@ -73,10 +96,13 @@ describe('DiscernibilityPanel', () => {
     const { container } = render(<DiscernibilityPanel doc={getGroundCase('black-spheres-10m')} initialPreset="necessitation" />)
     const verdict = () => container.querySelector('tr[data-proposal="property"]')?.getAttribute('data-verdict')
     expect(verdict()).toBe('necessitation-conflict')
-    fireEvent.click(within(screen.getByRole('group', { name: '立基的必然性' })).getByRole('button', { name: '關' }))
+    fireEvent.click(screen.getByText('計算細節'))
+    fireEvent.click(screen.getByRole('button', { name: '前提' }))
+    expect(container.querySelector('[data-premise=necessitation] small')?.textContent).toBe('此步設定')
+    fireEvent.click(within(screen.getByRole('group', { name: '必然性（完整立基保證結論）' })).getByRole('button', { name: '關' }))
     expect(verdict()).toBe('no-ground')
-    expect(container.querySelector('.ca-ground-headline')?.textContent).toBe('性質方案：沒有立基')
-    expect(container.textContent).toContain('不再推出同一，但仍說不出相異的立基')
+    expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('不再推出同一')
+    expect(container.querySelector('[data-premise=necessitation] small')).toBeNull()
   })
 })
 
@@ -103,6 +129,7 @@ describe('StructureView', () => {
       </LocaleProvider>,
     )
     expect(container.textContent).toContain('two miles apart')
-    expect(container.querySelector('[data-qualitative="false"]')?.textContent).toBe('two miles from Castor · distinctive')
+    expect(container.querySelector('[data-property=TwoMilesFromCastor]')?.getAttribute('data-differs')).toBe('true')
+    expect(container.querySelector('svg')?.textContent).not.toContain('two miles from Castor')
   })
 })

@@ -382,14 +382,14 @@ logic-atlas/
 
 | 元件 | 主要 props | 畫面 | 圖族 | 階段 |
 | --- | --- | --- | --- | --- |
-| `StructureView` | `doc`、`highlight` | 圓下標性質；兩個對象可比較時，標出共有或獨有。關係的名稱與自反性直接標在邊上 | 共用 | 1 |
-| `DiscernibilityPanel` | `doc`、`pair`、`proposals`、`show` | 預設切換同一張圖的結論，證人標在邊上。「計算細節」可切換性質、可分辨性、關係或方案判決 | A | 1 |
+| `StructureView` | `doc`、`highlight` | 節點只標名稱；性質各佔一列，以勾叉比較各對象。關係名稱與自反性標在邊上 | 共用 | 1 |
+| `DiscernibilityPanel` | `doc`、`pair`、`proposals`、`show` | 每步先問問題，再用一句話作答。比較性質時看表，討論關係時才畫出邊與證人。「計算細節」可切換性質、可分辨性、關係或方案判決 | A | 1 |
 | `ProposalTable` | `rows: [{ doc, pair, label? }]`、`proposals` | 選案例與方案，圖旁顯示判決與理由；完整比較表收在「計算細節」 | A | 1 |
 | `IdentityHypotheses` | `doc`、`mode: "hypotheses" \| "classifications"` | 名稱與觀察的清單、可能的分割（每個分割一列，名稱依塊上色）、每一對的「必同／必異／未定」矩陣；多個情形時並列實際分割與「證據相同」的判定 | A | 2 |
-| `GroundChecker` | `doc`、`target`、`switches` | 圖旁顯示判決與推導鏈（前八步）；點事實查看立基組，前提收在「計算細節」 | B | 1 |
+| `GroundChecker` | `doc`、`target`、`switches` | 圖旁顯示問題、答案及前八步推導的文字摘要；完整公式、各事實的立基與前提收在「計算細節」 | B | 1 |
 | `GroundCompare` | `doc`、`target`、`left`、`right` | 同一目標在兩個情形或兩組前提下並排，最後一行說兩邊的差別（外在論、個別化的比較） | B | 3 |
 
-`GroundChecker` 的版面（identity-fundamental 的第一個預設）：
+`GroundChecker` 的推導內容（identity-fundamental 的第一個預設；公式只在「計算細節」展開）：
 
 ```text
 ┌───────────────────────────────────────────────────────────────────────┐

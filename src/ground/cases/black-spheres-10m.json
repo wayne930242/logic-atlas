@@ -40,7 +40,7 @@
         "id": "existence-partial",
         "grounded": "E(x)",
         "partial": ["exists y (y = x)"],
-        "label": { "zh-TW": "∃y(y=x) 部分立基 Ex", "en": "∃y(y = x) partially grounds Ex" }
+        "label": { "zh-TW": "存在性質也需要同一的實例", "en": "existence needs an instance of identity" }
       }
     ],
     "targets": ["castor = castor", "castor != pollux"]
@@ -51,59 +51,59 @@
     {
       "id": "clause-distinct",
       "show": ["verdicts", "controls"],
-      "label": { "zh-TW": "第 1 步：相異條款", "en": "Step 1: the distinctness clause" },
+      "label": { "zh-TW": "一、找差異", "en": "1. Look for a difference" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "有沒有只屬於一球的質性性質", "en": "Is there a qualitative property only one sphere has?" },
+      "test": { "zh-TW": "只看質性性質，能找出兩球哪裡不同嗎？", "en": "Does either sphere have a qualitative property the other lacks?" },
       "expect": { "shared": true, "propertyDiscernible": false, "clauses": { "property": { "distinctness": false } } }
     },
     {
       "id": "clause-identity",
       "show": ["verdicts", "controls"],
-      "label": { "zh-TW": "第 2 步：同一條款", "en": "Step 2: the identity clause" },
+      "label": { "zh-TW": "二、查同一條件", "en": "2. Test the identity condition" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "同一條款所列的立基是否成立", "en": "Does the identity clause's ground obtain?" },
+      "test": { "zh-TW": "兩球符合性質方案用來解釋同一的條件嗎？", "en": "Do the spheres meet the property proposal’s condition for identity?" },
       "expect": { "clauses": { "property": { "identity": true } } }
     },
     {
       "id": "necessitation",
       "show": ["verdicts", "controls"],
-      "label": { "zh-TW": "第 3 步：接受立基的必然化", "en": "Step 3: grounding necessitation" },
+      "label": { "zh-TW": "三、要求保證", "en": "3. Require a guarantee" },
       "premises": { "necessitation": "on" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "性質提議的判決", "en": "The property proposal's verdict" },
+      "test": { "zh-TW": "若完整立基保證結論，性質方案會把兩球判成什麼？", "en": "If full grounds guarantee the conclusion, what does the property proposal imply?" },
       "expect": { "proposals": { "property": "necessitation-conflict" } }
     },
     {
       "id": "no-necessitation",
       "show": ["verdicts", "controls"],
-      "label": { "zh-TW": "不接受立基的必然化", "en": "Without grounding necessitation" },
+      "label": { "zh-TW": "不要求保證", "en": "Drop the guarantee" },
       "premises": { "necessitation": "off" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "性質提議的判決", "en": "The property proposal's verdict" },
+      "test": { "zh-TW": "放棄必然性，就能解釋兩球不同嗎？", "en": "Does dropping the guarantee explain their difference?" },
       "expect": { "proposals": { "property": "no-ground" } }
     },
     {
       "id": "existence-quantified",
-      "label": { "zh-TW": "存在讀成 ∃y(y=c)", "en": "Existence as ∃y(y = c)" },
+      "label": { "zh-TW": "存在靠實例", "en": "Existence by an instance" },
       "premises": { "existence": "quantified" },
       "query": { "kind": "cycle", "target": "castor = castor" },
-      "test": { "zh-TW": "Castor 的自我同一是否部分立基自身", "en": "Does Castor's self-identity partially ground itself?" },
+      "test": { "zh-TW": "用存在解釋 Castor 與自身同一，會循環嗎？", "en": "Does explaining Castor’s self-identity by existence lead in a circle?" },
       "expect": { "selfGround": true, "selfGroundFact": "castor = castor", "chainRules": ["existential", "claim:existence-identity"] }
     },
     {
       "id": "existence-predicate",
-      "label": { "zh-TW": "存在當成原子事實 Ec", "en": "Existence as the atomic fact Ec" },
+      "label": { "zh-TW": "存在是獨立性質", "en": "Existence as a primitive property" },
       "premises": { "existence": "predicate" },
       "query": { "kind": "cycle", "target": "castor = castor" },
-      "test": { "zh-TW": "Castor 的自我同一是否部分立基自身", "en": "Does Castor's self-identity partially ground itself?" },
+      "test": { "zh-TW": "把存在當成性質，還會循環嗎？", "en": "Does the circle survive if existence is a property?" },
       "expect": { "selfGround": false, "fullGrounds": [["E(castor)"]] }
     },
     {
       "id": "predicate-but-partial",
-      "label": { "zh-TW": "Ec 仍部分立基於 ∃y(y=c)", "en": "Ec still partly grounded in ∃y(y = c)" },
+      "label": { "zh-TW": "存在仍靠實例", "en": "Existence still needs an instance" },
       "premises": { "existence": "predicate", "claim:existence-partial": "on" },
       "query": { "kind": "cycle", "target": "castor = castor" },
-      "test": { "zh-TW": "Castor 的自我同一是否部分立基自身", "en": "Does Castor's self-identity partially ground itself?" },
+      "test": { "zh-TW": "若存在性質也依賴同一的實例，還會循環嗎？", "en": "Does the circle return if existence still depends on an instance of identity?" },
       "expect": {
         "selfGround": true,
         "selfGroundFact": "castor = castor",

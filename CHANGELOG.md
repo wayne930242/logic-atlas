@@ -1,7 +1,9 @@
 # Changelog
 
 ## Unreleased
-The four grounding figures now lead with the structure and a single result; tables and premise settings sit in a closed calculation drawer.
+Ground presets ask a question and answer it in words.
+Property steps show one comparison table, with a column for each individual; relation steps show the edge instead.
+An open calculation drawer stays open when the reader switches steps. Its premise controls mark the settings made by the active preset.
 Pair presets can set `show` to focus the result and the initial drawer mode, so an article can compare several readings in one figure.
 Readers can download the current graph and result as SVG.
 

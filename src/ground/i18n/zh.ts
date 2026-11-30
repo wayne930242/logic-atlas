@@ -57,32 +57,47 @@ export const GROUND_ZH = {
   yes: '是',
   no: '否',
   structure: (n: number) => `案例結構，${n} 個對象`,
-  individual: (name: string, props: readonly string[]) => (props.length === 0 ? name : `${name}：${list(props)}`),
   selectIndividual: (name: string) => `選擇 ${name}`,
   relationLabel: (symbol: string, label: string) => (label === symbol ? symbol : `${symbol}：${label}`),
   relationLegend: '關係',
   nonQualitative: '非質性',
-  holdsFacts: '成立：',
   pairHeading: (a: string, b: string) => `${a} 與 ${b}`,
   sameIndividual: '兩個名稱指同一個對象',
   distinctIndividuals: '兩個名稱指不同的對象',
   details: '計算細節',
   download: '下載圖片',
   modes: { structure: '案例結構', discern: '可分辨性', proposals: '方案比較', checker: '立基推導' },
-  shared: '共有',
-  differs: '獨有',
   reflexive: '自反',
   irreflexive: '非自反',
   neither: '非自反與自反皆不成立',
-  moreSteps: (n: number) => `其餘 ${n} 步`,
   grounds: '立基',
-  selfCycle: '部分立基自身',
-  fullGround: (grounds: string, target: string) => `${grounds} 完整立基 ${target}`,
+  identicalTo: (name: string) => `與 ${name} 同一`,
+  assumesName: '要判斷誰有這項性質，得先認出這個名字指誰。',
+  relationQ: '能靠關係分辨它們嗎？',
+  groundsQ: '有沒有完整的理由說明這項事實？',
+  propertyQ: '能靠質性性質區分這兩個對象嗎？',
+  proposalQ: (name: string, same: boolean) => `${name}能解釋${same ? '這個對象為什麼與自身同一' : '這兩個對象為什麼不同'}嗎？`,
+  alike: '不能：兩者的質性性質完全相同',
+  apart: '能：有性質只屬於其中一方',
+  missing: '所以不能用質性性質解釋它們不同。',
+  counted: '兩者都有相同的性質，符合方案用來解釋同一的條件。',
+  distinctTest: '這個方案需要找出一項只有一方具有的性質。',
+  identityTest: '只有再要求完整立基保證結論，才會推出兩者同一。',
+  relationYes: (r: string) => `能：兩者之間有「${r}」這個關係`,
+  relationNo: '不能：這個關係沒有把兩者區分開',
+  distanceWhy: '兩者有這個關係，但至少一方與自身沒有這個關係。',
+  circularIdentity: (n: string) => `不能：「與 ${n} 同一」已經預設了答案`,
+  cycleQ: '這個解釋會用到它原本要解釋的事實嗎？',
+  cycleYes: '會：解釋繞回了出發點',
+  cycleNo: '不會：這條推導沒有繞回原點',
+  circleMeaning: '若事實不能解釋自身，就得放棄這組前提中的至少一項。',
+  separateMeaning: '這個改動避開了循環，但仍須說明為何接受新的前提。',
+  existGrounds: '能：在這個方案裡，兩者各自存在就夠了',
+  existMeaning: '解釋用的是它們各自存在，不是「這兩項存在事實不同」。',
+  presetSet: '此步設定',
   noFullGround: '沒有完整立基',
   answered: (label: string, value: string) => `${label}：${value}`,
   propertiesHeading: '性質',
-  propertyColumn: '性質',
-  kindColumn: '種類',
   qualitative: '質性',
   haecceity: '此性',
   sharesAll: '共有一切質性性質',
@@ -107,7 +122,7 @@ export const GROUND_ZH = {
   checkFails: (who: string) => `不成立：${who} 與自身也有此關係`,
   checkFailsReflexive: (who: string) => `不成立：${who} 與自身沒有此關係`,
   irreflexiveWitness: (r: string) => `非自反證人：${r}`,
-  noIrreflexiveWitness: '兩者之間沒有非自反的關係',
+  noIrreflexiveWitness: '找不到一種兩者之間有、而任何對象與自身都沒有的關係。',
   proposalsHeading: '方案的判決',
   proposalColumn: '方案',
   verdictColumn: '判決',
@@ -120,14 +135,14 @@ export const GROUND_ZH = {
   verdictReason: (v: ProposalVerdict, same: boolean, necessitationOff: boolean): string => {
     switch (v) {
       case 'explained':
-        return same ? '同一條款的立基成立' : '相異條款的立基成立'
+        return same ? '能：方案找到了說明同一的理由' : '能：方案找到了說明相異的理由'
       case 'no-ground':
-        if (necessitationOff) return '不再推出同一，但仍說不出相異的立基'
-        return same ? '同一條款的立基不成立' : '相異條款的立基不成立'
+        if (necessitationOff) return '不能：不再推出同一，卻仍說不出兩者為何不同'
+        return same ? '不能：方案沒有找到同一的理由' : '不能：方案沒有找到相異的理由'
       case 'necessitation-conflict':
-        return '同一條款的立基成立；依立基的必然性會判為同一，與設定衝突'
+        return '會把兩者判成同一個，但案例裡有兩個'
       case 'trivial':
-        return '只靠非質性性質或此性才成立'
+        return '只能靠指名個體的性質來區分'
       case 'same-ground':
         return '同一與相異有相同的完整立基'
     }
@@ -141,25 +156,24 @@ export const GROUND_ZH = {
     universal: '全稱式的範圍',
     equivalents: '等值式共享立基',
     transitivity: '部分立基遞移',
-    necessitation: '立基的必然性',
+    necessitation: '必然性（完整立基保證結論）',
     existence: '存在的讀法',
-    scope: '性質的範圍',
+    scope: '算入的性質',
   } as Readonly<Record<string, string>>,
   defNoun: (name: string) => (name === 'Irr' ? '非自反性' : name === 'Refl' ? '自反性' : name),
   defPremise: (name: string) => (name === 'Irr' ? '非自反性的定義' : name === 'Refl' ? '自反性的定義' : `${name} 的定義`),
-  claimPremise: (label: string) => label,
   premiseValues: {
     on: '開',
     off: '關',
     unrestricted: '不受限',
     restricted: '受限',
-    quantified: '∃y(y=a)',
-    predicate: 'Ea',
-    qualitative: '質性',
-    nonhaecceitistic: '含非質性',
-    all: '含此性',
-    conditional: '∀x∀y(Rxy→x≠y)',
-    negation: '∀x¬Rxx',
+    quantified: '有東西與它同一',
+    predicate: '對象的性質',
+    qualitative: '只算質性',
+    nonhaecceitistic: '也算非質性',
+    all: '也算此性',
+    conditional: '有此關係的必是不同對象',
+    negation: '沒有對象與自身有此關係',
   } as Readonly<Record<string, string>>,
   defLabels: {
     Irr: (args: readonly Printed[]): Printed => {
@@ -171,10 +185,6 @@ export const GROUND_ZH = {
       return { text: `${r.text} 是自反的`, latex: `${r.latex}\\text{ 是自反的}` }
     },
   } as Readonly<Record<string, (args: readonly Printed[]) => Printed>>,
-  targetHeading: '目標',
-  selfGrounds: '部分立基自身，違反立基的非自反性',
-  otherSelfGrounds: (fact: string) => `目標沒有部分立基自身，但 ${fact} 部分立基自身，違反立基的非自反性`,
-  noSelfGround: '沒有事實部分立基自身',
   chainHeading: '立基鏈',
   rules: {
     conjunction: '連言以連言項為立基',
@@ -196,11 +206,7 @@ export const GROUND_ZH = {
   variantsDiffer: (noun: string) => `${noun}的各個定義在這個結構上真值不同`,
   showGrounds: (fact: string) => `展開 ${fact} 的立基`,
   presetsHeading: '預設',
-  presetCheck: (test: string, expected: boolean, actual: boolean) => `檢查「${test}」：預期 ${expected ? '是' : '否'}，結果 ${actual ? '是' : '否'}`,
-  presetMatches: '相符',
-  presetDiffers: '不符',
-  presetResult: (test: string, ok: boolean) => `檢查「${test}」：${ok ? '結果與預期相符' : '結果與預期不符'}`,
-  finiteNote: '以上依目前的前提，在這個有限結構上計算。',
+  presetMismatch: '結果與這一步的預期不同。',
   tableCaption: '各方案的判決',
   caseColumn: '案例',
   expand: (row: string, proposal: string) => `展開 ${row} 在${proposal}下的細節`,

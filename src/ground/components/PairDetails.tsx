@@ -4,6 +4,7 @@ import type { AbsoluteWitness, Discernment, RelationRow } from '../engine/discer
 import type { ProposalResult } from '../engine/proposals.ts'
 import type { GroundMessages } from '../i18n/messages.ts'
 import { labelOf, proposalLabel } from './case-text.ts'
+import { PropertyGrid } from './PropertyGrid.tsx'
 import { YesNo } from './parts.tsx'
 import { Computation, type DetailMode } from './figure-frame.tsx'
 
@@ -23,6 +24,7 @@ export function PairDetails({
   a,
   t,
   scopeAll,
+  step,
   initial,
   extra,
 }: {
@@ -30,19 +32,19 @@ export function PairDetails({
   readonly a: PairAnalysis
   readonly t: GroundMessages
   readonly scopeAll: boolean
+  readonly step?: string
   readonly initial?: string
   readonly extra?: DetailMode
 }) {
   const modes = pairModes(c, a, t, scopeAll)
   if (extra) modes.push(extra)
-  return <Computation modes={modes} initial={initial} />
+  return <Computation modes={modes} step={step} initial={initial} />
 }
 
 function pairModes(c: GroundCase, a: PairAnalysis, t: GroundMessages, scopeAll: boolean): DetailMode[] {
   const d = a.discernment
   const nameA = labelOf(c, d.a, t)
   const nameB = labelOf(c, d.b, t)
-  const props = d.properties.filter((p) => !p.haecceity || scopeAll)
   const kinds = [
     [
       'property',
@@ -62,33 +64,7 @@ function pairModes(c: GroundCase, a: PairAnalysis, t: GroundMessages, scopeAll: 
       label: t.propertiesHeading,
       body: (
         <>
-          <div className="ca-ground-scroll">
-            <table className="ca-ground-table" data-table="properties">
-              <caption>{t.propertiesHeading}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t.propertyColumn}</th>
-                  <th scope="col">{t.kindColumn}</th>
-                  <th scope="col">{nameA}</th>
-                  <th scope="col">{nameB}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {props.map((p) => (
-                  <tr key={p.id} data-property={p.id} data-differs={p.a !== p.b ? 'true' : undefined}>
-                    <th scope="row">{labelOf(c, p.id, t)}</th>
-                    <td>{p.haecceity ? t.haecceity : p.qualitative ? t.qualitative : t.nonQualitative}</td>
-                    <td>
-                      <YesNo value={p.a} />
-                    </td>
-                    <td>
-                      <YesNo value={p.b} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <PropertyGrid c={c} names={[d.a, d.b]} scope={scopeAll ? 'all' : 'nonhaecceitistic'} />
           <p className="ca-small" data-shares={d.sharesQualitative ? 'true' : 'false'}>
             {d.sharesQualitative ? t.sharesAll : t.sharesNotAll}
           </p>
@@ -130,9 +106,7 @@ function pairModes(c: GroundCase, a: PairAnalysis, t: GroundMessages, scopeAll: 
       body: (
         <>
           <ProposalVerdicts c={c} results={a.proposals} t={t} />
-          <p className="ca-ground-note ca-small ca-muted">
-            {t.scopeNote} {t.finiteNote}
-          </p>
+          <p className="ca-ground-note ca-small ca-muted">{t.scopeNote}</p>
         </>
       ),
     },

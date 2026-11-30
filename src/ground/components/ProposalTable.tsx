@@ -7,6 +7,7 @@ import type { GroundCase } from '../data/case.ts'
 import { premisesFor } from '../data/case.ts'
 import { groundText, parseGroundJson } from '../data/load.ts'
 import { useGroundMessages } from '../i18n/messages.ts'
+import { PropertyGrid } from './PropertyGrid.tsx'
 import { PairDetails, VerdictCell } from './PairDetails.tsx'
 import { FigureHead, Headline } from './figure-frame.tsx'
 import { StructurePicture } from './StructureView.tsx'
@@ -76,7 +77,7 @@ function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) 
   if (!selected) return <p>{t.tableCaption}: 0</p>
   const p = selected.a.proposals.find((x) => x.id === proposal) ?? selected.a.proposals[0]
   const d = selected.a.discernment
-  const scopeAll = premisesFor(selected.c, rows[ok.indexOf(selected)]?.premises).scope === 'all'
+  const scope = premisesFor(selected.c, rows[ok.indexOf(selected)]?.premises).scope
   const matrix = (
     <div className="ca-ground-scroll">
       <table className="ca-ground-table ca-ground-matrix">
@@ -131,8 +132,28 @@ function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) 
     <>
       <FigureHead mode="proposals" title={heading(selected)} />
       <div className="ca-ground-stage ca-ground-side" data-pair={`${d.a},${d.b}`}>
-        <StructurePicture c={selected.c} highlight={[d.a, d.b]} witness={d.irreflexiveWitness} haecceities={scopeAll} />
-        <Headline note={p && t.verdictReason(p.verdict, p.same, p.necessitationOff)}>{p ? t.answered(proposalLabel(selected.c, p.id, t), t.verdict[p.verdict]) : t.tableCaption}</Headline>
+        <div className="ca-ground-evidence">
+          <StructurePicture c={selected.c} highlight={[d.a, d.b]} witness={d.irreflexiveWitness} relations={p?.id === 'weak'} />
+          {p?.id === 'property' && <PropertyGrid c={selected.c} names={[d.a, d.b]} scope={scope} />}
+        </div>
+        <Headline
+          question={p && t.proposalQ(proposalLabel(selected.c, p.id, t), d.same)}
+          note={
+            p?.id === 'property'
+              ? p.identity.holds
+                ? t.counted
+                : t.distinctTest
+              : p?.id === 'weak' && d.irreflexiveWitness
+                ? t.irreflexiveWitness(labelOf(selected.c, d.irreflexiveWitness, t))
+                : p?.id === 'existence' && !d.same && p.verdict === 'explained'
+                  ? t.existMeaning
+                  : d.same
+                    ? t.sameIndividual
+                    : t.distinctIndividuals
+          }
+        >
+          {p ? t.verdictReason(p.verdict, p.same, p.necessitationOff) : t.tableCaption}
+        </Headline>
       </div>
       <div className="ca-ground-switches">
         {ok.length > 1 && (
@@ -147,7 +168,7 @@ function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) 
           />
         )}
       </div>
-      <PairDetails c={selected.c} a={selected.a} t={t} scopeAll={scopeAll} initial="matrix" extra={{ id: 'matrix', label: t.modes.proposals, body: matrix }} />
+      <PairDetails c={selected.c} a={selected.a} t={t} scopeAll={scope === 'all'} initial="matrix" extra={{ id: 'matrix', label: t.modes.proposals, body: matrix }} />
     </>
   )
 }

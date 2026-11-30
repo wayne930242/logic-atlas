@@ -94,7 +94,7 @@ describe('29.identity: existence', () => {
     const partial = analyzeGround(c, premisesFor(c, { existence: 'predicate', 'claim:existence-partial': 'on' }), 'castor = castor')
     expect(chainLines(c, partial)).toEqual([
       '[c = c] ≺ [∃y(y = c)]  存在事實以實例為立基',
-      '[∃y(y = c)] ≺ [Ec]  ∃y(y=x) 部分立基 Ex',
+      '[∃y(y = c)] ≺ [Ec]  存在性質也需要同一的實例',
       '[Ec] ≺ [c = c]  存在方案（同一）',
       '[c = c] ≺ [c = c]  遞移性',
     ])

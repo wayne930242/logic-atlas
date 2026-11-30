@@ -35,16 +35,16 @@
   "presets": [
     {
       "id": "self",
-      "label": { "zh-TW": "鐵塔與自身", "en": "The tower and itself" },
+      "label": { "zh-TW": "鐵塔與自身", "en": "Tower and itself" },
       "query": { "kind": "pair", "pair": ["eiffel", "eiffel"] },
-      "test": { "zh-TW": "兩個方案能否說明鐵塔與自身同一", "en": "Can both proposals explain the tower's self-identity?" },
+      "test": { "zh-TW": "性質方案能說明鐵塔為什麼與自身同一嗎？", "en": "Can the property proposal account for the tower being identical to itself?" },
       "expect": { "shared": true, "allReflexive": true, "proposals": { "property": "explained", "weak": "explained", "existence": "explained" } }
     },
     {
       "id": "tower-louvre",
-      "label": { "zh-TW": "鐵塔與羅浮宮", "en": "The tower and the Louvre" },
+      "label": { "zh-TW": "鐵塔與羅浮宮", "en": "Tower and Louvre" },
       "query": { "kind": "pair", "pair": ["eiffel", "louvre"] },
-      "test": { "zh-TW": "兩個方案能否說明鐵塔與羅浮宮相異", "en": "Can both proposals explain that the tower is not the Louvre?" },
+      "test": { "zh-TW": "能靠性質分辨鐵塔和羅浮宮嗎？", "en": "Can a property distinguish the tower from the Louvre?" },
       "expect": {
         "propertyDiscernible": true,
         "absolute": true,

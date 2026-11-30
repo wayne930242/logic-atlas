@@ -568,17 +568,19 @@ and `necessitation` (`on`/`off`); `universal` (`unrestricted`/`restricted`); `ex
 
 ### Figures
 
-The card shows the graph and its computed result before any tables.
+A preset’s `label` names the step; its `test` is the reader’s question in each language.
+The card answers that question from the computed result and explains its bearing on the argument.
+Property steps compare individuals column by column in one table; relation steps show the edge instead.
 **Calculation details** opens a drawer with one mode at a time; every mode is present in the server-rendered markup.
 **Download image** saves the current graph and headline as an SVG in the figure's language.
 
-- `StructureView` (`doc`, `highlight?`): individuals as discs with their names and properties
-  (non-qualitative ones in a dashed box), relations as edges labelled on the line (a symmetric pair is
-  one line without heads; a reflexive pair a loop marked with the symbol). It judges nothing.
+- `StructureView` (`doc`, `highlight?`): named individuals, their properties in one table, and their relations on the edges.
+  A symmetric pair has one edge without heads; a self-relation has a loop.
 - `DiscernibilityPanel` (`doc`, `pair?`, `proposals?`, `switches?` `['scope', 'necessitation']`,
   `presets?`, `initialPreset?`, `show?`): clicking two individuals picks a pair.
   `show` takes a list of sections: `structure`, `properties`, `discern`, `relations`, `verdicts`, `controls`.
-  The first detail section selects the drawer's initial mode; `controls` keeps the premise chips on the card.
+  The first detail section selects the drawer’s initial mode; `controls` selects the premise chips inside the drawer.
+  Selecting another step does not close an open drawer. Its chips remain available regardless of the step.
   A preset's `show` takes precedence over the host's `show`; changing a premise clears the preset check but keeps answering the same question unless the host supplied its own focus.
   For `black-spheres-2mi`, set `initialPreset="shared-qualities"` to start with shared properties; the other two buttons change the same graph to the haecceity or weak-discernibility reading.
   The drawer includes the
@@ -595,7 +597,7 @@ The card shows the graph and its computed result before any tables.
   and the engine's chain as text rows (`[X] ≺ [Y]` and the rule; consecutive instance steps of one
   quantifier merge into one row; the last row is transitivity). With no cycle it lists the target's
   direct grounds and partial grounds in the drawer, alongside failed claims and premise switches.
-  The first eight chain rows stay on the card; expand the rest or select a fact to inspect its grounds.
+  The card names the first eight inference steps in words. The grounds mode shows the complete chain in notation; select a fact there to inspect its grounds.
   It never draws the argument as boxes and arrows.
 
 ### Engine

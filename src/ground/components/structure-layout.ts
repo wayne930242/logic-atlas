@@ -9,7 +9,7 @@ import { textWidth } from '../../components/text/text-measure.ts'
  */
 
 export interface LayoutInput {
-  readonly individuals: readonly { readonly id: string; readonly symbol: string; readonly name: string; readonly properties: readonly { readonly label: string; readonly qualitative: boolean }[] }[]
+  readonly individuals: readonly { readonly id: string; readonly name: string }[]
   readonly relations: readonly { readonly id: string; readonly symbol: string; readonly label: string; readonly pairs: readonly (readonly [string, string])[] }[]
 }
 
@@ -17,9 +17,7 @@ export interface PlacedIndividual {
   readonly id: string
   readonly cx: number
   readonly cy: number
-  readonly symbol: string
   readonly name: string
-  readonly lines: readonly { readonly text: string; readonly qualitative: boolean; readonly y: number; readonly w: number }[]
 }
 
 export interface PlacedEdge {
@@ -34,7 +32,6 @@ export interface PlacedEdge {
 
 export interface StructureLayout {
   readonly width: number
-  readonly height: number
   readonly viewBox: string
   readonly individuals: readonly PlacedIndividual[]
   readonly edges: readonly PlacedEdge[]
@@ -53,13 +50,12 @@ function centres(n: number, spacing: number): { x: number; y: number }[] {
 }
 
 export function layoutStructure(input: LayoutInput): StructureLayout {
-  const spacing = Math.max(SPACING, ...input.relations.map(r => textWidth(r.label, FONT - 1) + 2 * DISC_R + 34), ...input.individuals.flatMap(o => o.properties.map(p => textWidth(p.label, FONT - 1) + 24)))
+  const spacing = Math.max(SPACING, ...input.relations.map((r) => textWidth(r.label, FONT - 1) + 2 * DISC_R + 34), ...input.individuals.map((o) => textWidth(o.name, FONT) + 24))
   const pos = centres(input.individuals.length, spacing)
   const at = new Map(input.individuals.map((o, k) => [o.id, pos[k] as { x: number; y: number }]))
   const individuals: PlacedIndividual[] = input.individuals.map((o, k) => {
     const c = pos[k] as { x: number; y: number }
-    const lines = o.properties.map((p, j) => ({ text: p.label, qualitative: p.qualitative, y: c.y + DISC_R + 2 * LINE + j * LINE, w: textWidth(p.label, FONT - 1) + 10 }))
-    return { id: o.id, cx: c.x, cy: c.y, symbol: o.symbol, name: o.name, lines }
+    return { id: o.id, cx: c.x, cy: c.y, name: o.name }
   })
   // One edge per relation and unordered pair; bows are numbered per unordered pair.
   const bows = new Map<string, number>()
@@ -82,7 +78,15 @@ export function layoutStructure(input: LayoutInput): StructureLayout {
         const path = `M${pa.x - 8} ${pa.y - DISC_R + 2}C${pa.x - 26} ${pa.y - DISC_R - h} ${pa.x + 26} ${pa.y - DISC_R - h} ${pa.x + 8} ${pa.y - DISC_R + 2}`
         // A loop carries the symbol only: the full label is on the relation's other edges or in the legend.
         const lw = textWidth(r.symbol, FONT - 1) + 12
-        edges.push({ key, relation: r.id, from: a, to: a, path, heads: [arrowHead({ x: pa.x + 8, y: pa.y - DISC_R + 2 }, -6, 14)], label: { x: pa.x, y: pa.y - DISC_R - h * 0.75, text: r.symbol, w: lw } })
+        edges.push({
+          key,
+          relation: r.id,
+          from: a,
+          to: a,
+          path,
+          heads: [arrowHead({ x: pa.x + 8, y: pa.y - DISC_R + 2 }, -6, 14)],
+          label: { x: pa.x, y: pa.y - DISC_R - h * 0.75, text: r.symbol, w: lw },
+        })
         continue
       }
       const pair = a < b ? `${a}\u0000${b}` : `${b}\u0000${a}`
@@ -106,12 +110,15 @@ export function layoutStructure(input: LayoutInput): StructureLayout {
       edges.push({ key, relation: r.id, from: a, to: b, path, heads, label: { x: mid.x, y: mid.y, text: r.label, w } })
     }
   }
-  const xs = [...individuals.flatMap((o) => [o.cx - DISC_R, o.cx + DISC_R, ...o.lines.map((l) => o.cx - l.w / 2), ...o.lines.map((l) => o.cx + l.w / 2), o.cx - textWidth(o.name, FONT) / 2, o.cx + textWidth(o.name, FONT) / 2]), ...edges.flatMap((e) => [e.label.x - e.label.w / 2, e.label.x + e.label.w / 2])]
-  const ys = [...individuals.flatMap((o) => [o.cy - DISC_R, o.cy + DISC_R + LINE + 4, ...o.lines.map((l) => l.y + 5)]), ...edges.flatMap((e) => [e.label.y - 10, e.label.y + 10])]
+  const xs = [
+    ...individuals.flatMap((o) => [o.cx - DISC_R, o.cx + DISC_R, o.cx - textWidth(o.name, FONT) / 2, o.cx + textWidth(o.name, FONT) / 2]),
+    ...edges.flatMap((e) => [e.label.x - e.label.w / 2, e.label.x + e.label.w / 2]),
+  ]
+  const ys = [...individuals.flatMap((o) => [o.cy - DISC_R, o.cy + DISC_R + LINE + 4]), ...edges.flatMap((e) => [e.label.y - 10, e.label.y + 10])]
   const pad = 8
   const minX = Math.min(...xs) - pad
   const minY = Math.min(...ys) - pad
   const width = Math.max(...xs) + pad - minX
   const height = Math.max(...ys) + pad - minY
-  return { width: Math.round(width), height: Math.round(height), viewBox: `${minX.toFixed(1)} ${minY.toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}`, individuals, edges }
+  return { width: Math.round(width), viewBox: `${minX.toFixed(1)} ${minY.toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}`, individuals, edges }
 }

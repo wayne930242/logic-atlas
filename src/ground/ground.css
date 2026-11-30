@@ -20,6 +20,33 @@
   align-content: center;
   min-height: 244px;
 }
+.ca-ground-evidence {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ca-ground-evidence > .ca-ground-scroll {
+  max-width: 100%;
+}
+.ca-ground-answer .ca-ground-question {
+  font-size: 1rem;
+  color: var(--foreground);
+  margin: 0 0 8px;
+}
+.ca-ground-properties small,
+.ca-ground-switch-label small {
+  color: var(--muted-foreground);
+  font-weight: normal;
+  white-space: nowrap;
+}
+.ca-ground-properties tr[data-differs='true'] {
+  background: var(--ca-amber-fill);
+}
+.ca-ground-outline {
+  font-size: 13px;
+  padding-inline-start: 1.5em;
+}
 .ca-ground-stage > svg {
   justify-self: center;
 }

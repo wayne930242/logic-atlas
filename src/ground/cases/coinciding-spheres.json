@@ -31,10 +31,10 @@
     {
       "id": "coinciding",
       "show": ["relations", "verdicts"],
-      "label": { "zh-TW": "兩球重合", "en": "The spheres coincide" },
+      "label": { "zh-TW": "兩球重合", "en": "Coinciding spheres" },
       "premises": { "necessitation": "off" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "弱可分辨性方案與存在方案能否說明兩球相異", "en": "Can the weak-discernibility and existence proposals explain the spheres' distinctness?" },
+      "test": { "zh-TW": "距離為零還能區分兩個重合的球嗎？", "en": "Can zero distance distinguish coincident spheres?" },
       "expect": {
         "shared": true,
         "weak": false,
@@ -45,10 +45,10 @@
     {
       "id": "coinciding-necessitation",
       "show": ["relations", "verdicts"],
-      "label": { "zh-TW": "重合，並接受立基的必然性", "en": "Coinciding, with grounding necessitation" },
+      "label": { "zh-TW": "要求立基保證結論", "en": "Require a guarantee" },
       "premises": { "necessitation": "on" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "弱可分辨性方案的判決", "en": "The weak-discernibility proposal's verdict" },
+      "test": { "zh-TW": "若完整立基保證結論，關係方案會把兩球判成什麼？", "en": "If full grounds guarantee the conclusion, what does the relation proposal imply?" },
       "expect": { "proposals": { "weak": "necessitation-conflict", "existence": "explained" } }
     }
   ]

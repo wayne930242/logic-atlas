@@ -6,8 +6,6 @@ import type { GroundMessages } from './zh.ts'
 
 /** The ground figures' interface text in English. */
 
-const list = (xs: readonly string[]): string => xs.join(', ')
-
 const VERDICT: Readonly<Record<ProposalVerdict, string>> = {
   explained: 'explained',
   'no-ground': 'no ground',
@@ -25,32 +23,47 @@ export const GROUND_EN: GroundMessages = {
   yes: 'yes',
   no: 'no',
   structure: (n: number) => `Case structure, ${n} individuals`,
-  individual: (name: string, props: readonly string[]) => (props.length === 0 ? name : `${name}: ${list(props)}`),
   selectIndividual: (name: string) => `Select ${name}`,
   relationLabel: (symbol: string, label: string) => (label === symbol ? symbol : `${symbol}: ${label}`),
   relationLegend: 'Relations',
   nonQualitative: 'non-qualitative',
-  holdsFacts: 'Holds:',
   pairHeading: (a: string, b: string) => `${a} and ${b}`,
   sameIndividual: 'The two names refer to one individual',
   distinctIndividuals: 'The two names refer to different individuals',
   details: 'Calculation details',
   download: 'Download image',
   modes: { structure: 'Structure', discern: 'Discernibility', proposals: 'Proposal comparison', checker: 'Grounding' },
-  shared: 'shared',
-  differs: 'distinctive',
   reflexive: 'reflexive',
   irreflexive: 'irreflexive',
   neither: 'neither',
-  moreSteps: (n: number) => `${n} more steps`,
   grounds: 'Grounds',
-  selfCycle: 'partially grounds itself',
-  fullGround: (grounds: string, target: string) => `${grounds} fully grounds ${target}`,
+  identicalTo: (name: string) => `identical to ${name}`,
+  assumesName: 'You must already know which individual the name picks out.',
+  relationQ: 'Can a relation distinguish them?',
+  groundsQ: 'Is there a full ground for this fact?',
+  propertyQ: 'Can a qualitative property tell these individuals apart?',
+  proposalQ: (name: string, same: boolean) => `Can the ${name} explain ${same ? 'this individual’s self-identity' : 'why these individuals differ'}?`,
+  alike: 'No: they share every qualitative property',
+  apart: 'Yes: only one has the property',
+  missing: 'There is no qualitative difference to explain their distinctness.',
+  counted: 'They share every property counted by the identity condition.',
+  distinctTest: 'The proposal needs a property that belongs to one but not the other.',
+  identityTest: 'Meeting this condition does not by itself entail identity.',
+  relationYes: (r: string) => `Yes: the relation “${r}” tells them apart`,
+  relationNo: 'No: this relation does not distinguish them',
+  distanceWhy: 'They bear this relation to one another, but at least one does not bear it to itself.',
+  circularIdentity: (n: string) => `No: “identical to ${n}” assumes the answer`,
+  cycleQ: 'Does the explanation rely on the fact it set out to explain?',
+  cycleYes: 'Yes: the explanation comes full circle',
+  cycleNo: 'No: this derivation does not come full circle',
+  circleMeaning: 'If nothing partially grounds itself, at least one premise must go.',
+  separateMeaning: 'Blocking the circle does not justify the new premise.',
+  existGrounds: 'Yes: their respective existences suffice on this proposal',
+  existMeaning: 'The grounds are their existences, not the fact that those existences differ.',
+  presetSet: 'Set by this step',
   noFullGround: 'No full ground',
   answered: (label: string, value: string) => `${label}: ${value}`,
   propertiesHeading: 'Properties',
-  propertyColumn: 'Property',
-  kindColumn: 'Kind',
   qualitative: 'qualitative',
   haecceity: 'haecceity',
   sharesAll: 'They share every qualitative property',
@@ -76,7 +89,7 @@ export const GROUND_EN: GroundMessages = {
   checkFails: (who: string) => `fails: ${who} bears it to itself`,
   checkFailsReflexive: (who: string) => `fails: ${who} does not bear it to itself`,
   irreflexiveWitness: (r: string) => `Irreflexive witness: ${r}`,
-  noIrreflexiveWitness: 'No irreflexive relation holds between them',
+  noIrreflexiveWitness: 'No relation links them that nothing can bear to itself.',
   proposalsHeading: 'Verdicts of the proposals',
   proposalColumn: 'Proposal',
   verdictColumn: 'Verdict',
@@ -89,19 +102,19 @@ export const GROUND_EN: GroundMessages = {
   verdictReason: (v: ProposalVerdict, same: boolean, necessitationOff: boolean): string => {
     switch (v) {
       case 'explained':
-        return same ? 'the identity clause’s ground obtains' : 'the distinctness clause’s ground obtains'
+        return same ? 'Yes: the proposal accounts for identity' : 'Yes: the proposal accounts for distinctness'
       case 'no-ground':
-        if (necessitationOff) return 'identity no longer follows, but there is still no ground for distinctness'
-        return same ? 'the identity clause’s ground does not obtain' : 'the distinctness clause’s ground does not obtain'
+        if (necessitationOff) return 'No: identity no longer follows, but the difference remains unexplained'
+        return same ? 'No: it gives no reason for identity' : 'No: it gives no reason for distinctness'
       case 'necessitation-conflict':
-        return 'the identity clause’s ground obtains; by grounding necessitation they would be identical, against the case'
+        return 'It says they are one, although the case stipulates two'
       case 'trivial':
         return 'it obtains only through non-qualitative properties or haecceities'
       case 'same-ground':
         return 'identity and distinctness have the same full ground'
     }
   },
-  scopeNote: '“All properties” and “all relations” cover only the properties and relations this case lists.',
+  scopeNote: 'Only the properties and relations in this case are counted.',
   premisesHeading: 'Premises',
   premiseNames: {
     conjunction: 'Conjuncts ground a conjunction',
@@ -110,25 +123,24 @@ export const GROUND_EN: GroundMessages = {
     universal: 'Range of universals',
     equivalents: 'Equivalents share grounds',
     transitivity: 'Partial ground is transitive',
-    necessitation: 'Grounding necessitation',
+    necessitation: 'Full grounds guarantee the conclusion',
     existence: 'Reading of existence',
-    scope: 'Range of properties',
+    scope: 'Properties counted',
   },
   defNoun: (name: string) => (name === 'Irr' ? 'irreflexivity' : name === 'Refl' ? 'reflexivity' : name),
   defPremise: (name: string) => (name === 'Irr' ? 'Definition of irreflexivity' : name === 'Refl' ? 'Definition of reflexivity' : `Definition of ${name}`),
-  claimPremise: (label: string) => label,
   premiseValues: {
     on: 'on',
     off: 'off',
     unrestricted: 'unrestricted',
     restricted: 'restricted',
-    quantified: '∃y(y=a)',
-    predicate: 'Ea',
+    quantified: 'something is identical to it',
+    predicate: 'a property of the individual',
     qualitative: 'qualitative',
     nonhaecceitistic: 'with non-qualitative',
     all: 'with haecceities',
-    conditional: '∀x∀y(Rxy→x≠y)',
-    negation: '∀x¬Rxx',
+    conditional: 'related individuals must differ',
+    negation: 'nothing relates to itself',
   },
   defLabels: {
     Irr: (args: readonly Printed[]): Printed => {
@@ -140,10 +152,6 @@ export const GROUND_EN: GroundMessages = {
       return { text: `${r.text} is reflexive`, latex: `${r.latex}\\text{ is reflexive}` }
     },
   },
-  targetHeading: 'Target',
-  selfGrounds: 'partially grounds itself, against the irreflexivity of ground',
-  otherSelfGrounds: (fact: string) => `The target does not ground itself, but ${fact} partially grounds itself, against the irreflexivity of ground`,
-  noSelfGround: 'No fact partially grounds itself',
   chainHeading: 'Chain',
   rules: {
     conjunction: 'conjuncts ground a conjunction',
@@ -165,11 +173,7 @@ export const GROUND_EN: GroundMessages = {
   variantsDiffer: (noun: string) => `The definitions of ${noun} differ on this structure`,
   showGrounds: (fact: string) => `Show the grounds of ${fact}`,
   presetsHeading: 'Presets',
-  presetCheck: (test: string, expected: boolean, actual: boolean) => `Check “${test}”: expected ${expected ? 'yes' : 'no'}, got ${actual ? 'yes' : 'no'}`,
-  presetMatches: 'match',
-  presetDiffers: 'mismatch',
-  presetResult: (test: string, ok: boolean) => `Check “${test}”: ${ok ? 'the result matches the expectation' : 'the result does not match the expectation'}`,
-  finiteNote: 'Computed under the current premises on this finite structure.',
+  presetMismatch: 'The result differs from this step’s prediction.',
   tableCaption: 'Verdicts of the proposals',
   caseColumn: 'Case',
   expand: (row: string, proposal: string) => `Show the details of ${row} under the ${proposal}`,

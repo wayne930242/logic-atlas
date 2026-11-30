@@ -167,7 +167,7 @@ export const presetSchema = z
     premises: premiseSettingsSchema.optional(),
     query: querySchema,
     show: z.array(sectionSchema).optional(),
-    /** The check's name, shown with the result. */
+    /** The article step's question, shown above its computed answer. */
     test: groundTextSchema.optional(),
     expect: z.union([pairExpectSchema, groundExpectSchema]),
   })

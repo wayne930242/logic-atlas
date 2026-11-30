@@ -85,9 +85,11 @@ export function PremiseSwitches({
   c,
   keys,
   values,
+  preset,
   onChange,
 }: {
   readonly c: GroundCase
+  readonly preset?: GroundPreset
   readonly keys: readonly string[]
   readonly values: Readonly<Record<string, string>>
   readonly onChange: (key: string, value: string) => void
@@ -100,8 +102,15 @@ export function PremiseSwitches({
         const label = premiseLabel(c, key, t)
         return (
           <div key={key} className="ca-ground-switch" data-premise={key}>
-            <span className="ca-ground-switch-label">{label}</span>
-            <Segmented label={label} options={premiseValues(c.space, key).map((v) => ({ value: v, label: t.premiseValues[v] ?? v }))} value={values[key] ?? ''} onChange={(v) => onChange(key, v)} />
+            <span className="ca-ground-switch-label">
+              {label} {preset?.premises?.[key] !== undefined && <small>{t.presetSet}</small>}
+            </span>
+            <Segmented
+              label={label}
+              options={premiseValues(c.space, key).map((v) => ({ value: v, label: t.premiseValues[v] ?? v }))}
+              value={values[key] ?? ''}
+              onChange={(v) => onChange(key, v)}
+            />
           </div>
         )
       })}
@@ -124,8 +133,6 @@ export function PresetBar({
 }) {
   const t = useGroundMessages()
   if (presets.length === 0) return null
-  const current = presets.find((p) => p.id === active)
-  const test = current === undefined ? undefined : (groundText(current.test, t.locale) ?? groundText(current.label, t.locale) ?? current.id)
   return (
     <div className="ca-ground-presets">
       <div className="ca-ground-preset-list" role="group" aria-label={t.presetsHeading}>
@@ -135,9 +142,9 @@ export function PresetBar({
           </button>
         ))}
       </div>
-      {current !== undefined && test !== undefined && mismatches !== undefined && (
-        <p className="ca-ground-preset-check ca-small" data-ok={mismatches.length === 0 ? 'true' : 'false'} aria-live="polite" hidden={mismatches.length === 0}>
-          {t.presetResult(test, mismatches.length === 0)}
+      {mismatches !== undefined && (
+        <p className="ca-ground-preset-check ca-small" data-ok={String(!mismatches.length)} hidden={!mismatches.length} role="status">
+          {t.presetMismatch}
         </p>
       )}
     </div>

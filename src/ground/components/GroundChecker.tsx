@@ -15,7 +15,7 @@ import { FactMath, GroundProblems, GroundRoot, PremiseSwitches, PresetBar } from
 import { caseSymbols, claimLabel, resolvePresets, useGroundCase } from './case-text.ts'
 import { Computation, FigureHead, Headline } from './figure-frame.tsx'
 import { groundText } from '../data/load.ts'
-import { StructurePicture } from './StructureView.tsx'
+import { RelationList, StructurePicture } from './StructureView.tsx'
 import { usePremiseState } from './use-premises.ts'
 
 export interface GroundCheckerProps extends GroundCommonProps {
@@ -83,37 +83,20 @@ function CheckerLoaded(props: GroundCheckerProps & { readonly c: GroundCase; rea
   }
   const a = result.a
   const fact = (n: number) => a.graph.facts[n]?.formula
-  const truths = c.structure.relations.flatMap((r) =>
-    r.pairs
-      .filter(([x, y]) => x !== y)
-      .map(([x, y]) => ({
-        op: 'pred' as const,
-        pred: { kind: 'rel' as const, id: r.id },
-        args: [
-          { kind: 'name' as const, name: x },
-          { kind: 'name' as const, name: y },
-        ],
-      })),
-  )
-  const focusFact = a.cycleFact ?? a.target
-  const label = focusFact === undefined ? undefined : fact(focusFact)
-  const focusText = label ? printFact(label, symbols).text : ''
-  const firstGround = a.target === undefined ? undefined : a.graph.sets[a.graph.groundsOf[a.target]?.find((n) => !a.graph.sets[n]?.partial) ?? -1]
   const isGrounds = reading?.query.kind === 'grounds'
-  const members = firstGround?.members.map((n) => printFact(a.graph.facts[n]!.formula, symbols).text).join(', ')
-  const headline = isGrounds
-    ? firstGround
-      ? t.fullGround(members || '∅', printFact(a.graph.facts[a.target!]!.formula, symbols).text)
-      : t.noFullGround
-    : a.cycleFact !== undefined
-      ? `${focusText} ${t.selfCycle}`
-      : t.noSelfGround
+  const full = (a.target === undefined ? [] : (a.graph.groundsOf[a.target] ?? [])).map((n) => a.graph.sets[n]!).filter((set) => !set.partial)
+  const cycle = a.cycleFact !== undefined && (!state.active || a.target === undefined || a.cycleFact === a.target)
+  const headline = isGrounds ? (full.length ? t.clauseHolds : t.noFullGround) : cycle ? t.cycleYes : t.cycleNo
+  const existenceGrounds =
+    isGrounds && full.some((set) => c.claims.some((claim) => set.rule === `claim:${claim.id}` && claim.proposal?.id === 'existence' && claim.proposal.clause === 'distinctness'))
+  const note = existenceGrounds ? t.existMeaning : isGrounds ? t.scopeNote : cycle ? t.circleMeaning : t.separateMeaning
   const visibleSwitches = props.switches ?? defaultSwitches(c)
   const controls = (
     <PremiseSwitches
       c={c}
       keys={visibleSwitches}
       values={state.values}
+      preset={state.active}
       onChange={(k, v) => {
         state.setPremise(k, v)
         setPicked(undefined)
@@ -124,16 +107,8 @@ function CheckerLoaded(props: GroundCheckerProps & { readonly c: GroundCase; rea
     <>
       {picked && fact(picked.fact) && <GroundSets c={c} a={a} fact={picked.fact} t={t} symbols={symbols} onPick={pick} />}
       {!picked && <TargetGrounds c={c} a={a} t={t} symbols={symbols} onPick={pick} />}
-      {truths.length > 0 && (
-        <p className="ca-small">
-          {t.holdsFacts}{' '}
-          {truths.map((f, k) => (
-            <span key={k} className="ca-ground-fact">
-              <FactMath fact={f} symbols={symbols} />{' '}
-            </span>
-          ))}
-        </p>
-      )}
+      {a.chain && <Chain c={c} a={a} t={t} symbols={symbols} onPick={pick} />}
+      <RelationList c={c} />
       {a.graph.claimFailures.map((f, k) => (
         <p key={k} data-claim-fails={f.claim}>
           {t.claimFailure(claimLabel(c, f.claim, t), printFact(a.graph.facts[f.grounded]!.formula, symbols).text)}
@@ -150,10 +125,18 @@ function CheckerLoaded(props: GroundCheckerProps & { readonly c: GroundCase; rea
     <>
       <FigureHead mode="checker" title={groundText(c.doc.title, t.locale)} />
       <div className="ca-ground-stage ca-ground-result" data-self-ground={String(a.selfGrounding.length > 0)}>
-        <StructurePicture c={c} />
+        <StructurePicture c={c} relations={Object.keys(reading?.premises ?? {}).some((key) => key.startsWith('def:'))} />
         <div>
-          <Headline note={!isGrounds && !a.chain && focusText ? `${t.targetHeading}: ${focusText}` : undefined}>{headline}</Headline>
-          {a.chain && <Chain c={c} a={a} t={t} symbols={symbols} onPick={pick} />}
+          <Headline question={groundText(state.active?.test, t.locale) ?? (isGrounds ? t.groundsQ : t.cycleQ)} note={note}>
+            {existenceGrounds ? t.existGrounds : headline}
+          </Headline>
+          {a.chain && (
+            <ol aria-label={t.chainHeading} className="ca-ground-outline">
+              {a.chain.slice(0, 8).map((r, i) => (
+                <li key={i}>{ruleText(c, r, t)}</li>
+              ))}
+            </ol>
+          )}
         </div>
       </div>
       <PresetBar
@@ -167,9 +150,9 @@ function CheckerLoaded(props: GroundCheckerProps & { readonly c: GroundCase; rea
         mismatches={state.mismatches}
       />
       <Computation
-        key={`${reading?.id ?? ''}:${picked?.seq ?? 0}`}
+        step={reading?.id}
         initial={picked || !visibleSwitches.length ? 'grounds' : 'controls'}
-        open={picked ? true : undefined}
+        reveal={picked?.seq}
         modes={[...(visibleSwitches.length ? [{ id: 'controls', label: t.premisesHeading, body: controls }] : []), { id: 'grounds', label: t.grounds, body: details }]}
       />
     </>
@@ -205,9 +188,9 @@ function FactButton({
 
 function Chain({ c, a, t, symbols, onPick }: { readonly c: GroundCase; readonly a: GroundAnalysis; readonly t: GroundMessages; readonly symbols: Symbols; readonly onPick: (n: number) => void }) {
   const chain = a.chain ?? []
-  const rows = (steps: readonly ChainRow[], start: number) => (
-    <ol className="ca-ground-chain" start={start} aria-label={t.chainHeading}>
-      {steps.map((row, k) => (
+  return (
+    <ol className="ca-ground-chain" aria-label={t.chainHeading}>
+      {chain.map((row, k) => (
         <li key={k} data-rule={row.rule}>
           <span className="ca-ground-step">
             <FactButton a={a} n={row.from} symbols={symbols} t={t} onPick={onPick} /> <span aria-hidden="true">≺</span> <FactButton a={a} n={row.to} symbols={symbols} t={t} onPick={onPick} />
@@ -216,17 +199,6 @@ function Chain({ c, a, t, symbols, onPick }: { readonly c: GroundCase; readonly 
         </li>
       ))}
     </ol>
-  )
-  return (
-    <>
-      {rows(chain.slice(0, 8), 1)}
-      {chain.length > 8 && (
-        <details>
-          <summary>{t.moreSteps(chain.length - 8)}</summary>
-          {rows(chain.slice(8), 9)}
-        </details>
-      )}
-    </>
   )
 }
 
@@ -276,7 +248,7 @@ function GroundSets({
   readonly fact: number
   readonly t: GroundMessages
   readonly symbols: Symbols
-  readonly onPick?: (n: number) => void
+  readonly onPick: (n: number) => void
 }) {
   const f = a.graph.facts[fact]?.formula
   if (f === undefined) return null
@@ -296,7 +268,7 @@ function GroundSets({
                 ? t.zeroGround
                 : s.members.map((m) => (
                     <span key={m} className="ca-ground-fact">
-                      {onPick === undefined ? <FactMath fact={a.graph.facts[m]?.formula ?? f} symbols={symbols} /> : <FactButton a={a} n={m} symbols={symbols} t={t} onPick={onPick} />}{' '}
+                      <FactButton a={a} n={m} symbols={symbols} t={t} onPick={onPick} />{' '}
                     </span>
                   ))}
               <span className="ca-ground-rule ca-muted">{ruleText(c, { rule: s.rule, steps: 1 }, t)}</span>
