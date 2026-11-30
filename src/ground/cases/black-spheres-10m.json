@@ -50,6 +50,7 @@
   "presets": [
     {
       "id": "clause-distinct",
+      "show": ["verdicts", "controls"],
       "label": { "zh-TW": "第 1 步：相異條款", "en": "Step 1: the distinctness clause" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
       "test": { "zh-TW": "有沒有只屬於一球的質性性質", "en": "Is there a qualitative property only one sphere has?" },
@@ -57,6 +58,7 @@
     },
     {
       "id": "clause-identity",
+      "show": ["verdicts", "controls"],
       "label": { "zh-TW": "第 2 步：同一條款", "en": "Step 2: the identity clause" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
       "test": { "zh-TW": "同一條款所列的立基是否成立", "en": "Does the identity clause's ground obtain?" },
@@ -64,6 +66,7 @@
     },
     {
       "id": "necessitation",
+      "show": ["verdicts", "controls"],
       "label": { "zh-TW": "第 3 步：接受立基的必然化", "en": "Step 3: grounding necessitation" },
       "premises": { "necessitation": "on" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
@@ -72,6 +75,7 @@
     },
     {
       "id": "no-necessitation",
+      "show": ["verdicts", "controls"],
       "label": { "zh-TW": "不接受立基的必然化", "en": "Without grounding necessitation" },
       "premises": { "necessitation": "off" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },

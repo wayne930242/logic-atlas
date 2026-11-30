@@ -42,7 +42,7 @@ export function GroundRoot({ locale, name, caption, children }: { readonly local
 function RootBox({ name, caption, children }: { readonly name: string; readonly caption?: ReactNode; readonly children: ReactNode }) {
   const t = useGroundMessages()
   return (
-    <figure className={`ca-root not-prose ca-ground ca-ground-${name}`} lang={t.locale}>
+    <figure className={`ca-root not-prose ca-panel ca-ground ca-ground-${name}`} lang={t.locale}>
       {children}
       {caption !== undefined && <figcaption className="ca-ground-caption ca-muted">{caption}</figcaption>}
     </figure>
@@ -130,13 +130,13 @@ export function PresetBar({
     <div className="ca-ground-presets">
       <div className="ca-ground-preset-list" role="group" aria-label={t.presetsHeading}>
         {presets.map((p) => (
-          <button key={p.id} type="button" className="ca-ground-preset" data-preset={p.id} aria-pressed={p.id === active} onClick={() => onPick(p)}>
+          <button key={p.id} type="button" className="ca-btn ca-btn-outline ca-ground-preset" data-preset={p.id} aria-pressed={p.id === active} onClick={() => onPick(p)}>
             {groundText(p.label, t.locale)}
           </button>
         ))}
       </div>
       {current !== undefined && test !== undefined && mismatches !== undefined && (
-        <p className="ca-ground-preset-check ca-small" data-ok={mismatches.length === 0 ? 'true' : 'false'} aria-live="polite">
+        <p className="ca-ground-preset-check ca-small" data-ok={mismatches.length === 0 ? 'true' : 'false'} aria-live="polite" hidden={mismatches.length === 0}>
           {t.presetResult(test, mismatches.length === 0)}
         </p>
       )}

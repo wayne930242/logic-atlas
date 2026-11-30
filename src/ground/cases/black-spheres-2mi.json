@@ -53,6 +53,7 @@
   "presets": [
     {
       "id": "shared-qualities",
+      "show": ["structure", "properties", "discern"],
       "label": { "zh-TW": "兩球共有一切質性性質", "en": "The spheres share every qualitative property" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
       "test": { "zh-TW": "性質方案能否說明兩球相異", "en": "Can the property proposal explain the spheres' distinctness?" },
@@ -66,6 +67,7 @@
     },
     {
       "id": "haecceity",
+      "show": ["properties", "verdicts"],
       "label": { "zh-TW": "把「與 Castor 同一」算成性質", "en": "Count “being identical to Castor” as a property" },
       "premises": { "scope": "all" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
@@ -74,6 +76,7 @@
     },
     {
       "id": "weak",
+      "show": ["relations", "verdicts"],
       "label": { "zh-TW": "從性質到關係：相距兩英里", "en": "From properties to relations: two miles apart" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
       "test": { "zh-TW": "弱可分辨性方案能否說明兩球相異", "en": "Can the weak-discernibility proposal explain the spheres' distinctness?" },

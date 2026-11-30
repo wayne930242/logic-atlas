@@ -13,6 +13,7 @@ describe('GroundChecker', () => {
     const { container } = render(<GroundChecker doc={getGroundCase('black-spheres-2mi')} initialPreset="irr-conditional" />)
     expect(rules(container)).toEqual(['disjunction', 'equivalents', 'universal', 'claim:weak-distinct', 'transitivity'])
     expect(container.querySelector('.ca-ground-preset-check')?.getAttribute('data-ok')).toBe('true')
+    fireEvent.click(screen.getByText('計算細節'))
     const definition = screen.getByRole('group', { name: '非自反性的定義' })
     fireEvent.click(within(definition).getByRole('button', { name: '∀x¬Rxx' }))
     expect(rules(container)).toEqual([])
@@ -33,6 +34,32 @@ describe('GroundChecker', () => {
 })
 
 describe('DiscernibilityPanel', () => {
+  it('switches focus with the preset and keeps every table inside a closed drawer', () => {
+    const { container } = render(<DiscernibilityPanel doc={getGroundCase('black-spheres-2mi')} initialPreset="shared-qualities" locale="en" />)
+    const drawer = () => container.querySelector('details') as HTMLDetailsElement
+    expect(drawer()).not.toBeNull()
+    expect(drawer().open).toBe(false)
+    expect([...container.querySelectorAll('table')].every((table) => drawer().contains(table))).toBe(true)
+    expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('share every qualitative property')
+    fireEvent.click(container.querySelector('[data-preset="weak"]') as Element)
+    expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('Weakly discernible')
+    expect(container.querySelector('.ca-ground-edge[data-witness="true"]')).not.toBeNull()
+    fireEvent.click(drawer().querySelector('summary') as Element)
+    expect(drawer().querySelector('[data-mode="relations"]')?.hasAttribute('hidden')).toBe(false)
+    fireEvent.click(within(drawer()).getByRole('button', { name: 'Properties' }))
+    expect(drawer().querySelector('[data-mode="properties"]')?.hasAttribute('hidden')).toBe(false)
+    expect(drawer().querySelectorAll('[data-mode]:not([hidden])')).toHaveLength(1)
+  })
+
+  it('uses the host focus again when a reader leaves the preset', () => {
+    const { container } = render(<DiscernibilityPanel doc={getGroundCase('black-spheres-2mi')} show={['verdicts']} initialPreset="weak" />)
+    const mode = () => container.querySelector('[data-mode]:not([hidden])')?.getAttribute('data-mode')
+    expect(mode()).toBe('relations')
+    fireEvent.click(container.querySelector('[data-individual="pollux"]') as Element)
+    expect(mode()).toBe('verdicts')
+    expect(container.querySelector('.ca-ground-stage')?.getAttribute('data-pair')).toBe('pollux,pollux')
+  })
+
   it('picks a pair by clicking or pressing Enter on two individuals', () => {
     const { container } = render(<DiscernibilityPanel doc={getGroundCase('eiffel-self')} />)
     expect(container.querySelector('.ca-ground-side')?.getAttribute('data-pair')).toBe('eiffel,eiffel')
@@ -48,6 +75,7 @@ describe('DiscernibilityPanel', () => {
     expect(verdict()).toBe('necessitation-conflict')
     fireEvent.click(within(screen.getByRole('group', { name: '立基的必然性' })).getByRole('button', { name: '關' }))
     expect(verdict()).toBe('no-ground')
+    expect(container.querySelector('.ca-ground-headline')?.textContent).toBe('性質方案：沒有立基')
     expect(container.textContent).toContain('不再推出同一，但仍說不出相異的立基')
   })
 })
@@ -61,6 +89,7 @@ describe('ProposalTable', () => {
     const { container } = render(<ProposalTable rows={rows} proposals={['property', 'weak']} />)
     const cells = [...container.querySelectorAll('td[data-verdict]')].map((td) => td.getAttribute('data-verdict'))
     expect(cells).toEqual(['explained', 'explained', 'necessitation-conflict', 'explained'])
+    fireEvent.click(screen.getByText('計算細節'))
     fireEvent.click(container.querySelector('tr[data-row="1"] td[data-proposal="weak"] button') as Element)
     expect(container.querySelector('.ca-ground-side')?.getAttribute('data-pair')).toBe('castor,pollux')
   })
@@ -74,6 +103,6 @@ describe('StructureView', () => {
       </LocaleProvider>,
     )
     expect(container.textContent).toContain('two miles apart')
-    expect(container.querySelector('[data-qualitative="false"]')?.textContent).toBe('two miles from Castor')
+    expect(container.querySelector('[data-qualitative="false"]')?.textContent).toBe('two miles from Castor · distinctive')
   })
 })

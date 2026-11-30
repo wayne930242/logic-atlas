@@ -30,6 +30,7 @@
   "presets": [
     {
       "id": "coinciding",
+      "show": ["relations", "verdicts"],
       "label": { "zh-TW": "兩球重合", "en": "The spheres coincide" },
       "premises": { "necessitation": "off" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
@@ -43,6 +44,7 @@
     },
     {
       "id": "coinciding-necessitation",
+      "show": ["relations", "verdicts"],
       "label": { "zh-TW": "重合，並接受立基的必然性", "en": "Coinciding, with grounding necessitation" },
       "premises": { "necessitation": "on" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },

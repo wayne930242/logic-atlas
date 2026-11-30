@@ -549,7 +549,7 @@ the expectations not met (empty when all hold); a document that does not check t
 - `ground`: `claims`, each a proposal's clause (`{ id, proposal, clause }`) or written out
   (`{ id, grounded, full | partial, some? }`, schematic in its free variables); `targets`, closed formulas.
 - `premises`: defaults over the built-in ones; `switches`: the premises `GroundChecker` shows.
-- `presets`: `{ id, label, premises?, query, test?, expect }`. `query` is `{ kind: "pair", pair }`
+- `presets`: `{ id, label, premises?, query, show?, test?, expect }`. `query` is `{ kind: "pair", pair }`
   (expect `shared`, `propertyDiscernible`, `absolute`, `relative`, `weak`, `irreflexiveWitness`,
   `allReflexive`, `proposals: { id: verdict }`, `clauses: { id: { identity?, distinctness? } }`),
   `{ kind: "cycle", target? }` or `{ kind: "grounds", target }` (expect `selfGround`, `selfGroundFact`,
@@ -568,24 +568,34 @@ and `necessitation` (`on`/`off`); `universal` (`unrestricted`/`restricted`); `ex
 
 ### Figures
 
+The card shows the graph and its computed result before any tables.
+**Calculation details** opens a drawer with one mode at a time; every mode is present in the server-rendered markup.
+**Download image** saves the current graph and headline as an SVG in the figure's language.
+
 - `StructureView` (`doc`, `highlight?`): individuals as discs with their names and properties
   (non-qualitative ones in a dashed box), relations as edges labelled on the line (a symmetric pair is
   one line without heads; a reflexive pair a loop marked with the symbol). It judges nothing.
 - `DiscernibilityPanel` (`doc`, `pair?`, `proposals?`, `switches?` `['scope', 'necessitation']`,
-  `presets?`, `initialPreset?`): the structure, where clicking two individuals picks a pair; the
+  `presets?`, `initialPreset?`, `show?`): clicking two individuals picks a pair.
+  `show` takes a list of sections: `structure`, `properties`, `discern`, `relations`, `verdicts`, `controls`.
+  The first detail section selects the drawer's initial mode; `controls` keeps the premise chips on the card.
+  A preset's `show` takes precedence over the host's `show`; changing a premise clears the preset check but keeps answering the same question unless the host supplied its own focus.
+  For `black-spheres-2mi`, set `initialPreset="shared-qualities"` to start with shared properties; the other two buttons change the same graph to the haecceity or weak-discernibility reading.
+  The drawer includes the
   properties table; property, absolute (no automorphism of the qualitative structure swaps them),
   relative and weak discernibility with their witnesses; Wörner's four facts and, for each relation
   between them, whether it is irreflexive or reflexive on the whole domain with the counterexample; and
   each proposal's verdict: `explained`, `no-ground`, `necessitation-conflict` (the identity clause's
   ground obtains for a distinct pair and grounding necessitation is on), `trivial` (only through
   non-qualitative properties or haecceities) or `same-ground`.
-- `ProposalTable` (`rows: [{ doc, pair, label?, premises? }]`, `proposals?`): cases as rows, proposals
-  as columns, each cell a verdict and its reason; a cell opens the row's report below the table.
+- `ProposalTable` (`rows: [{ doc, pair, label?, premises? }]`, `proposals?`): select a case and a proposal to compare verdicts on the graph.
+  The drawer also has the complete comparison matrix; selecting a cell brings that verdict onto the card.
 - `GroundChecker` (`doc`, `target?`, `switches?`, `presets?`, `initialPreset?`): the premise switches,
   the structure with its relational facts, the target and whether some fact partially grounds itself,
   and the engine's chain as text rows (`[X] ≺ [Y]` and the rule; consecutive instance steps of one
   quantifier merge into one row; the last row is transitivity). With no cycle it lists the target's
-  direct grounds and partial grounds; a claim whose ground fails says so; any fact opens its grounds.
+  direct grounds and partial grounds in the drawer, alongside failed claims and premise switches.
+  The first eight chain rows stay on the card; expand the rest or select a fact to inspect its grounds.
   It never draws the argument as boxes and arrows.
 
 ### Engine

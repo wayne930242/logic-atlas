@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { GroundProblem } from '../engine/errors.ts'
 import { groundProblemOf } from '../engine/errors.ts'
 import type { PairAnalysis } from '../data/analyze.ts'
@@ -7,7 +7,10 @@ import type { GroundCase } from '../data/case.ts'
 import { premisesFor } from '../data/case.ts'
 import { groundText, parseGroundJson } from '../data/load.ts'
 import { useGroundMessages } from '../i18n/messages.ts'
-import { PairReport, VerdictCell } from './DiscernibilityPanel.tsx'
+import { PairDetails, VerdictCell } from './PairDetails.tsx'
+import { FigureHead, Headline } from './figure-frame.tsx'
+import { StructurePicture } from './StructureView.tsx'
+import { Segmented } from '../../components/shared/parts.tsx'
 import type { GroundCommonProps, GroundDocInput } from './parts.tsx'
 import { GroundProblems, GroundRoot } from './parts.tsx'
 import { labelOf, proposalLabel } from './case-text.ts'
@@ -46,7 +49,8 @@ const DEFAULT_PROPOSALS = ['property', 'weak', 'existence'] as const
 
 function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) {
   const t = useGroundMessages()
-  const [open, setOpen] = useState<string | undefined>(undefined)
+  const [row, setRow] = useState(0)
+  const [proposal, setProposal] = useState(proposals[0])
   const results = useMemo(
     () =>
       rows.map((row, k): RowResult => {
@@ -68,54 +72,82 @@ function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) 
   const ok = results as Extract<RowResult, { ok: true }>[]
   const first = ok[0]
   const heading = (r: Extract<RowResult, { ok: true }>) => r.label ?? groundText(r.c.doc.title, t.locale) ?? r.c.doc.id
-  const opened = open === undefined ? undefined : ok[Number(open.split(':')[0])]
+  const selected = ok[row] ?? first
+  if (!selected) return <p>{t.tableCaption}: 0</p>
+  const p = selected.a.proposals.find((x) => x.id === proposal) ?? selected.a.proposals[0]
+  const d = selected.a.discernment
+  const scopeAll = premisesFor(selected.c, rows[ok.indexOf(selected)]?.premises).scope === 'all'
+  const matrix = (
+    <div className="ca-ground-scroll">
+      <table className="ca-ground-table ca-ground-matrix">
+        <caption>{t.tableCaption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t.caseColumn}</th>
+            {proposals.map((id) => (
+              <th key={id} scope="col">
+                {first === undefined ? id : proposalLabel(first.c, id, t)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {ok.map((r, k) => (
+            <tr key={k} data-row={k}>
+              <th scope="row">
+                {heading(r)}
+                <span className="ca-small ca-muted"> {t.pairHeading(labelOf(r.c, r.a.discernment.a, t), labelOf(r.c, r.a.discernment.b, t))}</span>
+              </th>
+              {proposals.map((id) => {
+                const p = r.a.proposals.find((x) => x.id === id)
+                return (
+                  <td key={id} data-proposal={id} data-verdict={p?.verdict}>
+                    {p === undefined ? (
+                      '—'
+                    ) : (
+                      <button
+                        type="button"
+                        className="ca-ground-cell"
+                        aria-pressed={r === selected && proposal === id}
+                        aria-label={t.expand(heading(r), proposalLabel(r.c, id, t))}
+                        onClick={() => {
+                          setRow(k)
+                          setProposal(id)
+                        }}
+                      >
+                        <VerdictCell result={p} t={t} />
+                      </button>
+                    )}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
   return (
     <>
-      <div className="ca-ground-scroll">
-        <table className="ca-ground-table ca-ground-matrix">
-          <caption>{t.tableCaption}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{t.caseColumn}</th>
-              {proposals.map((id) => (
-                <th key={id} scope="col">
-                  {first === undefined ? id : proposalLabel(first.c, id, t)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {ok.map((r, k) => (
-              <tr key={k} data-row={k}>
-                <th scope="row">
-                  {heading(r)}
-                  <span className="ca-small ca-muted"> {t.pairHeading(labelOf(r.c, r.a.discernment.a, t), labelOf(r.c, r.a.discernment.b, t))}</span>
-                </th>
-                {proposals.map((id) => {
-                  const p = r.a.proposals.find((x) => x.id === id)
-                  const key = `${k}:${id}`
-                  return (
-                    <td key={id} data-proposal={id} data-verdict={p?.verdict}>
-                      {p === undefined ? (
-                        '—'
-                      ) : (
-                        <button type="button" className="ca-ground-cell" aria-expanded={open === key} aria-label={t.expand(heading(r), proposalLabel(r.c, id, t))} onClick={() => setOpen(open === key ? undefined : key)}>
-                          <VerdictCell result={p} t={t} />
-                        </button>
-                      )}
-                    </td>
-                  )
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <FigureHead mode="proposals" title={heading(selected)} />
+      <div className="ca-ground-stage ca-ground-side" data-pair={`${d.a},${d.b}`}>
+        <StructurePicture c={selected.c} highlight={[d.a, d.b]} witness={d.irreflexiveWitness} haecceities={scopeAll} />
+        <Headline note={p && t.verdictReason(p.verdict, p.same, p.necessitationOff)}>{p ? t.answered(proposalLabel(selected.c, p.id, t), t.verdict[p.verdict]) : t.tableCaption}</Headline>
       </div>
-      {opened !== undefined && (
-        <Fragment key={open}>
-          <PairReport c={opened.c} a={opened.a} t={t} scopeAll={false} />
-        </Fragment>
-      )}
+      <div className="ca-ground-switches">
+        {ok.length > 1 && (
+          <Segmented label={t.caseColumn} options={ok.map((r, k) => ({ value: String(k), label: heading(r) }))} value={String(ok.indexOf(selected))} onChange={(v) => setRow(Number(v))} />
+        )}
+        {p && (
+          <Segmented
+            label={t.proposalColumn}
+            options={selected.a.proposals.map((result) => ({ value: result.id, label: proposalLabel(selected.c, result.id, t) }))}
+            value={p.id}
+            onChange={setProposal}
+          />
+        )}
+      </div>
+      <PairDetails c={selected.c} a={selected.a} t={t} scopeAll={scopeAll} initial="matrix" extra={{ id: 'matrix', label: t.modes.proposals, body: matrix }} />
     </>
   )
 }

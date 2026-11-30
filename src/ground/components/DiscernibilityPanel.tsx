@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
-import type { AbsoluteWitness, Discernment, RelationRow } from '../engine/discern.ts'
+import { PairDetails } from './PairDetails.tsx'
 import { groundProblemOf } from '../engine/errors.ts'
-import type { ProposalResult } from '../engine/proposals.ts'
 import type { PairAnalysis } from '../data/analyze.ts'
 import { analyzePair } from '../data/analyze.ts'
 import type { GroundCase } from '../data/case.ts'
-import type { GroundMessages } from '../i18n/messages.ts'
+import type { PairExpect, Section } from '../data/schema.ts'
+import { FigureHead, Headline } from './figure-frame.tsx'
 import { groundErrorMessage, useGroundMessages } from '../i18n/messages.ts'
 import type { GroundCommonProps, GroundDocInput, GroundPresetsProp } from './parts.tsx'
-import { GroundProblems, GroundRoot, PremiseSwitches, PresetBar, YesNo } from './parts.tsx'
+import { GroundProblems, GroundRoot, PremiseSwitches, PresetBar } from './parts.tsx'
 import { labelOf, proposalLabel, resolvePresets, useGroundCase } from './case-text.ts'
 import { StructurePicture } from './StructureView.tsx'
 import { usePremiseState } from './use-premises.ts'
@@ -21,6 +21,8 @@ export interface DiscernibilityPanelProps extends GroundCommonProps {
   readonly proposals?: readonly string[]
   /** The premise switches shown; default `scope` and `necessitation`. */
   readonly switches?: readonly string[]
+  /** Focus order; the first applicable detail opens in the drawer. An active preset takes precedence. */
+  readonly show?: readonly Section[]
   readonly presets?: GroundPresetsProp
   readonly initialPreset?: string
 }
@@ -53,6 +55,9 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
   const { c, presetList } = props
   const t = useGroundMessages()
   const state = usePremiseState(c, presetList, props.initialPreset)
+  // Editing a premise leaves its question on screen, but not the preset's checkmark.
+  const [editedPreset, setEditedPreset] = useState<typeof state.active>()
+  const topic = state.active ?? (props.show === undefined ? editedPreset : undefined)
   const firstPair = (): readonly [string, string] => {
     const fromPreset = (state.active ?? presetList[0])?.query
     if (props.pair !== undefined) return props.pair
@@ -76,182 +81,63 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
   }
   const select = (id: string) => {
     setPair([shownPair[1], id])
+    setEditedPreset(undefined)
     state.release()
   }
+  const focus = topic?.show ?? props.show
+  const initial = focus?.find((s) => s !== 'structure')
+  const scopeAll = state.premises.scope === 'all'
+  const a = result.a
+  const d = a.discernment
+  const expect = topic?.expect as PairExpect | undefined
+  const proposal = a.proposals.find((p) => expect?.proposals?.[p.id] !== undefined || expect?.clauses?.[p.id] !== undefined) ?? a.proposals[0]
+  const clause = proposal && expect?.clauses?.[proposal.id]
+  let title = d.sharesQualitative ? t.sharesAll : t.sharesNotAll
+  let note = d.same ? t.sameIndividual : t.distinctIndividuals
+  if (clause && proposal) {
+    const identity = clause.identity !== undefined
+    title = t.answered(identity ? t.identityClause : t.distinctnessClause, (identity ? proposal.identity : proposal.distinctness).holds ? t.clauseHolds : t.clauseFails)
+    note = proposalLabel(c, proposal.id, t)
+  } else if ((initial === 'relations' || initial === 'discern' || expect?.weak !== undefined) && (expect?.weak !== undefined || !expect?.proposals)) {
+    title = t.answered(t.discernKinds.weak, d.weak.holds ? t.yes : t.no)
+    if (d.weak.witness) note = t.witnessRelation(labelOf(c, d.weak.witness, t))
+    else if (!d.irreflexiveWitness) note = t.noIrreflexiveWitness
+  } else if (proposal && (initial === 'verdicts' || (expect?.proposals && !focus?.includes('structure')))) {
+    title = t.answered(proposalLabel(c, proposal.id, t), t.verdict[proposal.verdict])
+    note = t.verdictReason(proposal.verdict, proposal.same, proposal.necessitationOff)
+  }
+  const switches = props.switches ?? ['scope', 'necessitation']
+  const controls = (
+    <PremiseSwitches
+      c={c}
+      keys={switches}
+      values={state.values}
+      onChange={(key, value) => {
+        setPair(shownPair)
+        setEditedPreset(topic)
+        state.setPremise(key, value)
+      }}
+    />
+  )
+  const extra = switches.length && !focus?.includes('controls') ? { id: 'controls', label: t.premisesHeading, body: controls } : undefined
   return (
     <>
-      <div className="ca-ground-split">
-        <div className="ca-ground-figure">
-          <StructurePicture c={c} highlight={shownPair} onSelect={select} />
-          <p className="ca-small ca-muted">{t.pickPair}</p>
-        </div>
-        <PairReport c={c} a={result.a} t={t} scopeAll={state.premises.scope === 'all'} />
+      <FigureHead mode="discern" title={t.pairHeading(labelOf(c, d.a, t), labelOf(c, d.b, t))} />
+      <div className="ca-ground-stage ca-ground-side" data-pair={`${d.a},${d.b}`}>
+        <StructurePicture c={c} highlight={shownPair} onSelect={select} witness={d.irreflexiveWitness ?? d.weak.witness} haecceities={scopeAll} />
+        <Headline note={note}>{title}</Headline>
       </div>
-      <PremiseSwitches c={c} keys={props.switches ?? ['scope', 'necessitation']} values={state.values} onChange={state.setPremise} />
-      <PresetBar presets={presetList} active={state.active?.id} onPick={(p) => state.pick(p)} mismatches={state.mismatches} />
+      {focus?.includes('controls') && controls}
+      <PresetBar
+        presets={presetList}
+        active={state.active?.id}
+        onPick={(p) => {
+          if (p.query.kind === 'pair') setPair(p.query.pair)
+          state.pick(p)
+        }}
+        mismatches={state.mismatches}
+      />
+      <PairDetails key={`${topic?.id ?? ''}:${initial ?? ''}`} c={c} a={a} t={t} scopeAll={scopeAll} extra={extra} initial={initial} />
     </>
-  )
-}
-
-function whoOf(c: GroundCase, d: Discernment, of: 'a' | 'b', t: GroundMessages): string {
-  return labelOf(c, of === 'a' ? d.a : d.b, t)
-}
-
-function absoluteText(c: GroundCase, d: Discernment, w: AbsoluteWitness, t: GroundMessages): string {
-  if (w.kind === 'property') return t.witnessProperty(labelOf(c, w.property, t), whoOf(c, d, w.of, t))
-  if (w.kind === 'profile') return t.witnessProfile(labelOf(c, w.relation, t), w.direction === 'out', w.property === undefined ? undefined : labelOf(c, w.property, t), whoOf(c, d, w.of, t))
-  return t.witnessStructure(w.depth)
-}
-
-/** The pair's discernibility and verdicts, as tables and lines; also the expanded cell of `ProposalTable`. */
-export function PairReport({ c, a, t, scopeAll }: { readonly c: GroundCase; readonly a: PairAnalysis; readonly t: GroundMessages; readonly scopeAll: boolean }) {
-  const d = a.discernment
-  const nameA = labelOf(c, d.a, t)
-  const nameB = labelOf(c, d.b, t)
-  const props = d.properties.filter((p) => !p.haecceity || scopeAll)
-  const kinds = [
-    ['property', d.propertyDiscernible.holds, d.propertyDiscernible.witness === undefined ? undefined : t.witnessProperty(labelOf(c, d.propertyDiscernible.witness, t), d.properties.find((p) => p.id === d.propertyDiscernible.witness)?.a === true ? nameA : nameB)],
-    ['absolute', d.absolute.holds, d.absolute.witness === undefined ? undefined : absoluteText(c, d, d.absolute.witness, t)],
-    ['relative', d.relative.holds, d.relative.witness === undefined ? undefined : t.witnessRelation(labelOf(c, d.relative.witness, t))],
-    ['weak', d.weak.holds, d.weak.witness === undefined ? undefined : t.witnessRelation(labelOf(c, d.weak.witness, t))],
-  ] as const
-  const shown = d.relations.filter((r) => r.ab || r.ba)
-  return (
-    <div className="ca-ground-side" data-pair={`${d.a},${d.b}`}>
-      <p className="ca-ground-pair">
-        <strong>{t.pairHeading(nameA, nameB)}</strong> <span className="ca-muted">{d.same ? t.sameIndividual : t.distinctIndividuals}</span>
-      </p>
-      <div className="ca-ground-scroll">
-        <table className="ca-ground-table" data-table="properties">
-          <caption>{t.propertiesHeading}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{t.propertyColumn}</th>
-              <th scope="col">{t.kindColumn}</th>
-              <th scope="col">{nameA}</th>
-              <th scope="col">{nameB}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {props.map((p) => (
-              <tr key={p.id} data-property={p.id} data-differs={p.a !== p.b ? 'true' : undefined}>
-                <th scope="row">{labelOf(c, p.id, t)}</th>
-                <td>{p.haecceity ? t.haecceity : p.qualitative ? t.qualitative : t.nonQualitative}</td>
-                <td>
-                  <YesNo value={p.a} />
-                </td>
-                <td>
-                  <YesNo value={p.b} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="ca-small" data-shares={d.sharesQualitative ? 'true' : 'false'}>
-        {d.sharesQualitative ? t.sharesAll : t.sharesNotAll}
-      </p>
-      <dl className="ca-ground-kinds" aria-label={t.discernHeading}>
-        {kinds.map(([kind, holds, witness]) => (
-          <div key={kind} data-kind={kind} data-holds={holds ? 'true' : 'false'}>
-            <dt>{t.discernKinds[kind]}</dt>
-            <dd>
-              <YesNo value={holds} />
-              {witness !== undefined && <span className="ca-muted"> {witness}</span>}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      {shown.length > 0 && <RelationTable c={c} rows={shown} t={t} nameA={nameA} nameB={nameB} />}
-      <p className="ca-small" data-witness={d.irreflexiveWitness ?? ''}>
-        {d.irreflexiveWitness === undefined ? t.noIrreflexiveWitness : t.irreflexiveWitness(labelOf(c, d.irreflexiveWitness, t))}
-      </p>
-      <ProposalVerdicts c={c} results={a.proposals} t={t} />
-      <p className="ca-ground-note ca-small ca-muted">
-        {t.scopeNote} {t.finiteNote}
-      </p>
-    </div>
-  )
-}
-
-function RelationTable({ c, rows, t, nameA, nameB }: { readonly c: GroundCase; readonly rows: readonly RelationRow[]; readonly t: GroundMessages; readonly nameA: string; readonly nameB: string }) {
-  const sym = (id: string) => c.doc.structure.relations.find((r) => r.id === id)?.symbol ?? id
-  const check = (r: RelationRow, which: 'irreflexive' | 'reflexive') => {
-    const v = r[which]
-    if (v.holds) return t.checkHolds
-    const who = labelOf(c, v.witness[0] as string, t)
-    return which === 'irreflexive' ? t.checkFails(who) : t.checkFailsReflexive(who)
-  }
-  return (
-    <div className="ca-ground-scroll">
-      <table className="ca-ground-table" data-table="relations">
-        <caption>{t.relationsHeading}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t.relationColumn}</th>
-            <th scope="col" title={t.woerner}>{`R(${nameA}, ${nameB})`}</th>
-            <th scope="col">{`R(${nameB}, ${nameA})`}</th>
-            <th scope="col">{`¬R(${nameA}, ${nameA})`}</th>
-            <th scope="col">{`¬R(${nameB}, ${nameB})`}</th>
-            <th scope="col">{t.irreflexiveCheck}</th>
-            <th scope="col">{t.reflexiveCheck}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.id} data-relation={r.id} data-irreflexive={r.irreflexive.holds ? 'true' : 'false'}>
-              <th scope="row">{t.relationLabel(sym(r.id), labelOf(c, r.id, t))}</th>
-              {[r.ab, r.ba, r.notAa, r.notBb].map((v, i) => (
-                <td key={i}>
-                  <YesNo value={v} />
-                </td>
-              ))}
-              <td>{check(r, 'irreflexive')}</td>
-              <td>{check(r, 'reflexive')}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-function ProposalVerdicts({ c, results, t }: { readonly c: GroundCase; readonly results: readonly ProposalResult[]; readonly t: GroundMessages }) {
-  return (
-    <div className="ca-ground-scroll">
-      <table className="ca-ground-table" data-table="proposals">
-        <caption>{t.proposalsHeading}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t.proposalColumn}</th>
-            <th scope="col">{t.identityClause}</th>
-            <th scope="col">{t.distinctnessClause}</th>
-            <th scope="col">{t.verdictColumn}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {results.map((p) => (
-            <tr key={p.id} data-proposal={p.id} data-verdict={p.verdict}>
-              <th scope="row">{proposalLabel(c, p.id, t)}</th>
-              <td>{p.identity.holds ? t.clauseHolds : t.clauseFails}</td>
-              <td>{p.distinctness.holds ? t.clauseHolds : t.clauseFails}</td>
-              <td>
-                <VerdictCell result={p} t={t} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-/** A verdict and the one sentence that gives its reason. */
-export function VerdictCell({ result, t }: { readonly result: ProposalResult; readonly t: GroundMessages }) {
-  return (
-    <span className="ca-ground-verdict" data-verdict={result.verdict}>
-      <strong>{t.verdict[result.verdict]}</strong>
-      <span className="ca-small ca-muted"> {t.verdictReason(result.verdict, result.same, result.necessitationOff)}</span>
-    </span>
   )
 }

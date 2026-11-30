@@ -46,14 +46,15 @@ const LINE = 17
 const SPACING = 200
 const LOOP = 34
 
-function centres(n: number): { x: number; y: number }[] {
-  if (n <= 4) return Array.from({ length: n }, (_, k) => ({ x: k * SPACING, y: 0 }))
-  const r = (SPACING * n) / (2 * Math.PI)
+function centres(n: number, spacing: number): { x: number; y: number }[] {
+  if (n <= 4) return Array.from({ length: n }, (_, k) => ({ x: k * spacing, y: 0 }))
+  const r = (spacing * n) / (2 * Math.PI)
   return Array.from({ length: n }, (_, k) => ({ x: r * Math.cos((2 * Math.PI * k) / n - Math.PI / 2), y: r * Math.sin((2 * Math.PI * k) / n - Math.PI / 2) }))
 }
 
 export function layoutStructure(input: LayoutInput): StructureLayout {
-  const pos = centres(input.individuals.length)
+  const spacing = Math.max(SPACING, ...input.relations.map(r => textWidth(r.label, FONT - 1) + 2 * DISC_R + 34), ...input.individuals.flatMap(o => o.properties.map(p => textWidth(p.label, FONT - 1) + 24)))
+  const pos = centres(input.individuals.length, spacing)
   const at = new Map(input.individuals.map((o, k) => [o.id, pos[k] as { x: number; y: number }]))
   const individuals: PlacedIndividual[] = input.individuals.map((o, k) => {
     const c = pos[k] as { x: number; y: number }

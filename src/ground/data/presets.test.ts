@@ -121,6 +121,7 @@ describe('documents that do not check', () => {
     expect(codes(variant({ presets: [{ id: 'p', label: 'p', premises: { nope: 'on' }, query: { kind: 'pair', pair: ['eiffel', 'eiffel'] }, expect: {} }] }))).toEqual([['unknown-premise', 'presets.0.premises']])
     expect(codes(variant({ presets: [{ id: 'p', label: 'p', query: { kind: 'cycle' }, expect: { weak: true } }] }))).toEqual([['expect-kind', 'presets.0.expect']])
     expect(codes(variant({ kind: 'nope' }))[0]?.[0]).toBe('schema')
+    expect(codes(variant({ presets: [{ ...base.presets?.[0], show: ['not-a-section'] }] }))[0]).toEqual(['schema', 'presets.0.show.0'])
   })
 
   it('report an expectation the engine does not meet', () => {

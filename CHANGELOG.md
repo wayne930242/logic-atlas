@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+The four grounding figures now lead with the structure and a single result; tables and premise settings sit in a closed calculation drawer.
+Pair presets can set `show` to focus the result and the initial drawer mode, so an article can compare several readings in one figure.
+Readers can download the current graph and result as SVG.
+
 ## 0.26.1
 The ground figures put the structure above the tables until the figure is 1200 px wide (was 680 px). Side by side in an article column, the relation table was squeezed into tall, scrolling rows.
 

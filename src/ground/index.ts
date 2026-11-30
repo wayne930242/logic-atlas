@@ -24,7 +24,7 @@ export type { GroundAnalysis, PairAnalysis, VariantNote } from './data/analyze.t
 export { analyzeGround, analyzePair } from './data/analyze.ts'
 export type { PresetMismatch } from './data/presets.ts'
 export { checkPreset, checkPresets, runPreset } from './data/presets.ts'
-export type { GroundCaseDoc, GroundCaseInput, GroundExpect, GroundPreset, GroundPresetInput, GroundQuery, GroundText, PairExpect } from './data/schema.ts'
+export type { GroundCaseDoc, GroundCaseInput, GroundExpect, GroundPreset, GroundPresetInput, GroundQuery, GroundText, PairExpect, Section } from './data/schema.ts'
 export { groundCaseSchema, presetSchema } from './data/schema.ts'
 
 export * from './engine/index.ts'

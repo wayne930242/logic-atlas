@@ -157,12 +157,16 @@ const querySchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('grounds'), target: z.string() }).strict(),
 ])
 
+const sectionSchema = z.enum(['structure', 'properties', 'discern', 'relations', 'verdicts', 'controls'])
+export type Section = z.infer<typeof sectionSchema>
+
 export const presetSchema = z
   .object({
     id: claimId,
     label: groundTextSchema,
     premises: premiseSettingsSchema.optional(),
     query: querySchema,
+    show: z.array(sectionSchema).optional(),
     /** The check's name, shown with the result. */
     test: groundTextSchema.optional(),
     expect: z.union([pairExpectSchema, groundExpectSchema]),

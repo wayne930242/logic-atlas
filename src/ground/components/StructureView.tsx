@@ -1,3 +1,6 @@
+import { checkRelation } from '../../logic/relations.ts'
+import { finiteRelation, referent } from '../../logic/structure.ts'
+import { Computation, FigureHead, Headline } from './figure-frame.tsx'
 import type { KeyboardEvent } from 'react'
 import { groundText } from '../data/load.ts'
 import type { GroundCase } from '../data/case.ts'
@@ -28,31 +31,85 @@ export function StructureView(props: StructureViewProps) {
 
 function StructureBody({ doc, highlight }: StructureViewProps) {
   const loaded = useGroundCase(doc)
+  const t = useGroundMessages()
   if (!loaded.ok) return <GroundProblems problems={loaded.errors} />
-  return <StructurePicture c={loaded.c} highlight={highlight} />
+  const c = loaded.c
+  return (
+    <>
+      <FigureHead mode="structure" />
+      <div className="ca-ground-stage">
+        <StructurePicture c={c} highlight={highlight} />
+        <Headline note={t.structure(c.structure.individuals.length)}>{groundText(c.doc.title, t.locale)}</Headline>
+      </div>
+      <Computation
+        modes={[
+          {
+            id: 'properties',
+            label: t.propertiesHeading,
+            body: (
+              <ul>
+                {c.structure.properties
+                  .filter((p) => p.haecceityOf === undefined)
+                  .map((p) => (
+                    <li key={p.id}>
+                      {labelOf(c, p.id, t)}: {p.extension.map((id) => labelOf(c, id, t)).join(', ') || '∅'}
+                    </li>
+                  ))}
+              </ul>
+            ),
+          },
+          {
+            id: 'relations',
+            label: t.relationLegend,
+            body: (
+              <ul>
+                {c.structure.relations.map((r) => (
+                  <li key={r.id}>
+                    {labelOf(c, r.id, t)}: {r.pairs.map((pair) => `(${pair.map((id) => labelOf(c, id, t)).join(', ')})`).join(', ') || '∅'}
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+        ]}
+      />
+    </>
+  )
 }
 
 export interface StructurePictureProps {
   readonly c: GroundCase
   readonly highlight?: readonly string[]
+  readonly witness?: string
+  readonly haecceities?: boolean
   /** Makes each individual a button. */
   readonly onSelect?: (id: string) => void
 }
 
 /** The picture itself, for figures that already hold a compiled case. */
-export function StructurePicture({ c, highlight, onSelect }: StructurePictureProps) {
+export function StructurePicture({ c, highlight, onSelect, witness, haecceities }: StructurePictureProps) {
   const t = useGroundMessages()
   const s = c.doc.structure
+  const pair = (highlight ?? (c.structure.individuals.length === 2 ? c.structure.individuals : [])).map((id) => referent(c.structure, id) ?? id)
   const layout = layoutStructure({
     individuals: s.individuals.map((o) => ({
       id: o.id,
       symbol: o.symbol ?? o.id,
       name: groundText(o.label, t.locale) ?? o.id,
       properties: c.structure.properties
-        .filter((p) => p.haecceityOf === undefined && p.extension.includes(o.id))
-        .map((p) => ({ label: labelOf(c, p.id, t), qualitative: p.qualitative })),
+        .filter((p) => (haecceities || p.haecceityOf === undefined) && p.extension.includes(o.id))
+        .map((p) => {
+          const label = labelOf(c, p.id, t)
+          const compare = pair.length === 2 && pair[0] !== pair[1] && pair.includes(o.id)
+          return { label: compare ? `${label} · ${pair.every((id) => p.extension.includes(id)) ? t.shared : t.differs}` : label, qualitative: p.qualitative }
+        }),
     })),
-    relations: c.structure.relations.map((r) => ({ id: r.id, symbol: s.relations.find((x) => x.id === r.id)?.symbol ?? r.id, label: t.relationLabel(s.relations.find((x) => x.id === r.id)?.symbol ?? r.id, labelOf(c, r.id, t)), pairs: r.pairs })),
+    relations: c.structure.relations.map((r) => {
+      const symbol = s.relations.find((x) => x.id === r.id)?.symbol ?? r.id
+      const fr = finiteRelation(c.structure, r)
+      const status = checkRelation(fr, 'irreflexive').holds ? t.irreflexive : checkRelation(fr, 'reflexive').holds ? t.reflexive : t.neither
+      return { id: r.id, symbol: `${symbol} · ${status}`, label: `${t.relationLabel(symbol, labelOf(c, r.id, t))} · ${status}`, pairs: r.pairs }
+    }),
   })
   const key = (id: string) => (e: KeyboardEvent<SVGGElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -62,9 +119,18 @@ export function StructurePicture({ c, highlight, onSelect }: StructurePicturePro
   }
   return (
     <svg className="ca-ground-structure" viewBox={layout.viewBox} width={layout.width} role="group" aria-label={t.structure(s.individuals.length)}>
-      <g aria-hidden="true">
+      <title>{groundText(c.doc.title, t.locale)}</title>
+      <desc>{c.doc.sources.map((s) => [s.cite, s.pages].filter(Boolean).join(', ')).join('; ')}</desc>
+      <g>
         {layout.edges.map((e) => (
-          <g key={e.key} className="ca-ground-edge" data-relation={e.relation} data-from={e.from} data-to={e.to}>
+          <g
+            key={e.key}
+            className="ca-ground-edge"
+            data-witness={witness === e.relation && pair.includes(e.from) && pair.includes(e.to) ? 'true' : undefined}
+            data-relation={e.relation}
+            data-from={e.from}
+            data-to={e.to}
+          >
             <path d={e.path} fill="none" />
             {e.heads.map((h, i) => (
               <path key={i} d={h} className="ca-ground-head" />
@@ -85,11 +151,18 @@ export function StructurePicture({ c, highlight, onSelect }: StructurePicturePro
           key={o.id}
           className="ca-ground-individual"
           data-individual={o.id}
-          data-highlight={highlight?.includes(o.id) === true ? 'true' : undefined}
+          data-highlight={highlight && pair.includes(o.id) ? 'true' : undefined}
           role={onSelect === undefined ? 'img' : 'button'}
           tabIndex={onSelect === undefined ? undefined : 0}
-          aria-label={onSelect === undefined ? t.individual(o.name, o.lines.map((l) => l.text)) : t.selectIndividual(o.name)}
-          aria-pressed={onSelect === undefined ? undefined : highlight?.includes(o.id) === true}
+          aria-label={
+            onSelect === undefined
+              ? t.individual(
+                  o.name,
+                  o.lines.map((l) => l.text),
+                )
+              : t.selectIndividual(o.name)
+          }
+          aria-pressed={onSelect === undefined ? undefined : pair.includes(o.id)}
           onClick={onSelect === undefined ? undefined : () => onSelect(o.id)}
           onKeyDown={onSelect === undefined ? undefined : key(o.id)}
         >

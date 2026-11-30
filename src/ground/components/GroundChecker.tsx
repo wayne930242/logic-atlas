@@ -13,6 +13,8 @@ import { groundErrorMessage, useGroundMessages } from '../i18n/messages.ts'
 import type { GroundCommonProps, GroundDocInput, GroundPresetsProp } from './parts.tsx'
 import { FactMath, GroundProblems, GroundRoot, PremiseSwitches, PresetBar } from './parts.tsx'
 import { caseSymbols, claimLabel, resolvePresets, useGroundCase } from './case-text.ts'
+import { Computation, FigureHead, Headline } from './figure-frame.tsx'
+import { groundText } from '../data/load.ts'
 import { StructurePicture } from './StructureView.tsx'
 import { usePremiseState } from './use-premises.ts'
 
@@ -61,8 +63,11 @@ function CheckerLoaded(props: GroundCheckerProps & { readonly c: GroundCase; rea
   const { c, presetList } = props
   const t = useGroundMessages()
   const state = usePremiseState(c, presetList, props.initialPreset)
-  const [picked, setPicked] = useState<number | undefined>(undefined)
-  const target = targetOf(state.active) ?? props.target
+  const [picked, setPicked] = useState<{ fact: number; seq: number }>()
+  const pick = (fact: number) => setPicked((old) => ({ fact, seq: (old?.seq ?? 0) + 1 }))
+  const [queryPreset, setQueryPreset] = useState(state.active)
+  const reading = state.active ?? queryPreset
+  const target = targetOf(reading) ?? props.target
   const result = useMemo((): { ok: true; a: GroundAnalysis } | { ok: false; error: unknown } => {
     try {
       return { ok: true, a: analyzeGround(c, state.premises, target) }
@@ -81,27 +86,92 @@ function CheckerLoaded(props: GroundCheckerProps & { readonly c: GroundCase; rea
   const truths = c.structure.relations.flatMap((r) =>
     r.pairs
       .filter(([x, y]) => x !== y)
-      .map(([x, y]) => ({ op: 'pred' as const, pred: { kind: 'rel' as const, id: r.id }, args: [{ kind: 'name' as const, name: x }, { kind: 'name' as const, name: y }] })),
+      .map(([x, y]) => ({
+        op: 'pred' as const,
+        pred: { kind: 'rel' as const, id: r.id },
+        args: [
+          { kind: 'name' as const, name: x },
+          { kind: 'name' as const, name: y },
+        ],
+      })),
+  )
+  const focusFact = a.cycleFact ?? a.target
+  const label = focusFact === undefined ? undefined : fact(focusFact)
+  const focusText = label ? printFact(label, symbols).text : ''
+  const firstGround = a.target === undefined ? undefined : a.graph.sets[a.graph.groundsOf[a.target]?.find((n) => !a.graph.sets[n]?.partial) ?? -1]
+  const isGrounds = reading?.query.kind === 'grounds'
+  const members = firstGround?.members.map((n) => printFact(a.graph.facts[n]!.formula, symbols).text).join(', ')
+  const headline = isGrounds
+    ? firstGround
+      ? t.fullGround(members || '∅', printFact(a.graph.facts[a.target!]!.formula, symbols).text)
+      : t.noFullGround
+    : a.cycleFact !== undefined
+      ? `${focusText} ${t.selfCycle}`
+      : t.noSelfGround
+  const visibleSwitches = props.switches ?? defaultSwitches(c)
+  const controls = (
+    <PremiseSwitches
+      c={c}
+      keys={visibleSwitches}
+      values={state.values}
+      onChange={(k, v) => {
+        state.setPremise(k, v)
+        setPicked(undefined)
+      }}
+    />
+  )
+  const details = (
+    <>
+      {picked && fact(picked.fact) && <GroundSets c={c} a={a} fact={picked.fact} t={t} symbols={symbols} onPick={pick} />}
+      {!picked && <TargetGrounds c={c} a={a} t={t} symbols={symbols} onPick={pick} />}
+      {truths.length > 0 && (
+        <p className="ca-small">
+          {t.holdsFacts}{' '}
+          {truths.map((f, k) => (
+            <span key={k} className="ca-ground-fact">
+              <FactMath fact={f} symbols={symbols} />{' '}
+            </span>
+          ))}
+        </p>
+      )}
+      {a.graph.claimFailures.map((f, k) => (
+        <p key={k} data-claim-fails={f.claim}>
+          {t.claimFailure(claimLabel(c, f.claim, t), printFact(a.graph.facts[f.grounded]!.formula, symbols).text)}
+        </p>
+      ))}
+      {a.variantNotes.map((v) => (
+        <p key={`${v.def}-${v.fact}`} data-variants-agree={String(v.agree)}>
+          {v.agree ? t.variantsAgree(t.defNoun(v.def)) : t.variantsDiffer(t.defNoun(v.def))}
+        </p>
+      ))}
+    </>
   )
   return (
     <>
-      <PremiseSwitches c={c} keys={props.switches ?? defaultSwitches(c)} values={state.values} onChange={state.setPremise} />
-      <div className="ca-ground-strip">
+      <FigureHead mode="checker" title={groundText(c.doc.title, t.locale)} />
+      <div className="ca-ground-stage ca-ground-result" data-self-ground={String(a.selfGrounding.length > 0)}>
         <StructurePicture c={c} />
-        {truths.length > 0 && (
-          <p className="ca-small">
-            {t.holdsFacts}{' '}
-            {truths.map((f, k) => (
-              <span key={k} className="ca-ground-fact">
-                <FactMath fact={f} symbols={symbols} />{' '}
-              </span>
-            ))}
-          </p>
-        )}
+        <div>
+          <Headline note={!isGrounds && !a.chain && focusText ? `${t.targetHeading}: ${focusText}` : undefined}>{headline}</Headline>
+          {a.chain && <Chain c={c} a={a} t={t} symbols={symbols} onPick={pick} />}
+        </div>
       </div>
-      <Verdict c={c} a={a} t={t} symbols={symbols} onPick={setPicked} />
-      {picked !== undefined && fact(picked) !== undefined && <GroundSets c={c} a={a} fact={picked} t={t} symbols={symbols} onPick={setPicked} />}
-      <PresetBar presets={presetList} active={state.active?.id} onPick={(p) => (state.pick(p), setPicked(undefined))} mismatches={state.mismatches} />
+      <PresetBar
+        presets={presetList}
+        active={state.active?.id}
+        onPick={(p) => {
+          state.pick(p)
+          setQueryPreset(p)
+          setPicked(undefined)
+        }}
+        mismatches={state.mismatches}
+      />
+      <Computation
+        key={`${reading?.id ?? ''}:${picked?.seq ?? 0}`}
+        initial={picked || !visibleSwitches.length ? 'grounds' : 'controls'}
+        open={picked ? true : undefined}
+        modes={[...(visibleSwitches.length ? [{ id: 'controls', label: t.premisesHeading, body: controls }] : []), { id: 'grounds', label: t.grounds, body: details }]}
+      />
     </>
   )
 }
@@ -111,7 +181,19 @@ function ruleText(c: GroundCase, row: Pick<ChainRow, 'rule' | 'steps'>, t: Groun
   return row.steps > 1 ? `${name}${t.mergedSteps(row.steps)}` : name
 }
 
-function FactButton({ a, n, symbols, t, onPick }: { readonly a: GroundAnalysis; readonly n: number; readonly symbols: Symbols; readonly t: GroundMessages; readonly onPick: (n: number) => void }) {
+function FactButton({
+  a,
+  n,
+  symbols,
+  t,
+  onPick,
+}: {
+  readonly a: GroundAnalysis
+  readonly n: number
+  readonly symbols: Symbols
+  readonly t: GroundMessages
+  readonly onPick: (n: number) => void
+}) {
   const f = a.graph.facts[n]?.formula
   if (f === undefined) return null
   return (
@@ -121,58 +203,46 @@ function FactButton({ a, n, symbols, t, onPick }: { readonly a: GroundAnalysis; 
   )
 }
 
-function Verdict({ c, a, t, symbols, onPick }: { readonly c: GroundCase; readonly a: GroundAnalysis; readonly t: GroundMessages; readonly symbols: Symbols; readonly onPick: (n: number) => void }) {
-  const target = a.target
-  const targetSelf = target !== undefined && a.cycleFact === target
-  const other = a.cycleFact !== undefined && !targetSelf ? a.graph.facts[a.cycleFact]?.formula : undefined
-  const verdict = targetSelf ? t.selfGrounds : other !== undefined ? t.otherSelfGrounds(printFact(other, symbols).text) : t.noSelfGround
-  return (
-    <div className="ca-ground-result" data-self-ground={a.selfGrounding.length > 0 ? 'true' : 'false'}>
-      <p className="ca-ground-verdict-line" aria-live="polite">
-        {target !== undefined && (
-          <>
-            <span className="ca-muted">{t.targetHeading} </span>
-            <FactButton a={a} n={target} symbols={symbols} t={t} onPick={onPick} />{' '}
-          </>
-        )}
-        <span className="ca-ground-mark" data-value={a.selfGrounding.length > 0 ? 'no' : 'ok'} aria-hidden="true">
-          {a.selfGrounding.length > 0 ? '✗' : '✓'}
-        </span>{' '}
-        {verdict}
-      </p>
-      {a.chain !== undefined && (
-        <ol className="ca-ground-chain" aria-label={t.chainHeading}>
-          {a.chain.map((row, k) => (
-            <li key={k} data-rule={row.rule}>
-              <span className="ca-ground-step">
-                <FactButton a={a} n={row.from} symbols={symbols} t={t} onPick={onPick} /> <span aria-hidden="true">≺</span>{' '}
-                <FactButton a={a} n={row.to} symbols={symbols} t={t} onPick={onPick} />
-              </span>
-              <span className="ca-ground-rule ca-muted">{ruleText(c, row, t)}</span>
-            </li>
-          ))}
-        </ol>
-      )}
-      {a.chain === undefined && target !== undefined && <TargetGrounds c={c} a={a} t={t} symbols={symbols} onPick={onPick} />}
-      {a.graph.claimFailures.map((f, k) => {
-        const g = a.graph.facts[f.grounded]?.formula
-        return g === undefined ? null : (
-          <p key={k} className="ca-small" data-claim-fails={f.claim}>
-            {t.claimFailure(claimLabel(c, f.claim, t), printFact(g, symbols).text)}
-          </p>
-        )
-      })}
-      {a.variantNotes.map((v) => (
-        <p key={`${v.def}-${v.fact}`} className="ca-small ca-muted" data-variants-agree={v.agree ? 'true' : 'false'}>
-          {v.agree ? t.variantsAgree(t.defNoun(v.def)) : t.variantsDiffer(t.defNoun(v.def))}
-        </p>
+function Chain({ c, a, t, symbols, onPick }: { readonly c: GroundCase; readonly a: GroundAnalysis; readonly t: GroundMessages; readonly symbols: Symbols; readonly onPick: (n: number) => void }) {
+  const chain = a.chain ?? []
+  const rows = (steps: readonly ChainRow[], start: number) => (
+    <ol className="ca-ground-chain" start={start} aria-label={t.chainHeading}>
+      {steps.map((row, k) => (
+        <li key={k} data-rule={row.rule}>
+          <span className="ca-ground-step">
+            <FactButton a={a} n={row.from} symbols={symbols} t={t} onPick={onPick} /> <span aria-hidden="true">≺</span> <FactButton a={a} n={row.to} symbols={symbols} t={t} onPick={onPick} />
+          </span>
+          <span className="ca-ground-rule ca-muted">{ruleText(c, row, t)}</span>
+        </li>
       ))}
-      <p className="ca-ground-note ca-small ca-muted">{t.finiteNote}</p>
-    </div>
+    </ol>
+  )
+  return (
+    <>
+      {rows(chain.slice(0, 8), 1)}
+      {chain.length > 8 && (
+        <details>
+          <summary>{t.moreSteps(chain.length - 8)}</summary>
+          {rows(chain.slice(8), 9)}
+        </details>
+      )}
+    </>
   )
 }
 
-function TargetGrounds({ c, a, t, symbols, onPick }: { readonly c: GroundCase; readonly a: GroundAnalysis; readonly t: GroundMessages; readonly symbols: Symbols; readonly onPick: (n: number) => void }) {
+function TargetGrounds({
+  c,
+  a,
+  t,
+  symbols,
+  onPick,
+}: {
+  readonly c: GroundCase
+  readonly a: GroundAnalysis
+  readonly t: GroundMessages
+  readonly symbols: Symbols
+  readonly onPick: (n: number) => void
+}) {
   if (a.target === undefined) return null
   if ((a.graph.groundsOf[a.target] ?? []).length === 0) return <p className="ca-small">{t.noPartial}</p>
   return (
@@ -193,7 +263,21 @@ function TargetGrounds({ c, a, t, symbols, onPick }: { readonly c: GroundCase; r
 }
 
 /** A fact's direct grounds, one line per set with its rule. */
-function GroundSets({ c, a, fact, t, symbols, onPick }: { readonly c: GroundCase; readonly a: GroundAnalysis; readonly fact: number; readonly t: GroundMessages; readonly symbols: Symbols; readonly onPick?: (n: number) => void }) {
+function GroundSets({
+  c,
+  a,
+  fact,
+  t,
+  symbols,
+  onPick,
+}: {
+  readonly c: GroundCase
+  readonly a: GroundAnalysis
+  readonly fact: number
+  readonly t: GroundMessages
+  readonly symbols: Symbols
+  readonly onPick?: (n: number) => void
+}) {
   const f = a.graph.facts[fact]?.formula
   if (f === undefined) return null
   const sets = (a.graph.groundsOf[fact] ?? []).map((s) => a.graph.sets[s] as GroundSet)
