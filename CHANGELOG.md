@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.27.0
 Ground presets ask a question and answer it in words.
 Property steps show one comparison table, with a column for each individual; relation steps show the edge instead.
 An open calculation drawer stays open when the reader switches steps. Its premise controls mark the settings made by the active preset.
