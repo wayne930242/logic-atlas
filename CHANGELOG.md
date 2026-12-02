@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.1
+Caption copy: one editing pass over every zh-TW and English story, explanation, intuition, subtitle, variable label and source note of the 45 bundled cases, and over the figure and playground messages. Stories no longer open with 「考慮…的情境」; interface notes describe the figure instead of how to operate it; witness steps use "set" (設成) throughout. No case facts, numbers, equations or verdicts changed. The golden baselines were re-recorded for the changed text.
+
 ## 0.27.0
 Ground presets ask a question and answer it in words.
 Property steps show one comparison table, with a column for each individual; relation steps show the edge instead.
