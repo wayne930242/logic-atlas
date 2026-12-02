@@ -60,7 +60,7 @@
     "agree": []
   },
   "explanation": {
-    "zh-TW": "只有同時堆置保麗龍（STY）和焚燒冥紙（PAPER）才會起火（FIRE），起火造成燒傷（BURN）。案情依王鵬翔（2025）的重述，方程式為本資料集所擬。依法院的看法，焚燒冥紙罕見，甲違反注意義務，兩者的預設值（default）都是 0。法院所說的相當因果關係，要求行為在常態背景下仍會導致結果。陳聰富主張焚燒冥紙在臺灣並不罕見（王鵬翔 2025，頁 264），依陳聰富的看法，甲須賠償。",
+    "zh-TW": "只有同時堆置保麗龍（STY）和焚燒冥紙（PAPER）才會起火（FIRE），起火造成燒傷（BURN）。案情依王鵬翔（2025）的重述，方程式為本資料集所擬。依法院的看法，焚燒冥紙罕見，甲違反注意義務，兩者的預設值（default）都是 0。法院所說的相當因果關係，要求行為在常態背景下仍會導致結果。陳聰富主張焚燒冥紙在臺灣並不罕見（王鵬翔 2025，頁 264），採陳聰富的看法，結論相反。",
     "en": "The model follows Wang Peng-hsiang's (2025) retelling of the case: styrofoam stacked on the walkway (STY) and joss paper burnt at the stairs (PAPER) together start the fire (FIRE), which burns the plaintiff (BURN); the equations are the dataset's own. At the level of fact every theory counts both acts as causes, including the version with a normality ordering (here the court's view: burning joss paper there is rare, so its default is 0, and Jia breached a duty of care, so that default is 0 too). The court's ground for excluding liability is \"adequate causation\", which requires the link between act and result to survive in a normal background; the probability rows compute it by intervention: with a normal background (nobody burning joss paper) stacking styrofoam alone burns no one. The jurist Chen Tsung-fu argued that burning joss paper is not rare in Taiwanese society (Wang 2025, p. 264); with that ordering the conclusion would reverse. The engine's factual causal verdicts do not depend on this disagreement."
   },
   "copy_status": {

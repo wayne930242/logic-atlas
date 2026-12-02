@@ -141,7 +141,7 @@ export const ZH = {
   back: '上一步',
   placeholder: '?',
   sources: '來源',
-  noteClickToIntervene: '干預會固定指定變數的值，並依方程式重算其餘變數。',
+  noteClickToIntervene: '干預會把指定變數設成定值，並依方程式重算其餘變數。',
   notePreset: (doText: string, label: string, ids: string): string =>
     `干預 ${doText}（${label}）以常數取代 ${ids} 的方程式，其餘變數依原方程式重算。`,
   noteClickOther: '圖上顯示干預後的變數值。',
@@ -204,7 +204,7 @@ export const ZH = {
   hp: {
     intro: '在模型 M 和脈絡 u 下，X=x 必須滿足三個條件才是 φ 的實際原因。',
     ac1: 'X=x 和 φ 在實際世界都成立。',
-    ac2: '存在一組變數 W 和不同於 x 的值 x′，使 φ 在 W 固定於實際值 w* 且 X 設成 x′ 時不成立。',
+    ac2: '有一組變數 W 和不同於 x 的值 x′：把 W 設成實際值 w*，再把 X 設成 x′，φ 就不成立。',
     ac3: 'X 的任何真子集都不能同時滿足 AC1 和 AC2。',
     lesson: '形式系列：實際因果',
     applied: '套到這個案例',
@@ -521,7 +521,7 @@ export const ZH = {
     heldPlain: '固定',
   },
   reading: { interventional: '干預', counterfactual: '反事實' },
-  readingHint: { interventional: '干預後觀察到的結果', counterfactual: '反事實推論以實際發生的事為條件，估計假設干預的結果' },
+  readingHint: { interventional: '干預後的結果', counterfactual: '以實際發生的事為條件，假想當初的干預' },
   actually: (value: string): string => `實際 ${value}`,
   cf: {
     kicker: '反事實',
@@ -816,7 +816,7 @@ export const ZH = {
     stepPair: (base: string, ext: string): string => `${base} → ${ext}`,
     newLegend: (ext: string, ids: string): string => `綠圈：只在 ${ext} 裡的新變數 ${ids}`,
     oldLegend: '其餘節點表示兩個模型共有的變數，兩圖上的同名節點表示同一個變數。',
-    hint: (base: string): string => `兩張圖都以 ${base} 的內生變數為干預對象，不對新增變數做干預。`,
+    hint: (base: string): string => `可以干預 ${base} 的內生變數，兩張圖一起重算；新變數不能干預。`,
     newNode: '新變數',
     setting: (context: string, doText: string | undefined): string => `情境 ${context}；${doText === undefined ? '沒有干預' : `干預 ${doText}`}`,
     clear: '取消干預',
