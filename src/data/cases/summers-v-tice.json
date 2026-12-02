@@ -10,7 +10,7 @@
   },
   "family": "law",
   "story": {
-    "zh-TW": "考慮打獵的情境。原告與兩位被告一起打獵。兩位被告都朝原告的方向開槍，一顆彈丸打進原告的眼睛，另一顆打中上唇。法院無法確定眼睛那顆出自誰的槍，判兩位被告都要負全部的賠償責任，並把舉證責任轉給被告。",
+    "zh-TW": "原告與兩位被告一起打獵。兩位被告都朝原告的方向開槍，一顆彈丸打進原告的眼睛，另一顆打中上唇。法院無法確定眼睛那顆出自誰的槍，判兩位被告都要負全部的賠償責任，並把舉證責任轉給被告。",
     "en": "The plaintiff goes quail hunting with the two defendants. Both defendants fire in his direction, one pellet lodging in his eye and another in his upper lip. The court cannot tell whose gun fired the pellet in the eye and holds both defendants liable for the whole damage, shifting the burden of proof to them."
   },
   "story_tags": {
@@ -40,7 +40,7 @@
     ]
   },
   "explanation": {
-    "zh-TW": "模型為本資料集所擬。兩人都開槍（SA、SB），各自的彈丸是否打中眼睛由外生變數（exogenous variable）決定（HA = SA·U_HA，HB = SB·U_HB）。任一顆打中，眼睛就受傷（INJ）。證據上兩人無從區分，所以先驗（prior）取「恰好一顆打中，兩人各一半」。給定受傷，假如甲沒開槍，則受傷不會發生的機率是 0.5，乙亦同。打中上唇的那顆略去。",
+    "zh-TW": "模型為本資料集所擬。兩人都開槍（SA、SB），各自的彈丸是否打中眼睛由外生變數（exogenous variable）決定（HA = SA·U_HA，HB = SB·U_HB）。任一顆打中，眼睛就受傷（INJ）。現有證據無法判定誰打中了眼睛，所以先驗（prior）取「恰好一顆打中，兩人各一半」。給定受傷，假如甲沒開槍，則受傷不會發生的機率是 0.5，乙亦同。打中上唇的那顆略去。",
     "en": "The model is the dataset's own: both fire (SA, SB), and whether each one's pellet reaches the eye is set by an exogenous variable (HA = SA·U_HA, HB = SB·U_HB); the eye injury (INJ) occurs if either pellet hits. The two defendants are evidentially indistinguishable, so the prior is \"exactly one pellet hits, each defendant with probability one half\". Result: given the injury, the probability that A's pellet hit is 0.5; and the probability that the injury would not have occurred had A not fired is also 0.5, symmetrically for B. This matches the SEP's description (each defendant has only a 50% probability); for \"whose, unknown\" the engine can give probabilities but cannot fix a single actual cause, which the law handles by shifting the burden of proof. The second pellet, in the lip, is left out."
   },
   "copy_status": {

@@ -43,7 +43,7 @@ describe('CaseInfo recompute: the engine column follows the edited model', () =>
   it('heads it 你的模型 and recomputes each verdict', () => {
     const { container } = render(<CaseInfo c={conj} edited recompute={disj} heading={false} />)
     expect(container.querySelector('thead')?.textContent).toContain('你的模型')
-    expect(container.textContent).toContain('「你的模型」一欄依改過的式子重算')
+    expect(container.textContent).toContain('「你的模型」一欄依修改後的方程式重算')
     const first = container.querySelector('tbody tr') as HTMLElement
     expect(first.dataset.engine).toBe('not-cause')
     expect(first.dataset.ok).toBe('false')

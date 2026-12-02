@@ -1,7 +1,7 @@
 {
   "id": "billy-suzy-overdetermination",
   "title": {
-    "zh-TW": "兩顆石頭同時到：對稱的過度決定",
+    "zh-TW": "兩顆石頭同時擊中窗戶：對稱的過度決定",
     "en": "Two rocks arrive together (symmetric overdetermination)"
   },
   "subtitle": {
@@ -10,7 +10,7 @@
   },
   "family": "actual",
   "story": {
-    "zh-TW": "考慮丟石頭的情境。小蘇和小比各拿一塊石頭，在同一瞬間朝窗戶丟去。兩塊石頭同時打中窗戶，任一塊都足以打破窗戶。窗戶破了。兩人的處境完全對稱，沒有先後。",
+    "zh-TW": "小蘇和小比各拿一塊石頭，在同一瞬間朝窗戶丟去。兩塊石頭同時打中窗戶，任一塊都足以打破窗戶。窗戶破了。兩人的處境完全對稱，沒有先後。",
     "en": "Suzy and Billy each pick up a rock and throw it at a window at the very same instant. The two rocks arrive together, and either one alone would be enough to break the window. The window breaks. The two throwers stand in exactly the same position; neither is first or second."
   },
   "story_tags": {
@@ -52,7 +52,7 @@
     },
     "expected": "cause",
     "text": {
-      "zh-TW": "小蘇的石頭確實打中了窗戶。另一顆石頭同時打中，小蘇的石頭照樣算數。",
+      "zh-TW": "小蘇的石頭確實打中了窗戶。小比的石頭同時打中窗戶，並不排除小蘇也是原因。",
       "en": "Her rock did hit the window; a second rock arriving at the same moment does not stop hers from counting."
     },
     "agree": [

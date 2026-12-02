@@ -7,7 +7,7 @@
   },
   "family": "norms",
   "story": {
-    "zh-TW": "考慮市長的咖啡被下毒的情境。毒藥的致死劑量是 10 毫克，甲下了 5 毫克，乙也下了 5 毫克。市長喝下咖啡後中毒身亡。",
+    "zh-TW": "毒藥的致死劑量是 10 毫克，甲下了 5 毫克，乙也下了 5 毫克。市長喝下咖啡後中毒身亡。",
     "en": "Consider two killers who each put poison in the mayor's coffee. The lethal dose is 10 milligrams; the first adds 5 milligrams and the second adds 5 milligrams as well. The mayor drinks the coffee and dies of poisoning."
   },
   "story_tags": {
@@ -30,7 +30,7 @@
     "agree": ["butfor", "hp-updated", "hp-modified", "hp-normality"]
   },
   "explanation": {
-    "zh-TW": "模型取自王一奇與王鵬翔 (2021) 的 HD：A 表示甲下半分毒，B 表示乙下半分毒，D 表示市長死亡，D = A·B。兩份毒缺一不可，各定義都判兩人是原因。一個反事實依賴（counterfactual dependence）要靠另一個異常事件才成立時，Hitchcock (2007) 稱它為寄生的（parasitic），並以網絡不自足來刻畫。在 HD 裡，A 取預設值（default value）0 時，D 也取預設值 0，網絡是自足的。A 對 D 的依賴卻要靠 B 這個異常事件。所以網絡自足與否，區分不了寄生的依賴。",
+    "zh-TW": "模型取自王一奇與王鵬翔 (2021) 的 HD：A 表示甲下半分毒，B 表示乙下半分毒，D 表示市長死亡，D = A·B。兩份毒缺一不可，各定義都判兩人是原因。反事實依賴（counterfactual dependence）必須在另有異常事件發生時才成立的話，Hitchcock (2007) 稱它為寄生的（parasitic），並以網絡不自足來刻畫。在 HD 裡，A 取預設值（default value）0 時，D 也取預設值 0，網絡是自足的。D 對 A 的依賴只在異常事件 B 發生時成立。因此無法單憑網絡是否自足判定依賴是否寄生。",
     "en": "The model is the HD of Wang and Wang (2021): A = 1 (the first killer adds half a dose), B = 1 (the second does), D = A·B (the mayor dies), with the same structure as the doctor case they discuss. Neither half-dose can be dropped, so each killer is a counterfactual cause and the definitions agree. The case has another purpose: Hitchcock (2007) calls a counterfactual dependence that rests on some other abnormal event parasitic and characterises it by a network that is not self-contained. In HD the network linking A and D is self-contained (when A takes its default value 0, D also takes its default 0), so A is a typical cause; yet A's counterfactual dependence holds only because of B, a deviant event. Whether the network is self-contained and whether the dependence is parasitic therefore do not correspond, and self-containment cannot be used to tell the parasitic from the rest."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },

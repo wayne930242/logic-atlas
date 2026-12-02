@@ -1,10 +1,10 @@
 {
   "id": "forest-fire-disjunctive",
   "title": { "zh-TW": "森林大火：選言式", "en": "Forest fire (disjunctive)" },
-  "subtitle": { "zh-TW": "閃電和火柴，任何一個都夠燒掉森林。", "en": "Lightning or the match: either alone is enough to burn the forest." },
+  "subtitle": { "zh-TW": "閃電和火柴各自都足以引起森林大火。", "en": "Lightning or the match: either alone is enough to burn the forest." },
   "family": "actual",
   "story": {
-    "zh-TW": "考慮森林大火的情境。閃電和一根丟棄的火柴同時出現，兩者任一單獨就足以燒掉森林。森林燒了。少了任何一個，森林照樣會燒。",
+    "zh-TW": "閃電和一根丟棄的火柴同時出現，兩者任一單獨就足以燒掉森林。森林燒了。少了任何一個，森林照樣會燒。",
     "en": "Lightning strikes and a discarded match falls at the same time, and either one alone would be enough to burn the forest. The forest burns. Remove either one, and the forest burns all the same."
   },
   "story_tags": {
@@ -24,7 +24,7 @@
     "query": { "cause": "L=1", "effect": "FF=1" },
     "expected": "cause",
     "text": {
-      "zh-TW": "閃電確實點燃了森林。旁邊多一根火柴，閃電照樣算數。",
+      "zh-TW": "閃電確實點燃了森林。火柴同時引燃森林，閃電仍算起火的原因。",
       "en": "The lightning did set the forest alight; a match nearby does not stop the lightning from counting."
     },
     "agree": ["hp-original", "hp-updated"]

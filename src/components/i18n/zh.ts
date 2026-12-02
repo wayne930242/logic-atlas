@@ -128,7 +128,7 @@ export const ZH = {
   stepOf: (step: number, total: number): string => `第 ${step} 步，共 ${total} 步`,
   story: '故事',
   storyTags: (ids: string): string => `對應變數 ${ids}`,
-  explanation: '模型記了什麼',
+  explanation: '模型如何表示案例',
   steps: '步驟',
   next: {
     graph: '畫成圖',
@@ -141,11 +141,11 @@ export const ZH = {
   back: '上一步',
   placeholder: '?',
   sources: '來源',
-  noteClickToIntervene: '點圖上的節點，套上干預，看其他變數怎麼重算。',
+  noteClickToIntervene: '干預會固定指定變數的值，並依方程式重算其餘變數。',
   notePreset: (doText: string, label: string, ids: string): string =>
-    `現在套上 ${doText}（${label}）：${ids} 的式子換成常數，其餘照式子重算。`,
-  noteClickOther: '點圖上的節點，可以改別的變數。',
-  noteProbability: ['外生變數原本只取 0 或 1。這一步把它們改成機率 p。', '節點裡填色的高度，是這個變數等於 1 的機率。', '拉滑桿，圖上的數字會跟著變。'],
+    `干預 ${doText}（${label}）以常數取代 ${ids} 的方程式，其餘變數依原方程式重算。`,
+  noteClickOther: '圖上顯示干預後的變數值。',
+  noteProbability: ['這一步改用 p 表示外生變數取 1 的機率。', '節點的填色高度表示該變數取 1 的機率。', '內生變數的機率由外生變數的機率和方程式決定。'],
   noteSee: (phrase: string): string => `左邊是看到${phrase}之後的機率。`,
   phrase: {
     seeOn: (name: string, text: string): string => `${name}（${text}）`,
@@ -155,7 +155,7 @@ export const ZH = {
     other: (name: string, text: string): string => `${text}（${name}）`,
   },
   noteDo: (doText: string): string => `右邊是以行動設定 ${doText} 之後的機率。`,
-  noteVerdicts: '下面列出各個標準的判定，一個標準一列。',
+  noteVerdicts: '表中比較各標準對同一案例的判定。',
 
   // verdicts
   theory: {
@@ -177,7 +177,7 @@ export const ZH = {
   partOfCause: (cause: string): string => `單獨不算；它是 ${cause} 這個原因的成分。`,
   smallerCause: (cause: string): string => `其中 ${cause} 單獨就夠了，多出來的部分不算。`,
   lessNormal: '能讓結果不發生的情況，沒有一個至少和實際世界一樣正常。',
-  butForSentence: (change: string, outcome: string): string => `只問一件事：少了它，結果還會不會發生。把 ${change}，${outcome}。`,
+  butForSentence: (change: string, outcome: string): string => `把 ${change}，${outcome}。`,
   anyFixSentence: (change: string, outcome: string): string => `固定哪些變數都一樣：把 ${change}，${outcome}。`,
   verdictHeading: (causeLabel: string, cause: string, effectLabel: string, effect: string): string =>
     `${causeLabel}（${cause}）算不算${effectLabel}（${effect}）的原因`,
@@ -202,9 +202,9 @@ export const ZH = {
   twoUtilities: '兩種期望效用',
   more: '補充',
   hp: {
-    intro: '在模型 M 和脈絡 u 之下，X=x 是 φ 的實際原因，要三個條件都成立。',
+    intro: '在模型 M 和脈絡 u 下，X=x 必須滿足三個條件才是 φ 的實際原因。',
     ac1: 'X=x 和 φ 在實際世界都成立。',
-    ac2: '有一組變數 W 和另一個值 x′：把 W 固定在實際值 w*，再把 X 設成 x′，φ 就不成立。',
+    ac2: '存在一組變數 W 和不同於 x 的值 x′，使 φ 在 W 固定於實際值 w* 且 X 設成 x′ 時不成立。',
     ac3: 'X 的任何真子集都不能同時滿足 AC1 和 AC2。',
     lesson: '形式系列：實際因果',
     applied: '套到這個案例',
@@ -478,9 +478,9 @@ export const ZH = {
     symbolicUnavailable: '沒有可比對的取值：每組取值至少有一邊未定義。',
     symbolicNoModel: '沒有機率模型可供數值比對。',
     calculusDiffers: '兩邊的數字不等：這一步寫錯了',
-    tip: '點節點打開選單。觀察和干預都會讓變數已知，圈內寫它的值；干預還會剪掉指向它的箭頭。放開干預會恢復這些箭頭，但課文為了檢驗剪掉的箭頭不受影響。按步驟鈕回到原本的設定。圖上不寫機率，等式的兩邊用完整模型算。規則三剪掉指向 Z(W) 的箭頭，Z(W) 由課文寫明。',
+    tip: '圈內的值表示對變數的觀察或干預。干預會移除指向該變數的箭頭，取消干預則恢復箭頭。為檢驗規則而移除的箭頭不受影響。等式兩側的機率都用完整模型計算。規則三移除指向 Z(W) 的箭頭，Z(W) 依課文定義。',
     switchTip:
-      '開關圖加上一支 F_Z → Z 的箭頭。F_Z 和 Y 被 d 分隔時，兩邊可換；有路暢通就不可換。規則二起初給定 Z，規則三不給定。點 F_Z 或 Z 打開 Z 的選單：干預列設定開關，Z 圈內的值和等式的 do() 跟著改。開關設定不改變已知集合，也不影響分隔檢驗；要讓 Z 已知，請用觀察列。Y（規則三是 X）圈下寫現在的機率；圖下一行比較設定開關和不設定的預測：規則二不設定時看到 Z 取同一個值，規則三不設定時 Z 未知。機率都用完整模型算。',
+      '開關圖加入 F_Z → Z。F_Z 和 Y 若 d 分隔，等式兩側可以互換。規則二起初給定 Z，規則三則不給定。設定開關會改變圈內的 Z 值和等式中的 do()，但不影響已知集合或分隔檢驗。Y（規則三為 X）節點下方顯示目前的機率。圖下比較設定和不設定開關時的預測。不設定開關時，規則二觀察同一個 Z 值，規則三則將 Z 視為未知。所有機率都用完整模型計算。',
   },
   normality: {
     kicker: '偏離預設值',
@@ -489,7 +489,7 @@ export const ZH = {
     actualOnly: (deviant: string): string => `實際世界 ${deviant}`,
     compare: (world: string, actual: string, order: string): string => `這個世界 ${world}；實際世界 ${actual}，${order}`,
     order: { more: '更正常', same: '一樣正常', less: '較不正常', incomparable: '無法比較' },
-    tip: '偏離：變數取了預設值以外的值。一個世界的偏離都在另一個世界的偏離之中，才算至少一樣正常；兩邊各有對方沒有的偏離，就無法比較。',
+    tip: '偏離：變數取了預設值以外的值。若甲世界的各項偏離在乙世界也都存在，甲世界就至少與乙世界一樣正常。若兩者各有對方沒有的偏離，就無法比較。',
   },
   witness: {
     question: (cause: string, effect: string): string => `${cause} 是 ${effect} 的原因嗎？`,
@@ -521,7 +521,7 @@ export const ZH = {
     heldPlain: '固定',
   },
   reading: { interventional: '干預', counterfactual: '反事實' },
-  readingHint: { interventional: '點選的是干預之後看到的結果', counterfactual: '點選的是實際發生過的事，再問：假如當初……會怎樣' },
+  readingHint: { interventional: '干預後觀察到的結果', counterfactual: '反事實推論以實際發生的事為條件，估計假設干預的結果' },
   actually: (value: string): string => `實際 ${value}`,
   cf: {
     kicker: '反事實',
@@ -714,7 +714,7 @@ export const ZH = {
     lastGood: '模型有問題，圖上是上一次能算的版本：',
     addFirst: '先在「變數」裡加一個變數',
     fillEquations: '補上式子，圖就會出現',
-    hint: '點節點打開選單：機率圖上可以觀察或干預，只有一組值的圖可以干預。拖曳節點（或選取後按方向鍵）可以調整位置。',
+    hint: '機率模型可表示觀察和干預；確定值模型只表示干預。',
     variables: '變數',
     varId: (n: number): string => `第 ${n} 個變數：代號`,
     varZh: (n: number): string => `第 ${n} 個變數：中文名稱`,
@@ -740,7 +740,7 @@ export const ZH = {
     exogenousValues: '外生變數的值',
     exogenousLabel: '外生變數',
     valueModeNote: '每個外生變數取一個值，圖上畫出實際世界。',
-    probabilityModeNote: '每個外生變數給機率，節點裡填色的高度是等於 1 的機率。',
+    probabilityModeNote: '節點的填色高度表示該變數取 1 的機率。',
     valueOf: (id: string): string => `${id} 的值`,
     normality: '常態',
     normalityNote: '每個變數平常是什麼值。「HP 加上常態」的定義會用到；不設就是沒有預設。',
@@ -773,8 +773,8 @@ export const ZH = {
     modelLinks: '講義中用到這個模型',
     casePanel: (title: string): string => `案例：${title}`,
     modelPanel: (title: string): string => `模型：${title}`,
-    editedNote: '你改過模型；下面的判定仍是案例原本的模型算出來的。',
-    recomputedNote: '你改過模型：「你的模型」一欄依改過的式子重算。',
+    editedNote: '下方的判定仍依原始案例模型計算。',
+    recomputedNote: '「你的模型」一欄依修改後的方程式重算。',
     task: {
       label: (n: number): string => `任務 ${n}`,
       start: '從它開始',
@@ -815,8 +815,8 @@ export const ZH = {
     next: '下一步',
     stepPair: (base: string, ext: string): string => `${base} → ${ext}`,
     newLegend: (ext: string, ids: string): string => `綠圈：只在 ${ext} 裡的新變數 ${ids}`,
-    oldLegend: '其餘節點是兩個模型共有的舊變數，同名就是同一個變數；游標停在一邊，另一邊的同名節點會亮起來。',
-    hint: (base: string): string => `點 ${base} 的內生變數套上干預（再點一下取消），兩張圖一起重算；新變數不能點。`,
+    oldLegend: '其餘節點表示兩個模型共有的變數，兩圖上的同名節點表示同一個變數。',
+    hint: (base: string): string => `兩張圖都以 ${base} 的內生變數為干預對象，不對新增變數做干預。`,
     newNode: '新變數',
     setting: (context: string, doText: string | undefined): string => `情境 ${context}；${doText === undefined ? '沒有干預' : `干預 ${doText}`}`,
     clear: '取消干預',

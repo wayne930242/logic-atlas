@@ -7,7 +7,7 @@
   },
   "family": "omission",
   "story": {
-    "zh-TW": "考慮市長中毒的情境。殺手在市長喝的咖啡裡下毒。保鑣身上帶著可以中和毒性的解藥，卻沒有讓市長服用，市長因此死亡。假如殺手沒有下毒，或者保鑣給了解藥，市長都不會死。",
+    "zh-TW": "殺手在市長喝的咖啡裡下毒。保鑣身上帶著可以中和毒性的解藥，卻沒有讓市長服用，市長因此死亡。假如殺手沒有下毒，或者保鑣給了解藥，市長都不會死。",
     "en": "Consider a poisoned mayor. An assassin puts poison in the mayor's coffee. The bodyguard carries an antidote that would neutralise the poison but does not give it to the mayor, and the mayor dies. Had the assassin not poisoned the coffee, or had the bodyguard given the antidote, the mayor would not have died."
   },
   "story_tags": {
@@ -27,7 +27,7 @@
     "query": { "cause": "A=1", "effect": "D=1" },
     "expected": "cause",
     "text": {
-      "zh-TW": "市長是被下的毒害死的，這一點沒有人懷疑。",
+      "zh-TW": "沒有人懷疑殺手下毒是市長的死因。",
       "en": "The mayor was killed by the poison; no one doubts that."
     },
     "agree": ["butfor", "hp-modified", "hp-normality"]

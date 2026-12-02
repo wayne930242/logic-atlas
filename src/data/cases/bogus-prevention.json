@@ -5,12 +5,12 @@
     "en": "Bogus prevention: the assassin relents, the bodyguard adds the antidote anyway"
   },
   "subtitle": {
-    "zh-TW": "咖啡裡本來沒有毒，解藥沒有救到任何人。單憑方程式下判斷的定義，卻會判加解藥是原因。",
+    "zh-TW": "咖啡裡本來沒有毒，解藥沒有救到任何人。單憑方程式判斷，加入解藥仍算存活的原因。",
     "en": "There was no poison in the coffee and the antidote saved no one, yet it passes a test that looks only at the equations."
   },
   "family": "actual",
   "story": {
-    "zh-TW": "考慮下毒的情境。刺客身上帶著致命的毒藥，臨時改變心意，沒有下毒。保鑣不知道這件事，照常在咖啡裡加了解藥。被害人喝下咖啡，平安無事。",
+    "zh-TW": "刺客身上帶著致命的毒藥，臨時改變心意，沒有下毒。保鑣不知道這件事，照常在咖啡裡加了解藥。被害人喝下咖啡，平安無事。",
     "en": "An assassin carries a lethal poison but changes his mind at the last moment and does not use it. The bodyguard, unaware of this, adds an antidote to the coffee as usual. The victim drinks the coffee and is unharmed."
   },
   "story_tags": {

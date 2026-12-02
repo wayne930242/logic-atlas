@@ -7,12 +7,12 @@
   },
   "family": "actual",
   "story": {
-    "zh-TW": "考慮行刑的情境。法院下令處決，隊長於是發令。兩名槍手 A 和 B 同時開槍，囚犯死亡。假如 A 當時沒有開槍，B 的子彈仍會讓囚犯死亡。",
+    "zh-TW": "隊長依照法院的處決命令發令。兩名槍手 A 和 B 同時開槍，囚犯死亡。假如 A 當時沒有開槍，B 的子彈仍會讓囚犯死亡。",
     "en": "A court orders an execution, and the captain gives the signal. Riflemen A and B fire at the same moment, and the prisoner dies. We know the prisoner died; had A not fired, would the prisoner still be alive?"
   },
   "story_tags": {
     "zh-TW": [
-      { "sentence": "法院下令處決，隊長於是發令。", "variables": ["U", "C"] },
+      { "sentence": "隊長依照法院的處決命令發令。", "variables": ["U", "C"] },
       { "sentence": "兩名槍手 A 和 B 同時開槍，囚犯死亡。", "variables": ["A", "B", "D"] }
     ],
     "en": [

@@ -7,12 +7,12 @@
   },
   "family": "decision",
   "story": {
-    "zh-TW": "考慮瑪麗正在決定要不要向對手阿爾弗雷德開槍的情境。她長期練習，槍枝精良，因此認為若開槍，多半會命中。命中對她極為有利，射偏則後果很糟，不開槍則一切照舊。她同時知道，有一種腦部病灶既容易引發行刺的念頭，也會使人在扣扳機的關鍵時刻手抖而失準，而且開過槍的人多半帶有這種病灶。",
+    "zh-TW": "瑪麗正在考慮要不要向對手阿爾弗雷德開槍。她長期練習，槍枝精良，因此認為若開槍，多半會命中。命中對她極為有利，射偏則後果很糟，不開槍則一切照舊。她同時知道，有一種腦部病灶既容易引發行刺的念頭，也會使人在扣扳機的關鍵時刻手抖而失準，而且開過槍的人多半帶有這種病灶。",
     "en": "Consider Mary, who is deciding whether to shoot her rival Alfred. She has trained for years and her rifle is in good order, so she thinks that if she were to shoot she would very probably hit. A hit would be very good for her, a miss very bad, and not shooting leaves things as they are. She also knows of a brain lesion that both prompts murder attempts and makes the hand shake at the critical moment, and most people who shoot have it."
   },
   "story_tags": {
     "zh-TW": [
-      { "sentence": "考慮瑪麗正在決定要不要向對手阿爾弗雷德開槍的情境。", "variables": ["S"] },
+      { "sentence": "瑪麗正在考慮要不要向對手阿爾弗雷德開槍。", "variables": ["S"] },
       { "sentence": "命中對她極為有利，射偏則後果很糟，不開槍則一切照舊。", "variables": ["H"] },
       { "sentence": "她同時知道，有一種腦部病灶既容易引發行刺的念頭，也會使人在扣扳機的關鍵時刻手抖而失準，而且開過槍的人多半帶有這種病灶。", "variables": ["L", "U_S"] }
     ],
@@ -35,7 +35,7 @@
     "agree": ["edt"]
   },
   "explanation": {
-    "zh-TW": "外生變數（exogenous variable）是病灶 L，以及沒有病灶時仍想開槍的衝動 U_S。兩者任一出現，瑪麗就開槍（S）；命中 H 需要開槍而且沒有病灶（H = S ∧ ¬L）。對 S 作干預（intervention）時命中率是 0.9，因果決策論（causal decision theory）算出開槍有利。得知瑪麗開了槍時，多半是病灶使然，命中率不到一成，證據決策論（evidential decision theory）算出開槍不利。這個案例的直覺站在證據決策論一側，與吸菸病灶（smoking lesion）相反。效用取自 Egan：命中 10、射偏 −10、不開槍 0；機率數字與病灶必定使人失準的設定由本資料集所擬。",
+    "zh-TW": "外生變數（exogenous variable）是病灶 L，以及沒有病灶時仍想開槍的衝動 U_S。兩者任一出現，瑪麗就開槍（S）；命中 H 需要開槍而且沒有病灶（H = S ∧ ¬L）。對 S 作干預（intervention）時命中率是 0.9，因果決策論（causal decision theory）算出開槍有利。得知瑪麗開了槍時，多半是病灶使然，命中率不到一成，證據決策論（evidential decision theory）算出開槍不利。在這個案例中，直覺與證據決策論一致；在吸菸病灶（smoking lesion）案例中則不一致。效用取自 Egan：命中 10、射偏 −10、不開槍 0；機率數字與病灶必定使人失準的設定由本資料集所擬。",
     "en": "The exogenous variables are the lesion L and an urge to shoot that she would have even without it, U_S. Shooting S is brought about by either; a hit H needs a shot and no lesion (H = S ∧ ¬L). The lesion is improbable, so intervening on S gives a hit probability of 0.9 and causal decision theory finds shooting better; but learning that she shot is mostly learning that she has the lesion, which leaves the hit probability under one in ten, and evidential decision theory finds shooting worse. This reverses the smoking lesion: there the everyday intuition sides with causal decision theory, here with evidential decision theory. Egan's utilities are 10 for a hit, −10 for a miss and 0 for not shooting; the probabilities and the simplification that the lesion always spoils the aim are chosen to keep the model minimal."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },

@@ -7,7 +7,7 @@
   },
   "family": "actual",
   "story": {
-    "zh-TW": "考慮丟石頭的情境。小比和小蘇說好由小蘇先丟。假如小蘇丟了，小比就不動；假如小蘇沒丟，小比再丟。結果小蘇丟了，她的石頭打破窗戶，小比的石頭一直握在手上。假如小蘇沒丟，小比會丟，窗戶照樣會破。",
+    "zh-TW": "小比和小蘇說好由小蘇先丟。假如小蘇丟了，小比就不動；假如小蘇沒丟，小比再丟。結果小蘇丟了，她的石頭打破窗戶，小比的石頭一直握在手上。假如小蘇沒丟，小比會丟，窗戶照樣會破。",
     "en": "Billy and Suzy agree that Suzy throws first. If she throws, Billy keeps his rock in his hand; if she does not, he throws his. Suzy throws, her rock breaks the window, and Billy's rock never leaves his hand. Had Suzy not thrown, Billy would have, and the window would have broken all the same."
   },
   "story_tags": {
@@ -27,7 +27,7 @@
     "query": { "cause": "S=1", "effect": "W=1" },
     "expected": "cause",
     "text": {
-      "zh-TW": "窗戶是小蘇打破的。小比的備援的石頭沒有派上用場。",
+      "zh-TW": "窗戶是小蘇打破的。小比沒有丟出手上的石頭。",
       "en": "Suzy broke the window; Billy's backup never came into play, and would only have acted had she not thrown."
     },
     "agree": ["hp-original", "hp-updated", "hp-modified", "hp-normality"]

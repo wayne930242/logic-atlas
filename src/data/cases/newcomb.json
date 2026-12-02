@@ -1,10 +1,10 @@
 {
   "id": "newcomb",
   "title": { "zh-TW": "紐康問題", "en": "Newcomb's problem" },
-  "subtitle": { "zh-TW": "錢在玩家選擇之前就已放好，玩家可以拿一盒或兩盒。", "en": "The money is already in place. Do you take one box or two?" },
+  "subtitle": { "zh-TW": "玩家可以只拿不透明盒，也可以兩盒都拿。盒裡有多少錢在玩家選擇前就已確定。", "en": "The money is already in place. Do you take one box or two?" },
   "family": "decision",
   "story": {
-    "zh-TW": "考慮紐康問題（Newcomb's problem）的情境。桌上有一個透明盒，裝著一千元，還有一個不透明盒。一位極準的預測者事先預測玩家的選擇：若預測玩家只拿不透明盒，就在裡面放一百萬元，否則放空。玩家可以只拿不透明盒，或兩個都拿。盒子裡有什麼，在玩家選擇前就已決定。",
+    "zh-TW": "桌上有一個透明盒，裝著一千元，還有一個不透明盒。一位極準的預測者事先預測玩家的選擇：若預測玩家只拿不透明盒，就在裡面放一百萬元，否則放空。玩家可以只拿不透明盒，或兩個都拿。盒子裡有什麼，在玩家選擇前就已決定。",
     "en": "On the table are a transparent box holding a thousand dollars and an opaque box. A highly accurate predictor has predicted your choice in advance: if it predicted you would take only the opaque box, it put a million dollars in it; otherwise it left the box empty. You may take only the opaque box, or both. What the boxes hold was settled before you choose."
   },
   "story_tags": {

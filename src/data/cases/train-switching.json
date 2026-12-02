@@ -10,7 +10,7 @@
   },
   "family": "actual",
   "story": {
-    "zh-TW": "考慮扳道岔的情境。工程師站在岔路的道岔旁，遠處有一列火車駛近。她扳動道岔，火車改走右軌而不走左軌。兩條軌道在前方會合，火車照常抵達終點。同一個故事可以用兩種方式建模：只記錄火車走哪一條軌，或者分別記錄兩條軌是否被堵住。",
+    "zh-TW": "工程師站在岔路的道岔旁，遠處有一列火車駛近。她扳動道岔，火車改走右軌而不走左軌。兩條軌道在前方會合，火車照常抵達終點。同一個故事可以用兩種方式建模：只記錄火車走哪一條軌，或者分別記錄兩條軌是否被堵住。",
     "en": "An engineer stands by a railway switch as a train approaches in the distance. She flips the switch, and the train takes the right-hand track instead of the left. The tracks join again further on, and the train arrives at its destination all the same. The story can be modeled in two ways: by recording only which track the train takes, or by recording separately whether each track is blocked."
   },
   "story_tags": {
@@ -80,7 +80,7 @@
     ]
   },
   "explanation": {
-    "zh-TW": "模型並排放兩種建模。粗略模型只有 F（扳道）、T（走哪條軌）、A（抵站），A 恆為 1（Halpern 與 Pearl 2005 例 5.4；Halpern 2016 例 2.3.6）。細緻模型用 LB、RB 記錄左右軌是否被堵住：扳道走右軌，不扳走左軌（AB = F·¬RB ∨ ¬F·¬LB）。細緻模型讓「左軌被堵」成為可以考慮的情境。這個案例檢驗表示法的改變是否改變因果判斷。",
+    "zh-TW": "這個案例有粗略和細緻兩種模型。粗略模型只有 F（扳道）、T（走哪條軌）、A（抵站），A 恆為 1（Halpern 與 Pearl 2005 例 5.4；Halpern 2016 例 2.3.6）。細緻模型用 LB、RB 記錄左右軌是否被堵住：扳道走右軌，不扳走左軌（AB = F·¬RB ∨ ¬F·¬LB）。細緻模型可以表示左軌堵塞的情境。這個案例檢驗表示法的改變是否改變因果判斷。",
     "en": "The same event appears twice in the model, once per way of modeling it. The coarse model has only F (flip), T (track) and A (arrival): A is 1 whatever the value of T, so every theory says the flip is not a cause of arrival, only of which track was taken (Halpern and Pearl 2005, Ex. 5.4; Halpern 2016, Ex. 2.3.6). The fine model records with LB and RB whether the left and right tracks are blocked, and arrival depends on whether the track actually taken is free (the flip sends the train right, no flip sends it left: AB = F·¬RB ∨ ¬F·¬LB). A blocked left track is then an imaginable abnormal situation, in which the flip decides whether the train arrives; so the original and updated HP definitions call the flip a cause of arrival. The modified definition accepts only actual values: the flip alone is not a cause, only part of one, which it forms together with \"the left (untaken) track is not blocked\"; adding a normality ordering removes even that. Def. 2.2.1 itself makes F=1 ∧ LB=0 a cause, so the flip is part of a cause; Halpern 2016 (Ex. 3.4.3) discusses only whether F=1 alone is a cause (compare his bogus-prevention remark, p. 88: the bodyguard's antidote is not a cause but is part of one). Halpern and Pearl (2005) themselves used two variables LT and RT (the train is on the left or right track), reached the verdict \"cause\" as well, and held that a change of representation is a change of story."
   },
   "copy_status": {

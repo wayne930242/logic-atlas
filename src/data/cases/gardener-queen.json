@@ -4,13 +4,13 @@
   "subtitle": { "zh-TW": "兩個人都沒澆花，一般人只把花死歸咎於園丁。", "en": "Neither of them watered the flower; why blame only the gardener?" },
   "family": "omission",
   "story": {
-    "zh-TW": "考慮澆花的情境。園丁答應幫鄰居澆花卻沒有澆，花枯死了。英國女王當然也沒有來澆這盆花。假如兩人之中有一人澆了，花就不會死。然而，一般人只說園丁沒澆花害死了花，不會說女王沒澆花也是原因。",
+    "zh-TW": "園丁答應幫鄰居澆花卻沒有澆，花枯死了。英國女王也沒有來澆這盆花。假如兩人之中有一人澆了，花就不會死。然而，一般人只說園丁沒澆花害死了花，不會說女王沒澆花也是原因。",
     "en": "The gardener promised to water the neighbour's flower but did not, and the flower withered. The Queen of England, of course, did not come to water it either. Had either of them watered it, the flower would not have died. Yet we usually say that the gardener's failure to water killed the flower, not that the Queen's failure was also a cause."
   },
   "story_tags": {
     "zh-TW": [
       { "sentence": "園丁答應幫鄰居澆花卻沒有澆，花枯死了。", "variables": ["GW", "D"] },
-      { "sentence": "英國女王當然也沒有來澆這盆花。", "variables": ["QW"] }
+      { "sentence": "英國女王也沒有來澆這盆花。", "variables": ["QW"] }
     ],
     "en": [
       {

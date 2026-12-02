@@ -1,13 +1,13 @@
 {
   "id": "snakebite-doctor",
-  "title": { "zh-TW": "被毒蛇咬、醫師沒打血清", "en": "The snakebite and the doctor who omits antivenom" },
+  "title": { "zh-TW": "毒蛇咬傷與醫師未施打血清", "en": "The snakebite and the doctor who omits antivenom" },
   "subtitle": {
     "zh-TW": "醫師有義務施打血清卻沒打，這個不作為（omission）是小明的死因。",
     "en": "The doctor is bound to give antivenom and does not; is the omission a cause of the death?"
   },
   "family": "omission",
   "story": {
-    "zh-TW": "考慮被毒蛇咬傷的情境。小明被毒蛇咬到，被送去急救。負責診治的醫師知道他被蛇咬，也看到中毒症狀，卻沒有為他施打抗毒血清，小明毒發身亡。",
+    "zh-TW": "小明被毒蛇咬到，被送去急救。負責診治的醫師知道他被蛇咬，也看到中毒症狀，卻沒有為他施打抗毒血清，小明毒發身亡。",
     "en": "Consider a patient bitten by a snake. Xiao-ming is bitten by a venomous snake and rushed to hospital. The doctor in charge is told of the bite and sees the symptoms of poisoning, but does not give him antivenom, and Xiao-ming dies of the venom."
   },
   "story_tags": {

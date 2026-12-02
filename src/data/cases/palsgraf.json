@@ -10,7 +10,7 @@
   },
   "family": "law",
   "story": {
-    "zh-TW": "考慮火車站月台上的情境。鐵路職員協助趕車的乘客上車，推扶時，乘客手上的小包裹掉落。包裹裡裝的是煙火，一落地就爆炸，震動使站台遠處的磅秤倒下，砸傷 Palsgraf 太太。多數意見（Cardozo）認為職員對她沒有義務，不必負責；不同意見（Andrews）採較廣的近因（proximate cause）觀點。",
+    "zh-TW": "鐵路職員協助趕車的乘客上車，推扶時，乘客手上的小包裹掉落。裝著煙火的包裹一落地就爆炸，震動使站台遠處的磅秤倒下，砸傷 Palsgraf 太太。多數意見（Cardozo）認為職員對她沒有義務，不必負責；不同意見（Andrews）採較廣的近因（proximate cause）觀點。",
     "en": "A railway guard helps a passenger who is rushing to board, and in the push the passenger's small package falls. The package holds fireworks, which explode on landing, and the shock topples a scale far down the platform onto Mrs Palsgraf. The majority (Cardozo) holds that the guard owed her no duty and is not liable; the dissent (Andrews) takes a wider view of proximate cause."
   },
   "story_tags": {
@@ -23,7 +23,7 @@
         ]
       },
       {
-        "sentence": "包裹裡裝的是煙火，一落地就爆炸，震動使站台遠處的磅秤倒下，砸傷 Palsgraf 太太。",
+        "sentence": "裝著煙火的包裹一落地就爆炸，震動使站台遠處的磅秤倒下，砸傷 Palsgraf 太太。",
         "variables": [
           "PKG",
           "EXPL",

@@ -68,7 +68,7 @@
     },
     "expected": "not-cause",
     "text": {
-      "zh-TW": "準點發車只是出事的背景，事故不該歸咎於它。",
+      "zh-TW": "準點發車是事故的背景條件，不算事故的原因。",
       "en": "Leaving on schedule is mere background; nobody blames the accident on it."
     },
     "agree": [
@@ -76,7 +76,7 @@
     ]
   },
   "explanation": {
-    "zh-TW": "書中只有反事實陳述，模型為本資料集所擬。包商違規（CT）與台鐵未監督（SUP）是兩道防線，兩者都失守，工程車才會滑落（V = CT·SUP）。出軌（DER）需要工程車在軌道上、列車準點發車（TIME）、軌道離工地夠近（LOC）同時成立。預設值（default）只記錄是否違反規範：違規與未監督偏離預設，準點發車與軌道原位合乎預設。這個常態排序（normality ordering）是本資料集的建模選擇。",
+    "zh-TW": "書中只有反事實陳述，模型為本資料集所擬。包商違規（CT）且台鐵未監督（SUP）時，工程車才會滑落（V = CT·SUP）。出軌（DER）需要工程車在軌道上、列車準點發車（TIME）、軌道離工地夠近（LOC）同時成立。預設值（default）只記錄是否違反規範：違規與未監督偏離預設，準點發車與軌道原位合乎預設。這個常態排序（normality ordering）是本資料集的建模選擇。",
     "en": "The book states only counterfactuals and gives no equations; the model below is this dataset's own. The contractor's compliance (CT) and the railway's supervision (SUP) are written as two safeguards that must both fail before the vehicle slides (V = CT·SUP); the derailment (DER) further needs the vehicle on the track, the train leaving on schedule (TIME) and the track lying close enough to the site (LOC). All four conditions hold in the actual world, so the simple counterfactual (but-for) test counts every one of them as a cause. The normality defaults record only whether a norm was broken: violating the safety rules and the supervisory duty is a deviation, whereas leaving on schedule and the track staying where it is are normal. hp-normality therefore keeps the first three and filters out the last two. This ordering is a modelling choice of the dataset, not an argument of the book."
   },
   "copy_status": {

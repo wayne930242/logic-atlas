@@ -7,7 +7,7 @@
   },
   "family": "omission",
   "story": {
-    "zh-TW": "考慮王子與盆栽的情境。女王請威爾斯王子每天下午為她心愛的盆栽澆水，王子卻決定不去，改在宮裡吃燕麥鬆餅度過下午，盆栽因缺水枯死。王子的待辦清單把澆花排在第二位：假如他沒有吃鬆餅，就會去澆花。",
+    "zh-TW": "女王請威爾斯王子每天下午為她心愛的盆栽澆水，王子卻決定不去，改在宮裡吃燕麥鬆餅度過下午，盆栽因缺水枯死。王子的待辦清單把澆花排在第二位：假如他沒有吃鬆餅，就會去澆花。",
     "en": "Consider a prince and a potted plant. The Queen asks the Prince of Wales to water her favourite plant every afternoon, but he decides not to, and spends the afternoon in the palace eating oatmeal pancakes instead. The plant dies of thirst. Watering is second on his to-do list: had he not been eating pancakes, he would have watered it."
   },
   "story_tags": {
@@ -33,7 +33,7 @@
     "agree": []
   },
   "explanation": {
-    "zh-TW": "E 表示王子吃鬆餅（外生），W 表示王子澆花，依待辦清單 W = ¬E；盆栽沒被澆就枯死（D = ¬W）。在這個模型裡，沒澆花就等於吃了鬆餅，所以各理論都判 E = 1 與 W = 0 是 D = 1 的原因，直覺只接受後者。Sartorio 稱此為多餘的積極原因：把不作為（omission）化約成做了別的事，就會多出積極的原因。王鵬翔 (2019) 改用對比因果：吃鬆餅而非澆花是原因，吃鬆餅而非看戲則不是。引擎不處理對比，所以沒有理論與直覺一致。",
+    "zh-TW": "E 表示王子吃鬆餅（外生），W 表示王子澆花，依待辦清單 W = ¬E；盆栽沒被澆就枯死（D = ¬W）。在這個模型裡，沒澆花就等於吃了鬆餅，所以各理論都判 E = 1 與 W = 0 是 D = 1 的原因，直覺只把王子不澆花算作原因。Sartorio 稱此為多餘的積極原因：把不作為（omission）化約成做了別的事，就會多出積極的原因。王鵬翔 (2019) 改用對比因果：吃鬆餅而非澆花是原因，吃鬆餅而非看戲則不是。引擎不處理對比，所以沒有理論與直覺一致。",
     "en": "E is the Prince eating pancakes (exogenous), W is his watering the plant, following the to-do list: W = ¬E; the plant dies if it is not watered (D = ¬W). Since not watering is the same event as eating pancakes in the model, every theory counts E = 1 and W = 0 alike as causes of D = 1, while the intuition accepts only the latter. This is Sartorio's problem of unwanted positive causes: reducing an omission to doing something else yields superfluous positive causes. Wang (2019) answers with contrastive causation: eating pancakes rather than watering is a cause, eating pancakes rather than going to the theatre is not. The engine has no contrasts, so agree is empty. The model is built from the story."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },

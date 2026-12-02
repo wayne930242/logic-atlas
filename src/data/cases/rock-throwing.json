@@ -29,7 +29,7 @@
     "agree": ["hp-modified", "hp-normality"]
   },
   "explanation": {
-    "zh-TW": "兩人想不想丟，由模型之外給定，是外生變數（exogenous variable）。丟、擊中和瓶子破，都由方程式決定。小比擊中的條件是：他丟了，而且小蘇沒有先擊中（BH = BT·(1−SH)）。所以小比的石頭只在小蘇落空時起作用。一條因果鏈先完成，使另一條落空，這種情況叫做阻斷（preemption）。瓶子破的條件是至少一人擊中。",
+    "zh-TW": "兩人想不想丟，由模型之外給定，是外生變數（exogenous variable）。丟、擊中和瓶子破，都由方程式決定。小比擊中的條件是：他丟了，而且小蘇沒有先擊中（BH = BT·(1−SH)）。所以小比的石頭只在小蘇落空時起作用。小蘇先打破瓶子，使小比的石頭無法再打破瓶子。這叫做阻斷（preemption）。瓶子破的條件是至少一人擊中。",
     "en": "The model treats the two throwers' intentions as exogenous variables; throwing, hitting and the bottle shattering are endogenous. Billy hits only if he throws and Suzy has not already hit (BH = BT·(1−SH)); this equation lets Billy's rock act only when Suzy's misses, which is exactly what preemption is. The bottle shatters if either of them hits."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },

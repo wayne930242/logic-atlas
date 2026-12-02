@@ -7,13 +7,13 @@
   },
   "family": "omission",
   "story": {
-    "zh-TW": "考慮溺水孩童的另一個情境。路人看見孩子溺水，自認能救，卻自由地決定不下水。這次水裡沒有鯊魚，但一位邪惡的神經科學家監看著路人的大腦：只要路人動搖，他就會讓路人決定不下水。結果科學家沒有出手，路人憑自己的決定留在岸上，孩子溺斃。",
+    "zh-TW": "在這個版本裡，水中沒有鯊魚。路人看見孩子溺水，自認能救，卻自由地決定不下水。一位邪惡的神經科學家監看著路人的大腦：只要路人動搖，他就會讓路人決定不下水。結果科學家沒有出手，路人憑自己的決定留在岸上，孩子溺斃。",
     "en": "Consider another drowning case. A bystander sees the child, thinks he could save him, and freely decides not to jump in. This time there are no sharks, but an evil neuroscientist is monitoring the bystander's brain: if the bystander wavered, he would make him decide not to jump. The neuroscientist does not act; the bystander stays ashore on his own decision, and the child drowns."
   },
   "story_tags": {
     "zh-TW": [
       { "sentence": "路人看見孩子溺水，自認能救，卻自由地決定不下水。", "variables": ["D"] },
-      { "sentence": "但一位邪惡的神經科學家監看著路人的大腦：只要路人動搖，他就會讓路人決定不下水。", "variables": ["NS", "DJ"] },
+      { "sentence": "一位邪惡的神經科學家監看著路人的大腦：只要路人動搖，他就會讓路人決定不下水。", "variables": ["NS", "DJ"] },
       { "sentence": "結果科學家沒有出手，路人憑自己的決定留在岸上，孩子溺斃。", "variables": ["F"] }
     ],
     "en": [

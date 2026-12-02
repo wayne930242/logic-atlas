@@ -29,9 +29,9 @@ describe('playground reading: 干預｜反事實', () => {
     // No intervention yet: the interventional hint stays hidden.
     expect(box?.querySelector('.ca-reading-hint')?.textContent).toBe('')
     doNode(container, 'A', '1')
-    expect(box?.querySelector('.ca-reading-hint')?.textContent).toBe('點選的是干預之後看到的結果')
+    expect(box?.querySelector('.ca-reading-hint')?.textContent).toBe('干預後觀察到的結果')
     fireEvent.click(mode(container, '反事實'))
-    expect(box?.querySelector('.ca-reading-hint')?.textContent).toBe('點選的是實際發生過的事，再問：假如當初……會怎樣')
+    expect(box?.querySelector('.ca-reading-hint')?.textContent).toBe('反事實推論以實際發生的事為條件，估計假設干預的結果')
   })
 
 

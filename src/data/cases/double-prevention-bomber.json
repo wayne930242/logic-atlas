@@ -5,12 +5,12 @@
     "en": "Double prevention: Billy shoots down the enemy, Suzy destroys the target"
   },
   "subtitle": {
-    "zh-TW": "小比阻止了敵機，敵機本來會阻止轟炸。小比和轟炸之間沒有物理連結。",
+    "zh-TW": "小比擊落了原本會阻止轟炸的敵機。小比和轟炸之間沒有物理連結。",
     "en": "Billy stops the enemy pilot, who would have stopped the bombing; nothing links Billy to the bombing directly."
   },
   "family": "actual",
   "story": {
-    "zh-TW": "考慮空戰的情境。戰爭期間，小蘇駕駛轟炸機要去炸毀一座敵方目標，小比駕駛戰鬥機單獨為她護航。一架敵機出現，小比眼尖，立刻逼近扣下扳機，敵機起火墜落。小蘇的任務沒有受到任何干擾，照計畫炸毀了目標。假如小比沒有開火，敵機就會閃過他，擊落小蘇，轟炸就不會成功。",
+    "zh-TW": "戰爭期間，小蘇駕駛轟炸機要去炸毀一座敵方目標，小比駕駛戰鬥機單獨為她護航。一架敵機出現，小比眼尖，立刻逼近扣下扳機，敵機起火墜落。小蘇的任務沒有受到任何干擾，照計畫炸毀了目標。假如小比沒有開火，敵機就會閃過他，擊落小蘇，轟炸就不會成功。",
     "en": "In wartime, Suzy flies a bomber to destroy an enemy target, and Billy flies a fighter as her only escort. An enemy plane appears; Billy spots it, closes in and pulls the trigger, and the enemy plane goes down in flames. Suzy's mission is undisturbed, and she destroys the target as planned. Had Billy not fired, the enemy pilot would have eluded him and shot Suzy down, and the bombing would not have happened."
   },
   "story_tags": {
@@ -81,7 +81,7 @@
     ]
   },
   "explanation": {
-    "zh-TW": "模型取自 Halpern 與 Pearl (2005) 例 4.4 的圖 6。BPT 表示小比扣扳機，LE 表示敵機閃過小比，LSS 表示敵機擊落小蘇，SST 表示小蘇投彈，TD 表示目標被炸毀，SPS 表示小蘇的轟炸計畫。BPT = 1 使 LE = 0，LE = 0 使 LSS = 0，SST 因此得以發生。一個阻止擋下了另一個阻止，這叫做雙重阻止（double prevention）。這個案例檢驗因果是否需要兩事之間有物理連結，Hall (2004) 指出小比與小蘇之間沒有這種連結。",
+    "zh-TW": "模型取自 Halpern 與 Pearl (2005) 例 4.4 的圖 6。BPT 表示小比扣扳機，LE 表示敵機閃過小比，LSS 表示敵機擊落小蘇，SST 表示小蘇投彈，TD 表示目標被炸毀，SPS 表示小蘇的轟炸計畫。BPT = 1 使 LE = 0，LE = 0 使 LSS = 0，SST 因此得以發生。小比阻止敵機擊落小蘇，使小蘇得以投彈。這叫做雙重阻止（double prevention）。這個案例檢驗因果是否需要兩事之間有物理連結，Hall (2004) 指出小比與小蘇之間沒有這種連結。",
     "en": "The model is Figure 6 of Halpern and Pearl (2005, Ex. 4.4): BPT (Billy pulls the trigger) prevents LE (the enemy eludes Billy), LE brings about LSS (the enemy shoots Suzy), LSS prevents SST (Suzy shoots at the target), and SST brings about TD (target destroyed); SPS is Suzy's plan to attack the target all along. From BPT to TD is a chain of two preventions: BPT = 1 makes LE = 0, LE = 0 makes LSS = 0, and LSS = 0 lets SST occur. The structure needs no special counterfactual device, and every counterfactual theory here says Billy's shot is a cause of the bombing's success; plain but-for dependence suffices. Halpern and Pearl concede that the verdict has an odd side: by the same definition BPT = 1 is also a cause of SST = 1, as if Billy caused something Suzy planned to do anyway, so they add SPS to make Suzy's intention a cause as well. The dispute is whether such causation requires a continuous physical process between the two: Hall (2004) stresses that Billy and Suzy are far apart and no physical connection links them, so theories built on connection tend to deny that Billy is a cause, while dependence theories, including every counterfactual definition used here, accept it. That is a dispute between process and dependence theories, and the engine can compute only the latter."
   },
   "copy_status": {

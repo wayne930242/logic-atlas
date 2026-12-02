@@ -2,12 +2,12 @@
   "id": "xi-antidote",
   "title": { "zh-TW": "習近平沒給解藥", "en": "The head of state who does not give the antidote" },
   "subtitle": {
-    "zh-TW": "兩人都握有解藥而沒給，保鑣是死因，與市長毫無職責關係的國家元首不是。",
+    "zh-TW": "兩人都握有解藥而沒給，保鑣沒給解藥算死因。國家元首沒有保護市長的職責，沒給解藥不算死因。",
     "en": "Both hold an antidote and neither gives it, yet the bodyguard's omission is a cause and that of a head of state with no duty to the mayor is not."
   },
   "family": "omission",
   "story": {
-    "zh-TW": "考慮市長中毒的情境。殺手在市長喝的咖啡裡下毒。保鑣帶著可以中和毒性的解藥，沒有給市長服用。一位與市長毫無職責關係的國家元首也帶著同樣的解藥，同樣沒有給。市長死亡。假如保鑣或元首任一人給了解藥，市長就不會死。",
+    "zh-TW": "殺手在市長喝的咖啡裡下毒。保鑣帶著可以中和毒性的解藥，沒有給市長服用。一位與市長毫無職責關係的國家元首也帶著同樣的解藥，同樣沒有給。市長死亡。假如保鑣或元首任一人給了解藥，市長就不會死。",
     "en": "Consider a poisoned mayor again. An assassin puts poison in the mayor's coffee. The bodyguard carries an antidote that would neutralise it and does not give it to the mayor; a head of state who has no duty toward the mayor also carries such an antidote and does not give it either. The mayor dies. Had the bodyguard or the head of state given the antidote, the mayor would not have died."
   },
   "story_tags": {
