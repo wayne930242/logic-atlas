@@ -3,7 +3,7 @@
   "title": { "zh-TW": "威爾斯王子與鬆餅", "en": "The Prince of Wales and the pancakes" },
   "subtitle": {
     "zh-TW": "假如不澆花等於做了別的事，吃鬆餅也會成為盆栽枯死的原因。",
-    "en": "Is not watering the same as doing something else? Would eating pancakes then be a cause of the plant's death?"
+    "en": "If the prince ate pancakes instead of watering the plant, did eating pancakes cause its death?"
   },
   "family": "omission",
   "story": {
@@ -28,7 +28,7 @@
     "expected": "not-cause",
     "text": {
       "zh-TW": "盆栽枯死的原因是王子沒有澆花。吃鬆餅本身與盆栽枯死無關。",
-      "en": "What is blamed is his not watering, not his eating pancakes; the pancakes themselves have nothing to do with the plant's death."
+      "en": "The prince is blamed for failing to water the plant. Eating pancakes seems irrelevant to its death."
     },
     "agree": []
   },

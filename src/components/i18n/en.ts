@@ -34,10 +34,10 @@ export const EN: Messages = {
   back: 'Back',
   placeholder: '?',
   sources: 'Sources',
-  noteClickToIntervene: 'Click a node on the graph to intervene on it, and see how the other variables are recomputed.',
+  noteClickToIntervene: 'Setting a variable updates its effects in the graph.',
   notePreset: (doText, label, ids) =>
     `Now ${doText} is applied (${label}): the equation for ${ids} becomes a constant, and the rest are recomputed from their equations.`,
-  noteClickOther: 'Click a node on the graph to change another variable.',
+  noteClickOther: 'Other variables can also be set.',
   noteProbability: [
     'So far the exogenous variables took only 0 or 1. This step gives them probabilities p.',
     'The height of the fill inside a node is the probability that the variable equals 1.',
@@ -65,16 +65,16 @@ export const EN: Messages = {
   decisionName: { edt: 'Evidential decision theory (EDT)', cdt: 'Causal decision theory (CDT)' },
   decisionShort: { edt: 'evidential decision theory', cdt: 'causal decision theory' },
   changeItem: (id, value) => `${id} to ${value}`,
-  fixItem: (id, value) => `${id} at ${value}`,
+  fixItem: (id, value) => `${id} to ${value}`,
   outcomeIs: (id, value) => `${id} is ${value}`,
   notActual: (cause, effect) => `${cause} or ${effect} does not hold in the actual world.`,
   witnessSentence: (fix, allActual, change, outcome) =>
-    fix === undefined ? `Set ${change}: ${outcome}.` : `Hold ${fix}${allActual ? ' (the actual values)' : ''}, then set ${change}: ${outcome}.`,
+    fix === undefined ? `Set ${change}: ${outcome}.` : `Set ${fix}${allActual ? ' (the actual values)' : ''}, then set ${change}: ${outcome}.`,
   partOfCause: (cause) => `Not on its own; it is part of the cause ${cause}.`,
   smallerCause: (cause) => `${cause} alone is enough; the rest does not count.`,
   lessNormal: 'No situation in which the outcome does not occur is at least as normal as the actual world.',
   butForSentence: (change, outcome) => `It asks one thing: without it, would the outcome still occur? Set ${change}: ${outcome}.`,
-  anyFixSentence: (change, outcome) => `Holding variables fixed changes nothing: set ${change}: ${outcome}.`,
+  anyFixSentence: (change, outcome) => `No choice of witness changes the result. Set ${change}: ${outcome}.`,
   verdictHeading: (causeLabel, cause, effectLabel, effect) => `Is ${causeLabel} (${cause}) a cause of ${effectLabel} (${effect})?`,
   intuitionSummary: (differ, agree) => {
     const parts: string[] = []
@@ -87,7 +87,7 @@ export const EN: Messages = {
   againstIntuition: 'Against intuition',
   intuition: 'Intuition',
   choose: 'Choose',
-  witnessHold: (assignment) => `Witness: hold ${assignment}`,
+  witnessHold: (assignment) => `Witness: set ${assignment}`,
   holds: 'Holds',
   showOnGraph: 'Show on the graph',
   probabilities: 'Probabilities',
@@ -101,7 +101,7 @@ export const EN: Messages = {
   hp: {
     intro: 'In model M and context u, X=x is an actual cause of φ when all three conditions hold.',
     ac1: 'X=x and φ both hold in the actual world.',
-    ac2: 'There is a set of variables W and another value x′ such that, holding W at its actual values w* and setting X to x′, φ no longer holds.',
+    ac2: 'There is a set of variables W and another value x′ such that, setting W to its actual values w* and X to x′, φ no longer holds.',
     ac3: 'No proper subset of X satisfies both AC1 and AC2.',
     lesson: 'Formal series: actual causation',
     applied: 'Applied to this case',
@@ -393,10 +393,10 @@ export const EN: Messages = {
     untouched: 'No intervention yet.',
     nonminimal: (ids, smaller) => `a witness for ${ids}, but the conjunction fails minimality (${smaller} is already a cause), so it is not a cause`,
     resetTag: (id, value) => `${id}=${value} (actual)`,
-    groupLabels: ['Changed', 'Held', 'Set to actual'],
+    groupLabels: ['Changed', 'Set in witness', 'Set to actual'],
     testName: (name) => `Test: ${name}`,
     step: (name, want, got, pass) => `Test: ${name}; requires ${want}; result ${got} → ${pass ? 'pass' : 'fail'}`,
-    tip: 'A witness: change the cause and hold the other set variables, and the outcome does not happen. The standards differ on holding: but-for holds nothing, the modified definition only actual values, the original and updated ones other values too, if the sufficiency check passes.',
+    tip: 'In a witness, setting the cause to an alternative value prevents the outcome under the specified contingency. The but-for test sets no other variables. The modified definition sets them only to actual values. The original and updated definitions also allow other values if the sufficiency check passes.',
     is: (ids) => `a witness for ${ids}`,
     not: (reason) => `not a witness: ${reason}`,
     group: (names, sentence) => `${names}: ${sentence}`,
@@ -404,16 +404,16 @@ export const EN: Messages = {
     failure: {
       notActual: (cause, effect) => `${cause} or ${effect} does not hold in the actual world`,
       causeNotChanged: (ids) => `${ids} is not set to another value`,
-      holdsOthers: (ids) => `only ${ids} changes, nothing is held`,
-      notAtActual: (ids, values) => `${ids} is not held at its actual value ${values}`,
+      holdsOthers: (ids) => `only ${ids} changes; no other variable is set`,
+      notAtActual: (ids, values) => `${ids} is not set to its actual value ${values}`,
       effectHolds: (effect) => `${effect} still holds`,
-      notSufficient: (cause, effect) => `with these values held, ${cause} is not enough for ${effect}`,
+      notSufficient: (cause, effect) => `with these values set, ${cause} is not enough for ${effect}`,
       lessNormal: 'this world is not as normal as the actual one',
     },
-    marks: { reset: 'Grey corners: set to the actual value', cut: 'Grey dashed arrow with slashes: cut; this input no longer determines the target', clamp: 'Red corners: set a value (do)', hold: 'Amber dashed outline: held fixed', was: 'Was: value in the actual world' },
-    held: (value, actual) => `held at ${value} (actually ${actual})`,
-    heldActual: 'held (actual)',
-    heldPlain: 'held',
+    marks: { reset: 'Grey corners: set to the actual value', cut: 'Grey dashed arrow with slashes: cut; this input no longer determines the target', clamp: 'Red corners: set a value (do)', hold: 'Amber dashed outline: set in the witness', was: 'Was: value in the actual world' },
+    held: (value, actual) => `set to ${value} (actually ${actual})`,
+    heldActual: 'set (actual value)',
+    heldPlain: 'set in witness',
   },
   reading: { interventional: 'Intervention', counterfactual: 'Counterfactual' },
   readingHint: { interventional: 'Clicks show what is seen after the intervention', counterfactual: 'Clicks are what actually happened; then ask: what if things had been different?' },
@@ -443,15 +443,15 @@ export const EN: Messages = {
     steps: ['Total', 'Controlled direct', 'Natural direct', 'Natural indirect'],
     stepsLabel: 'Steps of the mediation',
     next: 'Next step',
-    mediatorsLabel: 'Value the mediators are held at',
+    mediatorsLabel: 'Mediator setting',
     caption: (step, treatment, from, to, mediators, z) =>
       step === 1
         ? `Total effect: set ${treatment} to ${to} and recompute ${mediators} from the equations; compare with ${treatment} set to ${from}.`
         : step === 2
-          ? `Controlled direct effect: set ${treatment} to ${to} and hold ${z} as constants; compare with ${treatment} set to ${from} and ${z} held the same. The paths through ${mediators} are cut.`
+          ? `Controlled direct effect: compare ${treatment} set to ${to} with ${treatment} set to ${from}, setting ${z} to the same values in both cases. The paths through ${mediators} are cut.`
           : step === 3
-            ? `Natural direct effect: set ${treatment} to ${to} while ${mediators} is held at the value it would take under ${treatment}=${from} (each background on its own); compare with ${treatment} kept at ${from}. Only the direct path sees the change.`
-            : `Natural indirect effect: keep ${treatment} at ${from} while ${mediators} is held at the value it would take under ${treatment}=${to}; compare with ${treatment} kept at ${from}. Only the paths through ${mediators} see the change.`,
+            ? `Natural direct effect: set ${treatment} to ${to} while ${mediators} is set to the value it would take under ${treatment}=${from} (each background on its own); compare with ${treatment} set to ${from}. Only the direct path transmits the effect.`
+            : `Natural indirect effect: set ${treatment} to ${from} while ${mediators} is set to the value it would take under ${treatment}=${to}; compare with ${treatment} set to ${from}. Only paths through ${mediators} transmit the effect.`,
     graphTitle: (title, step) => `${title}: mediation, ${step.toLowerCase()}`,
     effect: ['Total effect TE', 'Controlled direct effect CDE', 'Natural direct effect NDE', 'Natural indirect effect NIE'],
     result: 'Calculation',
@@ -466,7 +466,7 @@ export const EN: Messages = {
     differ: (name) => `≠ ${name}`,
     undefinedCell: '—',
     missing: (cells) => `Cells with no data: ${cells}`,
-    tip: 'Total effect TE = P(Y_x*) − P(Y_x). The controlled direct effect holds the mediators as constants; the natural direct effect NDE = P(Y_{x*, Z_x}) − P(Y_x) lets the mediators keep the value they would take under x; the natural indirect effect NIE = P(Y_{x, Z_x*}) − P(Y_x). The indirect effect of the reverse transition IE(reverse) = P(Y_{x*, Z_x}) − P(Y_x*), Pearl (2009, 4.15): TE = NDE − IE(reverse). The mediation formula (4.17, 4.18) uses only the observed distribution and equals NDE and NIE when treatment, mediators and outcome share no unobserved common cause (for example X randomized and no mediator–outcome confounder; Pearl 2009, p. 132); a cell with P(x, z) = 0 cannot be computed and reads —.',
+    tip: 'Total effect TE = P(Y_x*) − P(Y_x). The controlled direct effect sets the mediators to the same values in both cases; the natural direct effect NDE = P(Y_{x*, Z_x}) − P(Y_x) lets the mediators keep the value they would take under x; the natural indirect effect NIE = P(Y_{x, Z_x*}) − P(Y_x). The indirect effect of the reverse transition IE(reverse) = P(Y_{x*, Z_x}) − P(Y_x*), Pearl (2009, 4.15): TE = NDE − IE(reverse). The mediation formula (4.17, 4.18) uses only the observed distribution and equals NDE and NIE when treatment, mediators and outcome share no unobserved common cause (for example X randomized and no mediator–outcome confounder; Pearl 2009, p. 132); a cell with P(x, z) = 0 cannot be computed and reads —.',
     background: {
       p: 'Probability',
       zAt: (ids, x) => `${ids}(${x})`,
@@ -480,7 +480,7 @@ export const EN: Messages = {
     cell: (degree) => `responsibility ${degree}`,
     tipZero: 'Degree of responsibility (Halpern 2016, Def. 6.1.1, 6.1.6): not a cause and not part of one, so 0.',
     tip: (k, held, cause, normality) =>
-      `Degree of responsibility 1/k (Halpern 2016, Def. 6.1.1, 6.1.6): k is the number of variables in the cause plus the ones the witness holds fixed, at least; held variables need not change value (Halpern Ex. 6.1.4). Here k = ${k}: ${held === '' ? 'the witness holds nothing fixed' : `the witness holds ${held} fixed`}, the cause is ${cause}.${normality ? ' Only witnesses no less normal than the actual world count.' : ''}`,
+      `Degree of responsibility 1/k (Halpern 2016, Def. 6.1.1, 6.1.6): k is the number of variables in the cause plus the other variables set in a smallest witness; a variable can be set to its actual value (Halpern Ex. 6.1.4). Here k = ${k}: ${held === '' ? 'the witness sets no other variables' : `the witness sets ${held}`}, the cause is ${cause}.${normality ? ' Only witnesses no less normal than the actual world count.' : ''}`,
   },
   blame: {
     question: (cause, effect) => `How much blame does ${cause} carry for ${effect}?`,
@@ -512,7 +512,7 @@ export const EN: Messages = {
     recomputed: 'The rest follow their equations',
     witness: 'HP witness world',
     held: (atActual, notActual) =>
-      [atActual === '' ? '' : `${atActual} held at actual values`, notActual === '' ? '' : `${notActual} held at non-actual values`]
+      [atActual === '' ? '' : `${atActual} set to actual values`, notActual === '' ? '' : `${notActual} set to non-actual values`]
         .filter((x) => x !== '')
         .join('; '),
     outcomeNo: (label) => `${label}: no`,
@@ -711,7 +711,7 @@ export const EN: Messages = {
     stepPair: (base, ext) => `${base} → ${ext}`,
     newLegend: (ext, ids) => `Green ring: a new variable, only in ${ext}: ${ids}`,
     oldLegend: 'The other nodes are old variables both models share; the same name is the same variable. Point at one side and its namesake on the other lights up.',
-    hint: (base) => `Click an endogenous variable of ${base} to intervene on it (click again to release); both graphs recompute. New variables cannot be set.`,
+    hint: (base) => `Setting an endogenous variable of ${base} updates both graphs. New variables cannot be set.`,
     newNode: 'new variable',
     setting: (context, doText) => `Context ${context}; ${doText === undefined ? 'no intervention' : `intervention ${doText}`}`,
     clear: 'Clear interventions',

@@ -3,7 +3,7 @@
   "title": { "zh-TW": "保鑣沒給解藥", "en": "The bodyguard who withholds the antidote" },
   "subtitle": {
     "zh-TW": "殺手下毒害死市長，這點沒有爭議。保鑣帶著解藥卻沒給，是否也算原因，則有爭議。",
-    "en": "The assassin's poisoning is plainly a cause; is the bodyguard's keeping the antidote back one too?"
+    "en": "The poison caused the mayor's death. Did the bodyguard also cause it by withholding the antidote?"
   },
   "family": "omission",
   "story": {
@@ -28,7 +28,7 @@
     "expected": "cause",
     "text": {
       "zh-TW": "市長是被下的毒害死的，這一點沒有人懷疑。",
-      "en": "The mayor was killed by the poison; no one doubts that."
+      "en": "The poison killed the mayor."
     },
     "agree": ["butfor", "hp-modified", "hp-normality"]
   },

@@ -3,7 +3,7 @@
   "title": { "zh-TW": "Frankfurt 式不作為", "en": "A Frankfurt-style omission case" },
   "subtitle": {
     "zh-TW": "水裡沒有鯊魚，神經科學家守在一旁。他沒有出手，孩子仍然沒被救。",
-    "en": "No sharks, but a neuroscientist watches; he never acts, and the child is still not saved."
+    "en": "A neuroscientist watches but never intervenes. As in the case with the sharks, the child drowns."
   },
   "family": "omission",
   "story": {
@@ -30,7 +30,7 @@
   },
   "explanation": {
     "zh-TW": "D 表示路人自己決定不下水，NS 表示神經科學家介入（NS = ¬D），DJ 表示路人決定下水（DJ = ¬D·¬NS）。水裡沒有鯊魚，所以孩子沒獲救的條件是沒有決定下水（F = ¬DJ）。DJ 恆為 0，路人無法決定下水。Sartorio 主張，孩子的死由「沒有決定下水」這個不作為（omission）造成，與「決定不下水」無關。這個案例檢驗定義能否區分這兩者。Sartorio 認為路人是否要負責有爭議，所以本案不列直覺。模型依故事擬定。",
-    "en": "D is the bystander deciding on his own not to jump in, NS is the neuroscientist intervening (NS = ¬D), and DJ is the bystander's ending up deciding to jump (DJ = ¬D·¬NS). There are no sharks, so deciding to jump would save the child, and the child is not saved when he does not decide to jump (F = ¬DJ). Actually D = 1 and NS = 0. Since NS = ¬D, DJ is always 0: he cannot come to decide to jump. The structure is that of Frankfurt's Jones and Black. Sartorio holds that the child's death is caused not by the decision not to jump but by the failure to decide to jump. The engine finds that the failure to decide to jump (DJ = 0) is a but-for cause and the decision not to jump (D = 1) is not; once HP holds NS at 0, D = 1 is a cause too, unlike Sartorio's view of D. Sartorio treats the intuition about responsibility here as contested, so no intuition is listed. The model is built from the story."
+    "en": "D is the bystander deciding on his own not to jump in, NS is the neuroscientist intervening (NS = ¬D), and DJ is the bystander's ending up deciding to jump (DJ = ¬D·¬NS). There are no sharks, so deciding to jump would save the child, and the child is not saved when he does not decide to jump (F = ¬DJ). Actually D = 1 and NS = 0. Since NS = ¬D, DJ is always 0: he cannot come to decide to jump. The structure is that of Frankfurt's Jones and Black. Sartorio holds that the child's death is caused not by the decision not to jump but by the failure to decide to jump. The engine finds that the failure to decide to jump (DJ = 0) is a but-for cause and the decision not to jump (D = 1) is not; when the HP witness sets NS to 0, D = 1 is a cause too, unlike Sartorio's view of D. Sartorio treats the intuition about responsibility here as contested, so no intuition is listed. The model is built from the story."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },
   "sources": [

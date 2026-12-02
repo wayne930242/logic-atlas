@@ -6,7 +6,7 @@
   },
   "subtitle": {
     "zh-TW": "兩顆石頭同時打中窗戶，任何一顆就夠把窗打破。",
-    "en": "Two rocks hit the window at once, and either one alone would break it."
+    "en": "Two rocks hit the window at once. Either alone would have broken it."
   },
   "family": "actual",
   "story": {
@@ -53,7 +53,7 @@
     "expected": "cause",
     "text": {
       "zh-TW": "小蘇的石頭確實打中了窗戶。另一顆石頭同時打中，小蘇的石頭照樣算數。",
-      "en": "Her rock did hit the window; a second rock arriving at the same moment does not stop hers from counting."
+      "en": "Suzy's rock hit the window. Her throw still counts as a cause even though Billy's rock hit at the same time."
     },
     "agree": [
       "hp-original",
@@ -62,7 +62,7 @@
   },
   "explanation": {
     "zh-TW": "模型取自 Halpern (2016) 例 2.3.3 的粗略模型。ST 表示小蘇丟，BT 表示小比丟，兩者由模型之外給定。任一人丟，窗戶就破（BS = ST ∨ BT）。ST 和 BT 在方程式中地位相同，所以每個定義對兩人的判斷都一樣。兩個各自足夠的原因同時發生，這叫做過度決定（overdetermination）。Chockler 與 Halpern (2004) 給每人的責任度是 1/2。",
-    "en": "The model is the coarse model MRT of Halpern (2016, Ex. 2.3.3): each thrower's act is set by an exogenous variable, and the window breaks if either throws (BS = ST ∨ BT). The two variables play identical roles in the equations, so every theory treats the two throwers alike. It differs from the rock-throwing (late preemption) case only in lacking the intermediate variables SH and BH: the rocks arrive together, so neither blocks the other. The plain but-for test says neither throw is a cause. The original and updated HP definitions each hold the other thrower at \"did not throw\" and call both throws causes. The modified HP definition makes the two throws together one cause, and each alone only part of a cause. Chockler and Halpern (2004, Ex. 3.4) give Suzy's throw a degree of responsibility of 1/2 in this coarse model; the throwers are symmetric, so the same holds for Billy."
+    "en": "The model is the coarse model MRT of Halpern (2016, Ex. 2.3.3): each thrower's act is set by an exogenous variable, and the window breaks if either throws (BS = ST ∨ BT). The two variables play identical roles in the equations, so every theory treats the two throwers alike. It differs from the rock-throwing (late preemption) case only in lacking the intermediate variables SH and BH: the rocks arrive together, so neither blocks the other. The plain but-for test says neither throw is a cause. The original and updated HP definitions each set the other thrower to \"did not throw\" and call both throws causes. The modified HP definition makes the two throws together one cause, and each alone only part of a cause. Chockler and Halpern (2004, Ex. 3.4) give Suzy's throw a degree of responsibility of 1/2 in this coarse model; the throwers are symmetric, so the same holds for Billy."
   },
   "copy_status": {
     "zh-TW": "draft",

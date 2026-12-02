@@ -1,7 +1,7 @@
 {
   "id": "gardener-queen",
   "title": { "zh-TW": "園丁與女王：不作為", "en": "The gardener and the Queen (omission)" },
-  "subtitle": { "zh-TW": "兩個人都沒澆花，一般人只把花死歸咎於園丁。", "en": "Neither of them watered the flower; why blame only the gardener?" },
+  "subtitle": { "zh-TW": "兩個人都沒澆花，一般人只把花死歸咎於園丁。", "en": "Neither the gardener nor the Queen watered the flower. Why blame only the gardener?" },
   "family": "omission",
   "story": {
     "zh-TW": "考慮澆花的情境。園丁答應幫鄰居澆花卻沒有澆，花枯死了。英國女王當然也沒有來澆這盆花。假如兩人之中有一人澆了，花就不會死。然而，一般人只說園丁沒澆花害死了花，不會說女王沒澆花也是原因。",
@@ -25,7 +25,7 @@
     "expected": "not-cause",
     "text": {
       "zh-TW": "女王本來就不會來澆這盆花，花死不該歸咎於她。",
-      "en": "The Queen was never going to water this flower; its death should not be laid at her door."
+      "en": "No one expected the Queen to water the flower, so she should not be blamed for its death."
     },
     "agree": ["hp-normality"]
   },

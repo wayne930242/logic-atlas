@@ -1,7 +1,7 @@
 {
   "id": "forest-fire-conjunctive",
   "title": { "zh-TW": "森林大火：連言式", "en": "Forest fire (conjunctive)" },
-  "subtitle": { "zh-TW": "閃電和火柴缺一不可。", "en": "The fire needs both the lightning and the match." },
+  "subtitle": { "zh-TW": "閃電和火柴缺一不可。", "en": "The forest burns only if lightning strikes and someone lights a match." },
   "family": "actual",
   "story": {
     "zh-TW": "考慮森林大火的情境。這次森林很潮濕，閃電和火柴必須同時出現才燒得起來。兩者都出現了，森林燒了。少了任何一個，森林就不會燒。",
@@ -23,7 +23,7 @@
   "intuition": {
     "query": { "cause": "L=1", "effect": "FF=1" },
     "expected": "cause",
-    "text": { "zh-TW": "少了閃電，火就燒不起來。", "en": "Without the lightning, the fire would not have started." },
+    "text": { "zh-TW": "少了閃電，火就燒不起來。", "en": "Without lightning, the forest would not have caught fire." },
     "agree": ["butfor", "hp-modified"]
   },
   "explanation": {
