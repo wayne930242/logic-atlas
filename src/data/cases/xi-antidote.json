@@ -3,7 +3,7 @@
   "title": { "zh-TW": "習近平沒給解藥", "en": "The head of state who does not give the antidote" },
   "subtitle": {
     "zh-TW": "兩人都握有解藥而沒給，保鑣沒給解藥算死因。國家元首沒有保護市長的職責，沒給解藥不算死因。",
-    "en": "Both hold an antidote and neither gives it, yet the bodyguard's omission is a cause and that of a head of state with no duty to the mayor is not."
+    "en": "Both the bodyguard and the head of state withhold an antidote. Only the bodyguard has a duty to protect the mayor, and only the bodyguard's omission counts as a cause."
   },
   "family": "omission",
   "story": {
@@ -29,7 +29,7 @@
     "expected": "not-cause",
     "text": {
       "zh-TW": "元首沒有保護市長的職責，沒給解藥是意料中的事，不算死因。",
-      "en": "The head of state has no duty to protect the mayor; his not giving the antidote is what one would expect and is not counted a cause."
+      "en": "The head of state has no duty to protect the mayor. Withholding the antidote is therefore expected and does not count as a cause."
     },
     "agree": ["hp-normality"]
   },

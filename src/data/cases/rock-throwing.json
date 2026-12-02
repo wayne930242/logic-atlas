@@ -1,7 +1,7 @@
 {
   "id": "rock-throwing",
   "title": { "zh-TW": "丟石頭砸瓶子", "en": "Rock throwing (preemption)" },
-  "subtitle": { "zh-TW": "兩個人都丟了石頭，只有一顆砸中瓶子。", "en": "Both throw a rock; only one hits the bottle." },
+  "subtitle": { "zh-TW": "兩個人都丟了石頭，只有一顆砸中瓶子。", "en": "Each throws a rock. Only one rock hits the bottle." },
   "family": "actual",
   "story": {
     "zh-TW": "小蘇和小比各拿一顆石頭，瞄準同一個瓶子，兩人都丟了。小蘇的石頭先到，瓶子破了。小比的石頭晚一步，到的時候瓶子已經碎了。假如小蘇的石頭沒有砸中，小比那顆就會砸破瓶子。一般人會說瓶子是小蘇砸破的。可是少了小蘇那一顆，瓶子還是會破。",

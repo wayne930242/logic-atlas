@@ -68,13 +68,13 @@ describe('playground verdicts: one row per query, a witness on the graph, and wh
     ]} verdicts={[...query, { cause: 'L=1 and MD=1', effect: 'FF=1', theories: ['hp-original', 'hp-updated', 'hp-modified'] }]} />)
     const legend = () => container.querySelector('[data-mark-legend]')?.textContent
     const clamp = en ? 'Red corners' : '紅色框角'
-    const hold = en ? 'held fixed' : '固定住'
+    const hold = en ? 'set in the witness' : '固定住'
     expect(legend()).toBeUndefined()
     expect(live(container)).toContain(en ? 'No intervention yet' : '尚未介入')
     expect(cell(container, 'butfor').textContent).toContain(en ? 'But-for test' : 'but-for 檢驗')
     const checkHeld = () => {
       expect(hull(container)).toBe('MD')
-      expect(heldNote(container, 'MD')).toBe(en ? 'held at 0 (actually 1)' : '固定為 0（實際 1）')
+      expect(heldNote(container, 'MD')).toBe(en ? 'set to 0 (actually 1)' : '固定為 0（實際 1）')
       expect(legend()).toContain(hold)
     }
     const checkBoth = () => {

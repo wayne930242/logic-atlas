@@ -1,7 +1,7 @@
 {
   "id": "newcomb",
   "title": { "zh-TW": "紐康問題", "en": "Newcomb's problem" },
-  "subtitle": { "zh-TW": "玩家可以只拿不透明盒，也可以兩盒都拿。盒裡有多少錢在玩家選擇前就已確定。", "en": "The money is already in place. Do you take one box or two?" },
+  "subtitle": { "zh-TW": "玩家可以只拿不透明盒，也可以兩盒都拿。盒裡有多少錢在玩家選擇前就已確定。", "en": "The money is already in the boxes. Is it better to take one box or both?" },
   "family": "decision",
   "story": {
     "zh-TW": "桌上有一個透明盒，裝著一千元，還有一個不透明盒。一位極準的預測者事先預測玩家的選擇：若預測玩家只拿不透明盒，就在裡面放一百萬元，否則放空。玩家可以只拿不透明盒，或兩個都拿。盒子裡有什麼，在玩家選擇前就已決定。",
@@ -22,7 +22,7 @@
   },
   "explanation": {
     "zh-TW": "外生變數（exogenous variable）是玩家的選擇傾向 D，以及預測者是否出錯 E。選擇 A 由傾向決定，預測 P 由傾向與出錯與否決定，不透明盒裡有沒有錢 M 由預測決定。傾向是選擇與預測的共同原因（common cause），選擇本身不影響預測。證據決策論（evidential decision theory）與因果決策論（causal decision theory）在這裡分歧。",
-    "en": "The exogenous variables are the player's disposition D and whether the predictor errs, E. The player's act A follows the disposition; the prediction P depends on the disposition and on whether the predictor errs; whether the opaque box holds the million, M, depends on the prediction. Prediction and act share a common cause, but the act itself does not affect the prediction. This is exactly where evidential and causal decision theory part ways."
+    "en": "The exogenous variables are the player's disposition D and whether the predictor errs, E. The player's act A follows the disposition; the prediction P depends on the disposition and on whether the predictor errs; whether the opaque box holds the million, M, depends on the prediction. Prediction and act share a common cause, but the act itself does not affect the prediction. Evidential and causal decision theory therefore recommend different choices."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },
   "sources": [

@@ -3,7 +3,7 @@
   "title": { "zh-TW": "院子裡躲球與球場上守門員躲球", "en": "Dodging a ball in the yard and on the pitch" },
   "subtitle": {
     "zh-TW": "同樣是閃開一顆球，小明不必負責，守門員大明要負責。",
-    "en": "The same dodge, but Xiao-ming is not blamed while the goalkeeper Da-ming is."
+    "en": "Both players step aside. People blame the goalkeeper Da-ming for conceding a goal but do not blame Xiao-ming for the broken window."
   },
   "family": "omission",
   "story": {
@@ -31,13 +31,13 @@
     "expected": "not-cause",
     "text": {
       "zh-TW": "小明閃開是人之常情，窗戶破了不該歸咎於他。朝窗戶踢球的人應為窗戶破裂負責。",
-      "en": "Stepping aside is what anyone would do; the broken window is not laid to Xiao-ming but to whoever kicked the ball at it."
+      "en": "Anyone would have stepped aside. People blame the person who kicked the ball at the window."
     },
     "agree": ["hp-normality"]
   },
   "explanation": {
     "zh-TW": "同一個模型分別表示院子與球場的情境。院子：K1 是小雄踢球，D1 是小明閃開，窗戶破 W = K1·D1。球場：K2 是大雄射門，D2 是大明閃開，球進門 G = K2·D2。規範決定預設值（default）：守門員應該擋球（D2 預設為 0），院子裡的人沒有擋球的義務（D1 預設為 1）；朝窗戶踢球偏離預設（K1 預設為 0），射門合乎預設（K2 預設為 1）。變數與方程式依故事擬定。",
-    "en": "The two situations sit side by side in one model. Yard: K1 is Xiao-xiong kicking, D1 is Xiao-ming stepping aside, and the window breaks if W = K1·D1. Pitch: K2 is Da-xiong kicking, D2 is Da-ming stepping aside, and the goal is scored if G = K2·D2. In both, the ball gets through only if the person steps aside. The simple counterfactual analysis counts both D1 = 1 and D2 = 1 as causes, while the intuition counts only D2 = 1. The difference comes from norms: a goalkeeper is supposed to block, so stepping aside is deviant, whereas nobody in a yard is obliged to block, so stepping aside is the default; likewise kicking at a window is deviant (K1 is normally 0), while a player shooting is normal (K2 is normally 1). The normality-based definition therefore keeps only D2 = 1 and K1 = 1. The variables and equations are built from the story; Teng (2022) gives no equations."
+    "en": "One model covers both situations. Yard: K1 is Xiao-xiong kicking, D1 is Xiao-ming stepping aside, and the window breaks if W = K1·D1. Pitch: K2 is Da-xiong kicking, D2 is Da-ming stepping aside, and the goal is scored if G = K2·D2. In both, the ball gets through only if the person steps aside. The simple counterfactual analysis counts both D1 = 1 and D2 = 1 as causes, while the intuition counts only D2 = 1. The difference comes from norms: a goalkeeper is supposed to block, so stepping aside is deviant, whereas nobody in a yard is obliged to block, so stepping aside is the default; likewise kicking at a window is deviant (K1 is normally 0), while a player shooting is normal (K2 is normally 1). The normality-based definition therefore keeps only D2 = 1 and K1 = 1. The variables and equations are built from the story; Teng (2022) gives no equations."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },
   "sources": [

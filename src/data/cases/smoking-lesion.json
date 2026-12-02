@@ -1,7 +1,7 @@
 {
   "id": "smoking-lesion",
   "title": { "zh-TW": "吸菸病灶", "en": "Smoking lesion" },
-  "subtitle": { "zh-TW": "吸菸與癌症相關，但吸菸不致癌。", "en": "Smoking and cancer go together, but smoking does not cause cancer." },
+  "subtitle": { "zh-TW": "吸菸與癌症相關，但吸菸不致癌。", "en": "In this model, smokers are more likely to get cancer even though smoking does not cause it." },
   "family": "decision",
   "story": {
     "zh-TW": "假如吸菸本身不致癌，而有一種病灶同時讓人想吸菸、也讓人容易得癌症，則吸菸者得癌症的比例較高。強制改變一個人吸不吸菸，他得癌症的機率不會變。喜歡吸菸的人應不應該吸菸？",

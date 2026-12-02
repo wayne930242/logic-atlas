@@ -3,7 +3,7 @@
   "title": { "zh-TW": "行刑隊", "en": "Firing squad" },
   "subtitle": {
     "zh-TW": "兩名槍手同時開槍，少了任何一槍，囚犯一樣會死。",
-    "en": "Two riflemen fire at once; without either shot, the prisoner still dies."
+    "en": "Two riflemen fire at once. Either shot alone would have killed the prisoner."
   },
   "family": "actual",
   "story": {

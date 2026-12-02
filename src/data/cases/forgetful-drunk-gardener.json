@@ -3,7 +3,7 @@
   "title": { "zh-TW": "健忘的酒鬼園丁，與游泳池救生員", "en": "The forgetful drunk gardener, and the lifeguard" },
   "subtitle": {
     "zh-TW": "依承諾，張三該去澆花。依統計，他多半會去喝酒。兩種判準認定的常態（normality）不同。",
-    "en": "The promise says he should water the plant; statistics say he will probably go drinking."
+    "en": "He promised to water the plant, but judging by his habits he will probably go drinking."
   },
   "family": "norms",
   "story": {
@@ -31,7 +31,7 @@
   },
   "explanation": {
     "zh-TW": "W 表示張三澆花，D 表示盆栽枯死（D = ¬W）。兩種判準採用同一模型結構，但預設值（default）不同。依承諾的規範，預設值是 W = 1，沒澆花偏離常態（normality），所以 W = 0 是原因。假如改依統計規範，預設值是 W = 0，結果就翻轉為不是原因。一個模型只能取一組預設值，所以本案取承諾優先的酒鬼版本，救生員版本只在故事中呈現。",
-    "en": "The model has two variables: W, Zhang waters the plant, and D, the plant dies (D = ¬W). The disagreement is not in the structure but in the defaults. By the norm of promises the default is that he waters (W = 1), not watering is a departure, and the engine therefore counts W = 0 as a cause. If the statistical norm is used instead, the default becomes that he does not water (W = 0), and the engine's answer flips to not-a-cause (checked by recomputing with that default). Hitchcock and Knobe (2009) hold that people combine the various norms into a single judgment of normality; Wang (2019) agrees that in the drunkard version the promise takes priority, but notes that the lifeguard version admits no such combined judgment: each norm applies on its own, so not watering leaves the plant to die, and, had he left his post to water it, not rescuing would have left a swimmer to drown. The engine takes one set of defaults per model, so the drunkard version with the promise taking priority is encoded here, and the lifeguard version appears only in the story."
+    "en": "The model has two variables: W, Zhang waters the plant, and D, the plant dies (D = ¬W). The accounts use the same equations but different defaults. By the norm of promises the default is that he waters (W = 1), not watering is a departure, and the engine therefore counts W = 0 as a cause. If the statistical norm is used instead, the default becomes that he does not water (W = 0), and the engine's answer flips to not-a-cause (checked by recomputing with that default). Hitchcock and Knobe (2009) hold that people combine the various norms into a single judgment of normality; Wang (2019) agrees that in the drunkard version the promise takes priority, but notes that the lifeguard version admits no such combined judgment: each norm applies on its own, so not watering leaves the plant to die, and, had he left his post to water it, not rescuing would have left a swimmer to drown. The engine takes one set of defaults per model, so the drunkard version with the promise taking priority is encoded here, and the lifeguard version appears only in the story."
   },
   "copy_status": { "zh-TW": "draft", "en": "draft" },
   "sources": [

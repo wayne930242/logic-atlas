@@ -1,7 +1,7 @@
 {
   "id": "forest-fire-disjunctive",
   "title": { "zh-TW": "森林大火：選言式", "en": "Forest fire (disjunctive)" },
-  "subtitle": { "zh-TW": "閃電和火柴各自都足以引起森林大火。", "en": "Lightning or the match: either alone is enough to burn the forest." },
+  "subtitle": { "zh-TW": "閃電和火柴各自都足以引起森林大火。", "en": "Either the lightning strike or the lit match would have started the forest fire on its own." },
   "family": "actual",
   "story": {
     "zh-TW": "閃電和一根丟棄的火柴同時出現，兩者任一單獨就足以燒掉森林。森林燒了。少了任何一個，森林照樣會燒。",

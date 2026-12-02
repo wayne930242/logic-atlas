@@ -6,7 +6,7 @@
   },
   "subtitle": {
     "zh-TW": "扳道改變了火車走哪條軌，火車仍然抵站。換一種建模方式，結論就不同。",
-    "en": "Flipping the switch changes which track the train takes, yet it arrives; change the model and the verdict changes."
+    "en": "The switch changes the train's route, but either track leads to the same destination. The causal verdict depends on how the tracks are modeled."
   },
   "family": "actual",
   "story": {
@@ -81,7 +81,7 @@
   },
   "explanation": {
     "zh-TW": "這個案例有粗略和細緻兩種模型。粗略模型只有 F（扳道）、T（走哪條軌）、A（抵站），A 恆為 1（Halpern 與 Pearl 2005 例 5.4；Halpern 2016 例 2.3.6）。細緻模型用 LB、RB 記錄左右軌是否被堵住：扳道走右軌，不扳走左軌（AB = F·¬RB ∨ ¬F·¬LB）。細緻模型可以表示左軌堵塞的情境。這個案例檢驗表示法的改變是否改變因果判斷。",
-    "en": "The same event appears twice in the model, once per way of modeling it. The coarse model has only F (flip), T (track) and A (arrival): A is 1 whatever the value of T, so every theory says the flip is not a cause of arrival, only of which track was taken (Halpern and Pearl 2005, Ex. 5.4; Halpern 2016, Ex. 2.3.6). The fine model records with LB and RB whether the left and right tracks are blocked, and arrival depends on whether the track actually taken is free (the flip sends the train right, no flip sends it left: AB = F·¬RB ∨ ¬F·¬LB). A blocked left track is then an imaginable abnormal situation, in which the flip decides whether the train arrives; so the original and updated HP definitions call the flip a cause of arrival. The modified definition accepts only actual values: the flip alone is not a cause, only part of one, which it forms together with \"the left (untaken) track is not blocked\"; adding a normality ordering removes even that. Def. 2.2.1 itself makes F=1 ∧ LB=0 a cause, so the flip is part of a cause; Halpern 2016 (Ex. 3.4.3) discusses only whether F=1 alone is a cause (compare his bogus-prevention remark, p. 88: the bodyguard's antidote is not a cause but is part of one). Halpern and Pearl (2005) themselves used two variables LT and RT (the train is on the left or right track), reached the verdict \"cause\" as well, and held that a change of representation is a change of story."
+    "en": "Two models describe the same journey. The coarse model has only F (flip), T (track) and A (arrival): A is 1 whatever the value of T, so every theory says the flip is not a cause of arrival, only of which track was taken (Halpern and Pearl 2005, Ex. 5.4; Halpern 2016, Ex. 2.3.6). The fine model records with LB and RB whether the left and right tracks are blocked, and arrival depends on whether the track actually taken is free (the flip sends the train right, no flip sends it left: AB = F·¬RB ∨ ¬F·¬LB). A blocked left track is then an imaginable abnormal situation, in which the flip decides whether the train arrives; so the original and updated HP definitions call the flip a cause of arrival. The modified definition accepts only actual values: the flip alone is not a cause, only part of one, which it forms together with \"the left (untaken) track is not blocked\"; adding a normality ordering removes even that. Def. 2.2.1 itself makes F=1 ∧ LB=0 a cause, so the flip is part of a cause; Halpern 2016 (Ex. 3.4.3) discusses only whether F=1 alone is a cause (compare his bogus-prevention remark, p. 88: the bodyguard's antidote is not a cause but is part of one). Halpern and Pearl (2005) themselves used two variables LT and RT (the train is on the left or right track), reached the verdict \"cause\" as well, and held that a change of representation is a change of story."
   },
   "copy_status": {
     "zh-TW": "draft",

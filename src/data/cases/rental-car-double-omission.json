@@ -6,12 +6,12 @@
   },
   "subtitle": {
     "zh-TW": "兩項不作為（omission）各自足以造成傷害。模型可以把兩者表示為過度決定或阻斷（preemption）。",
-    "en": "Both omissions had to be avoided for the injury to be avoided: overdetermination or preemption?"
+    "en": "Only repairing the brakes and applying them would have prevented the injury. Is this overdetermination or preemption?"
   },
   "family": "omission",
   "story": {
     "zh-TW": "租車公司沒有發現、也沒有修好車上有瑕疵的煞車。租車的駕駛在行人出現時沒有踩煞車，行人受傷。假如公司修好煞車，而且駕駛踩下煞車，則行人不會受傷。",
-    "en": "Consider a car rental. The rental company fails to discover and repair the car's defective brakes. The driver who has rented the car does not press the brakes when a pedestrian appears, and the pedestrian is injured. The injury would have been avoided only if the company had repaired the brakes and the driver had pressed them."
+    "en": "A rental company fails to discover and repair the car's defective brakes. The driver does not press the brakes when a pedestrian appears, and the pedestrian is injured. The injury would have been avoided only if the company had repaired the brakes and the driver had pressed them."
   },
   "story_tags": {
     "zh-TW": [
@@ -31,13 +31,13 @@
     ],
     "en": [
       {
-        "sentence": "The rental company fails to discover and repair the car's defective brakes.",
+        "sentence": "A rental company fails to discover and repair the car's defective brakes.",
         "variables": [
           "R"
         ]
       },
       {
-        "sentence": "The driver who has rented the car does not press the brakes when a pedestrian appears, and the pedestrian is injured.",
+        "sentence": "The driver does not press the brakes when a pedestrian appears, and the pedestrian is injured.",
         "variables": [
           "P",
           "I"
@@ -47,7 +47,7 @@
   },
   "explanation": {
     "zh-TW": "草稿。R 表示公司修好煞車，P 表示駕駛踩煞車，I 表示行人受傷（I = ¬R ∨ ¬P）。實際為 R = 0、P = 0。本模型把兩個不作為（omission）當作對稱的過度決定（overdetermination）：各自就足以使傷害發生。若以阻斷（preemption）表示，模型需要加入表示時間順序與因果過程的變數。",
-    "en": "Draft: R is the company repairing the brakes, P is the driver pressing them, and I = ¬R ∨ ¬P. Actually R = 0 and P = 0. The abstract says the case can be framed as symmetric overdetermination (each omission alone suffices for the injury) or as preemption (one omission cuts off the process leading from the other); this model takes the first frame, and the second would need variables for temporal order and causal process."
+    "en": "R is the company repairing the brakes, P is the driver pressing them, and I = ¬R ∨ ¬P. Actually R = 0 and P = 0. The abstract says the case can be framed as symmetric overdetermination (each omission alone suffices for the injury) or as preemption (one omission cuts off the process leading from the other); this model takes the first frame, and the second would need variables for temporal order and causal process."
   },
   "copy_status": {
     "zh-TW": "draft",

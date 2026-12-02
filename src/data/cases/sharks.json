@@ -3,7 +3,7 @@
   "title": { "zh-TW": "鯊魚：不知情的旁觀者", "en": "Sharks: the unwitting bystander" },
   "subtitle": {
     "zh-TW": "路人有意不救溺水的孩子，可是水裡的鯊魚本來就會讓救援失敗。",
-    "en": "A bystander deliberately does not rescue a drowning child, but sharks in the water would have defeated any rescue."
+    "en": "A bystander deliberately stays on shore. Even if he had tried to save the drowning child, the sharks would have prevented the rescue."
   },
   "family": "omission",
   "story": {
@@ -31,7 +31,7 @@
     "expected": "not-cause",
     "text": {
       "zh-TW": "路人要為沒有嘗試救人負責。孩子的死不該歸咎於這個不作為，因為跳下去也救不了。",
-      "en": "He is answerable for not trying, but the child's death is not laid at the door of that omission, since jumping in would not have helped."
+      "en": "The bystander is responsible for failing to try. He is not responsible for the child's death, since jumping in would not have saved the child."
     },
     "agree": ["butfor"]
   },

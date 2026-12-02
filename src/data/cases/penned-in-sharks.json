@@ -6,7 +6,7 @@
   },
   "subtitle": {
     "zh-TW": "鯊魚被圈在欄裡，只有路人下水才會被放出；這次路人要為沒救人負責。",
-    "en": "The sharks are penned in and would be released only if the bystander jumped in; this time he answers for not saving the child."
+    "en": "The sharks would have been released only if the bystander had jumped in. In this case he is responsible for failing to save the child."
   },
   "family": "omission",
   "story": {
@@ -49,7 +49,7 @@
   },
   "explanation": {
     "zh-TW": "J 表示路人下水，RL 表示鯊魚被放出（RL = J）。孩子獲救需要路人下水而且鯊魚沒被放出（SV = J·¬RL），溺斃就是沒獲救（DR = ¬SV）。依 but-for 檢驗（but-for test），不下水不是溺斃的原因。HP 定義（Halpern–Pearl definition）把 RL 設成實際值 0 之後，不下水就成為原因，與 Fischer 與 Ravizza 認為路人要負責相符。故事改寫自原著，作者確認過頁碼。",
-    "en": "Draft; pages confirmed by the author, story paraphrased. J is the bystander jumping in, RL is the sharks being released (RL = J), the child is saved only if he jumps in and the sharks are not released (SV = J·¬RL), and DR = ¬SV. Unlike in Sharks, the sharks are not actually there: but-for still says that staying out is not a cause, but once HP holds RL at 0, staying out is a cause, in line with Fischer and Ravizza holding the bystander responsible."
+    "en": "Draft; pages confirmed by the author, story paraphrased. J is the bystander jumping in, RL is the sharks being released (RL = J), the child is saved only if he jumps in and the sharks are not released (SV = J·¬RL), and DR = ¬SV. Unlike in Sharks, the sharks are not actually there: but-for still says that staying out is not a cause, but when the HP witness sets RL to 0, staying out is a cause, in line with Fischer and Ravizza holding the bystander responsible."
   },
   "copy_status": {
     "zh-TW": "draft",

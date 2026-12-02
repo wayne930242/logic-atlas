@@ -6,7 +6,7 @@
   },
   "subtitle": {
     "zh-TW": "傷者本來未必會死。沒送醫之所以致命，是因為李四先前撞傷了王五。法院認定李四沒送醫的不作為（omission）是死因。",
-    "en": "The victim need not have died; the omission to get help depends on the driver's own earlier collision, and the court still treats it as a cause of the killing."
+    "en": "The driver could have saved the victim. Although it was the driver's own collision that made help necessary, the court treats his failure to get help as a cause of death."
   },
   "family": "law",
   "story": {
@@ -57,7 +57,7 @@
     "expected": "cause",
     "text": {
       "zh-TW": "李四棄置傷者、不予急救。王五的死要歸咎於這個不作為（omission）。",
-      "en": "Li left the injured man unaided, and Wang's death is laid at the door of this omission."
+      "en": "Li left Wang without help. His failure to help is blamed for Wang's death."
     },
     "agree": [
       "butfor",
@@ -69,7 +69,7 @@
   },
   "explanation": {
     "zh-TW": "模型依判決事實擬成：超速（SPD）與行人左轉（PED）造成撞傷（HIT）；撞傷後未送醫（AID = 0），王五就死亡。王鵬翔與王一奇 (2021) 的重點是：王五的死只有在李四撞傷他的條件下才會取決於李四有沒有送醫（刑法第 15 條第 2 項的危險前行為）。沒有撞傷，不送醫也不會有人死。常態（normality）依規範設定：超速偏離常態，送醫合乎常態，行人左轉不違反規範。帶常態的 HP 定義（Halpern–Pearl definition）因此排除行人左轉，保留超速、撞傷和不送醫。",
-    "en": "The model is the dataset's own, built from the facts of the judgment: speeding (SPD) and the pedestrian's left turn (PED) bring about the collision (HIT), and a collision followed by no medical aid (AID = 0) ends in death. Wang and Wang (2021) stress that death's counterfactual dependence on the failure to take him to hospital is parasitic on the collision Li himself had caused earlier (the duty arising from prior dangerous conduct, Criminal Code art. 15(2)), which the probability row shows by intervention: with no collision, not seeking help kills no one. The normality defaults follow the norms: speeding is a deviation, taking an injured person to hospital is the default, and the pedestrian's turn breaks no norm. hp-normality therefore filters out the left turn and keeps the speeding, the collision and the failure to give aid."
+    "en": "This model uses the facts in the judgment: speeding (SPD) and the pedestrian's left turn (PED) bring about the collision (HIT), and a collision followed by no medical aid (AID = 0) ends in death. Wang and Wang (2021) stress that death's counterfactual dependence on the failure to take him to hospital is parasitic on the collision Li himself had caused earlier (the duty arising from prior dangerous conduct, Criminal Code art. 15(2)), which the probability row shows by intervention: with no collision, not seeking help kills no one. The normality defaults follow the norms: speeding is a deviation, taking an injured person to hospital is the default, and the pedestrian's turn breaks no norm. hp-normality therefore filters out the left turn and keeps the speeding, the collision and the failure to give aid."
   },
   "copy_status": {
     "zh-TW": "draft",
