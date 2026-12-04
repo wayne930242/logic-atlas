@@ -29,6 +29,11 @@ export const BUDGETS = {
   // Finite matching, pairing and arrangement diagrams, plus ~10% above the measured closures.
   './ground/pairing': { raw: 15_700, gzip: 6_500 },
   './ground/pairing/cases': { raw: 1_650, gzip: 880 },
+  // Spacetime entry closures: 3901/1895 and 1398/824 raw/gzip, plus ~10%.
+  './ground/spacetime': { raw: 4_300, gzip: 2_100 },
+  './ground/spacetime/cases': { raw: 1_550, gzip: 910 },
+  // Section IV is fetched on demand, separately from the synchronous cases registry.
+  './ground/cases (identity comparison)': { raw: 3_400, gzip: 1_800 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -88,7 +93,17 @@ function kb(n) {
 
 function main() {
   const report = {}
-  for (const [key, file] of Object.entries(entries())) report[key] = closure(file)
+  const files = entries()
+  for (const [key, file] of Object.entries(files)) report[key] = closure(file)
+  // Follow the built import (not a dist glob: local builds can leave old hashes there).
+  const registry = files['./ground/cases']
+  const code = readFileSync(registry, 'utf8')
+  const comparisons = parseSync(registry, code).module.dynamicImports.flatMap(({ moduleRequest: { start, end } }) => {
+    const hit = /^(["'`])(\.\/ground-chunks\/identity-element-[\w-]+\.js)\1$/.exec(code.slice(start, end))
+    return hit ? [join(dirname(registry), hit[2])] : []
+  })
+  if (comparisons.length !== 1) throw new Error('Expected one on-demand identity comparison chunk from ./ground/cases')
+  report['./ground/cases (identity comparison)'] = closure(comparisons[0])
   if (process.argv.includes('--json')) {
     console.log(JSON.stringify(report, null, 2))
   } else {
@@ -115,7 +130,7 @@ function main() {
   for (const [key, r] of Object.entries(report)) {
     if (!key.startsWith('./ground') && r.files.some((f) => GROUND_BUILD.test(f))) failures.push(`${key} statically imports the ground build`)
   }
-  // No figure entry loads a cases file (ground-cases.js, ground-pairing-cases.js, ground-structure-cases.js).
+  // No figure entry loads a cases file (ground-cases.js, ground-pairing-cases.js, ground-spacetime-cases.js, ground-structure-cases.js).
   for (const [entry, r] of Object.entries(report)) {
     if (entry.startsWith('./ground') && !entry.endsWith('/cases') && r.files.some(f => /[/\\]ground(?:-[\w-]+)?-cases\.js$/.test(f))) failures.push(`${entry} statically imports case data`)
   }
@@ -123,6 +138,10 @@ function main() {
   const STRUCTURE_BUILD = /(^|[/\\])(ground-structure(-cases)?\.js$|ground-structure-chunks[/\\])/
   for (const [key, r] of Object.entries(report)) {
     if (!key.startsWith('./ground/structure') && r.files.some((f) => STRUCTURE_BUILD.test(f))) failures.push(`${key} statically imports the ground/structure build`)
+  }
+  // Only the spacetime entries load the spacetime figures and cases.
+  for (const [key, r] of Object.entries(report)) {
+    if (!key.startsWith('./ground/spacetime') && r.files.some(f => /ground-spacetime(-cases)?\.js$/.test(f))) failures.push(`${key} statically imports spacetime`)
   }
   const playground = report['./causal/playground']
   const caseChunks = playground?.files.filter((f) => /[/\\]cases[/\\]/.test(f)) ?? []

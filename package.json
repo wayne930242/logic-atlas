@@ -67,6 +67,14 @@
       "types": "./dist/types/ground/index.d.ts",
       "import": "./dist/ground.js"
     },
+    "./ground/spacetime": {
+      "types": "./dist/types/ground/spacetime/index.d.ts",
+      "import": "./dist/ground-spacetime.js"
+    },
+    "./ground/spacetime/cases": {
+      "types": "./dist/types/ground/spacetime/cases/index.d.ts",
+      "import": "./dist/ground-spacetime-cases.js"
+    },
     "./ground/cases": {
       "types": "./dist/types/ground/cases/index.d.ts",
       "import": "./dist/ground-cases.js"

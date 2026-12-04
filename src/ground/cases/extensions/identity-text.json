@@ -1,0 +1,15 @@
+{
+  "parthood": { "zh-TW": "部分判準", "en": "Mutual parthood" },
+  "part": { "zh-TW": "是其部分（含自身）", "en": "is part of (including itself)" },
+  "zeroIdentity": { "zh-TW": "空立基（只解釋同一）", "en": "Zero ground for identity (Fine, Donaldson)" },
+  "zeroExtended": { "zh-TW": "空立基（推廣到相異）", "en": "Zero ground extended to distinctness" },
+  "refusal": { "zh-TW": "拒絕解釋（Fiocco；參見 Merricks）", "en": "Declining an explanation (Fiocco; cf. Merricks)" },
+  "bosons": { "zh-TW": "French 的對稱態玻色子", "en": "French’s bosons in a symmetric state" },
+  "boson": { "zh-TW": "是玻色子", "en": "is a boson" },
+  "bosonAssumption": { "zh-TW": "模型假設有兩個粒子，沒有單項性質差別，也沒有非自反關係。兩粒子互不為部分是另一項假設，並非由對稱態推出。", "en": "The model posits two particles, no monadic difference, and no irreflexive relation. Neither particle being part of the other is a separate assumption, not a consequence of symmetry." },
+  "reading": { "zh-TW": "多地存在", "en": "Multilocation" },
+  "bundle": { "zh-TW": "O’Leary-Hawthorne：一束共相佔據兩地", "en": "O’Leary-Hawthorne: one bundle at two locations" },
+  "bundleQuestion": { "zh-TW": "Hawley 問：兩地各有五公斤，總質量是五公斤還是十公斤？相加會不會把同一顆球算了兩次？", "en": "Hawley asks: if there are five kilograms at each location, is the total five or ten? Would adding them count the same sphere twice?" },
+  "here": { "zh-TW": "在第一處", "en": "is at the first location" },
+  "there": { "zh-TW": "在第二處", "en": "is at the second location" }
+}

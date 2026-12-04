@@ -23,6 +23,7 @@ export interface GroundProblemParams {
   readonly 'duplicate-id': { readonly id: string }
   readonly 'unknown-individual': { readonly id: string }
   readonly 'unknown-relation': { readonly id: string }
+  readonly 'absent-clause': { readonly id: string; readonly clause: 'identity' | 'distinctness' }
   readonly 'unknown-proposal': { readonly id: string }
   readonly 'unknown-claim': { readonly id: string }
   readonly 'unknown-variant': { readonly definition: string; readonly variant: string }
@@ -78,6 +79,7 @@ export const GROUND_PROBLEMS_EN: GroundProblemWording = {
     'duplicate-id': (p) => `${p.id} is used twice`,
     'unknown-individual': (p) => `no individual ${p.id}`,
     'unknown-relation': (p) => `no relation ${p.id}`,
+    'absent-clause': (p) => `${p.id} has no ${p.clause} clause`,
     'unknown-proposal': (p) => `no proposal ${p.id}`,
     'unknown-claim': (p) => `no claim ${p.id}`,
     'unknown-variant': (p) => `the definition ${p.definition} has no variant ${p.variant}`,

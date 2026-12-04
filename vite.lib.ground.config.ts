@@ -19,14 +19,16 @@ export default defineConfig({
       entry: {
         ground: 'src/ground/index.ts', 'ground-cases': 'src/ground/cases/index.ts',
         'ground-pairing': 'src/ground/pairing/index.ts', 'ground-pairing-cases': 'src/ground/pairing/cases/index.ts',
+        'ground-spacetime': 'src/ground/spacetime/index.ts', 'ground-spacetime-cases': 'src/ground/spacetime/cases/index.ts',
       },
       formats: ['es'],
       cssFileName: 'ground',
     },
     rolldownOptions: {
       external: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^zod(\/.*)?$/, /^katex(\/.*)?$/],
-      // Keep PURE annotations for host tree shaking while compacting the shipped ESM.
-      output: { minify: { codegen: { removeWhitespace: true } }, comments: { annotation: true }, chunkFileNames: 'ground-chunks/[name]-[hash].js' },
+      // Minified (mangled, compressed, no whitespace) to keep the ground entry budgets as the vocabulary grows;
+      // PURE annotations stay for host tree shaking. The static-import checks parse minified ESM.
+      output: { minify: true, comments: { annotation: true }, chunkFileNames: 'ground-chunks/[name]-[hash].js' },
     },
   },
 })

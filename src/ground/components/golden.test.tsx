@@ -2,16 +2,21 @@
 // Re-record an intended change with `GOLDEN_UPDATE=1 pnpm vitest run src/ground/components/golden.test.tsx`.
 import type { ReactNode } from 'react'
 import { describe } from 'vitest'
-import { getGroundCase, listGroundCases } from '../cases/index.ts'
+import { getGroundCase, listGroundCases, loadIdentityComparisons } from '../cases/index.ts'
+import { LightConeView } from '../spacetime/index.ts'
+import * as cones from '../spacetime/cases/index.ts'
 import { goldenSuite } from '../../components/golden/harness.ts'
 import { DiscernibilityPanel } from './DiscernibilityPanel.tsx'
 import { GroundChecker } from './GroundChecker.tsx'
 import { ProposalTable } from './ProposalTable.tsx'
 import { StructureView } from './StructureView.tsx'
 
+const comparison = await loadIdentityComparisons()
 const subjects: Record<string, Record<string, () => ReactNode>> = {
   StructureView: Object.fromEntries(listGroundCases().map((doc) => [doc.id, () => <StructureView doc={doc} />])),
+  LightConeView: { separations: () => <LightConeView doc={cones.separations} />, journeys: () => <LightConeView doc={cones.journeys} /> },
   ProposalTable: {
+    'identity-element': () => <ProposalTable {...comparison} />,
     'identity-fundamental': () => (
       <ProposalTable
         rows={[

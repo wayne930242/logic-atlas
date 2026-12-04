@@ -57,9 +57,11 @@ export function checkGroundDoc(doc: GroundCaseDoc): { readonly problems: GroundP
   c.proposals.forEach((p, k) => {
     if (p.builtin) return
     for (const clause of ['identity', 'distinctness'] as const) {
+      const spec = p[clause]
+      if (spec === null) continue
       const vars: Record<string, 'individual' | 'property' | 'relation'> = { x: 'individual', y: 'individual' }
-      for (const [v, r] of Object.entries(p[clause].some ?? {})) vars[v] = r === 'Rel' ? 'relation' : 'property'
-      p[clause].full.forEach((src, j) => attempt(problems, `proposals.${k - BUILTIN_PROPOSALS.length}.${clause}.full.${j}`, () => resolveFormula(src, c.vocab, c.defaults, schemaEnv(vars))))
+      for (const [v, r] of Object.entries(spec.some ?? {})) vars[v] = r === 'Rel' ? 'relation' : 'property'
+      spec.full.forEach((src, j) => attempt(problems, `proposals.${k - BUILTIN_PROPOSALS.length}.${clause}.full.${j}`, () => resolveFormula(src, c.vocab, c.defaults, schemaEnv(vars))))
     }
   })
   c.claims.forEach((claim, k) => {

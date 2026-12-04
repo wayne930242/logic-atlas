@@ -85,8 +85,8 @@ const proposalSchema = z
   .object({
     id,
     label: groundTextSchema,
-    identity: clauseSchema,
-    distinctness: clauseSchema,
+    identity: clauseSchema.nullable(),
+    distinctness: clauseSchema.nullable(),
   })
   .strict()
 
@@ -178,6 +178,7 @@ export const groundCaseSchema = z
     kind: z.literal('ground-case'),
     id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
     title: groundTextSchema,
+    description: groundTextSchema.optional(),
     sources: z.array(z.object({ cite: z.string(), pages: z.string().optional() }).strict()).default([]),
     structure: structureSchema,
     /** `Name(params)` → body, or variants with a default (chosen by the premise `def:Name`). */

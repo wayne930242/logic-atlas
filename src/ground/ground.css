@@ -20,6 +20,11 @@
   align-content: center;
   min-height: 244px;
 }
+.ca-cone-panels { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.ca-cone-panels svg { display: block; width: 100%; max-width: 28rem; margin: auto; }
+.ca-cone-panels svg text { font: 12px sans-serif; fill: currentColor; }
+.ca-cone-line, .ca-cone-axis { stroke: var(--ca-blue, currentColor); fill: none; stroke-dasharray: 4 3; stroke-width: 1.6; }
+.ca-cone-axis { stroke: var(--muted-foreground); }
 .ca-ground-evidence {
   display: grid;
   justify-items: center;

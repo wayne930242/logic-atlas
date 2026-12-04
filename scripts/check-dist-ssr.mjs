@@ -36,9 +36,12 @@ checks.push(
 )
 
 // The ground figures take bundled cases from logic-atlas/ground/cases.
-const { getGroundCase } = await import('logic-atlas/ground/cases')
+const { getGroundCase, loadIdentityComparisons } = await import('logic-atlas/ground/cases')
+const { journeys } = await import('logic-atlas/ground/spacetime/cases')
 const gc = getGroundCase
 checks.push(
+  ['logic-atlas/ground/spacetime', 'LightConeView', { doc: journeys }, 'data-interval="spacelike"'],
+  ['logic-atlas/ground', 'ProposalTable', await loadIdentityComparisons(), 'data-verdict="offers-no-ground"'],
   ['logic-atlas/ground', 'StructureView', { doc: gc('black-spheres-2mi') }, 'data-individual="castor"'],
   ['logic-atlas/ground', 'DiscernibilityPanel', { doc: gc('coinciding-spheres'), initialPreset: 'coinciding' }, 'data-verdict="no-ground"'],
   ['logic-atlas/ground', 'ProposalTable', { rows: [{ doc: gc('eiffel-self'), pair: ['eiffel', 'eiffel'] }, { doc: gc('black-spheres-2mi'), pair: ['castor', 'pollux'] }] }, 'data-verdict="necessitation-conflict"'],

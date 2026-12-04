@@ -1,0 +1,11 @@
+{
+  "classes": { "zh-TW": "以事件 1 為頂點的光錐", "en": "The light cone of Event 1" },
+  "road": { "zh-TW": "情境一：開車上路", "en": "Scenario 1: the joyride" },
+  "space": { "zh-TW": "情境二：乘太空船離開", "en": "Scenario 2: the spaceship" },
+  "husband": { "zh-TW": "丈夫的世界線", "en": "Husband’s worldline" },
+  "thief": { "zh-TW": "竊賊的世界線", "en": "Thief’s worldline" },
+  "sandwich": { "zh-TW": "丈夫吃三明治", "en": "Husband eats a sandwich" },
+  "car": { "zh-TW": "竊賊搭線發動汽車", "en": "Thief hotwires the car" },
+  "drive": { "zh-TW": "竊賊在 Foothill Blvd. 兜風", "en": "Thief drives along Foothill Blvd." },
+  "flight": { "zh-TW": "竊賊搭太空船飛行", "en": "Thief flies away in a spaceship" }
+}

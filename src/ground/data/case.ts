@@ -205,6 +205,7 @@ export function compileCase(doc: GroundCaseDoc): GroundCase {
       const p = proposals.find((q) => q.id === c.proposal)
       if (p === undefined) groundFail('unknown-proposal', { id: c.proposal }, `ground.claims.${k}.proposal`)
       const clause = p[c.clause]
+      if (clause === null) groundFail('absent-clause', { id: p.id, clause: c.clause }, `ground.claims.${k}.clause`)
       return {
         id: c.id,
         grounded: c.clause === 'identity' ? 'x = y' : 'x != y',

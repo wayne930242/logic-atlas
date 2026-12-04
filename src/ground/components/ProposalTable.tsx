@@ -3,6 +3,7 @@ import type { GroundProblem } from '../engine/errors.ts'
 import { groundProblemOf } from '../engine/errors.ts'
 import type { PairAnalysis } from '../data/analyze.ts'
 import { analyzePair } from '../data/analyze.ts'
+import type { GroundText } from '../data/schema.ts'
 import type { GroundCase } from '../data/case.ts'
 import { premisesFor } from '../data/case.ts'
 import { groundText, parseGroundJson } from '../data/load.ts'
@@ -28,6 +29,9 @@ export interface ProposalTableRow {
 
 export interface ProposalTableProps extends GroundCommonProps {
   readonly rows: readonly ProposalTableRow[]
+  /** Optional comparison with a different ontology, not a grounding clause on the original domain.
+   * Each source row index maps to the row whose pair represents it under that reading. */
+  readonly reading?: { readonly label: GroundText; readonly rowMap: Readonly<Partial<Record<number, number>>> }
   /** The proposals, one column each, by id; default property, weak and existence. */
   readonly proposals?: readonly string[]
 }
@@ -48,7 +52,7 @@ type RowResult = { readonly ok: true; readonly c: GroundCase; readonly a: PairAn
 
 const DEFAULT_PROPOSALS = ['property', 'weak', 'existence'] as const
 
-function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) {
+function TableBody({ rows, reading, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) {
   const t = useGroundMessages()
   const [row, setRow] = useState(0)
   const [proposal, setProposal] = useState(proposals[0])
@@ -78,6 +82,16 @@ function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) 
   const p = selected.a.proposals.find((x) => x.id === proposal) ?? selected.a.proposals[0]
   const d = selected.a.discernment
   const scope = premisesFor(selected.c, rows[ok.indexOf(selected)]?.premises).scope
+  const readingCell = (k: number) => {
+    const index = reading?.rowMap[k]
+    if (index === undefined) return '—'
+    const alternative = ok[index]
+    if (!alternative) return '—'
+    return <button type="button" className="ca-ground-cell" onClick={() => setRow(index)}>
+      <strong>{alternative.a.discernment.same ? t.oneObject : t.twoObjects}</strong>
+      <span className="ca-small ca-muted"> {heading(alternative)}</span>
+    </button>
+  }
   const matrix = (
     <div className="ca-ground-scroll">
       <table className="ca-ground-table ca-ground-matrix">
@@ -85,6 +99,7 @@ function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) 
         <thead>
           <tr>
             <th scope="col">{t.caseColumn}</th>
+            {reading && <th scope="col">{groundText(reading.label, t.locale)}</th>}
             {proposals.map((id) => (
               <th key={id} scope="col">
                 {first === undefined ? id : proposalLabel(first.c, id, t)}
@@ -97,8 +112,11 @@ function TableBody({ rows, proposals = DEFAULT_PROPOSALS }: ProposalTableProps) 
             <tr key={k} data-row={k}>
               <th scope="row">
                 {heading(r)}
+                {r.c.doc.description && <p className="ca-small ca-muted">{groundText(r.c.doc.description, t.locale)}</p>}
                 <span className="ca-small ca-muted"> {t.pairHeading(labelOf(r.c, r.a.discernment.a, t), labelOf(r.c, r.a.discernment.b, t))}</span>
+                {r.a.discernment.same && r.a.discernment.a !== r.a.discernment.b && <span> · {t.sameIndividual}</span>}
               </th>
+              {reading && <td>{readingCell(k)}</td>}
               {proposals.map((id) => {
                 const p = r.a.proposals.find((x) => x.id === id)
                 return (

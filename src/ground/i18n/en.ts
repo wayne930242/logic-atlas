@@ -8,7 +8,8 @@ import type { GroundMessages } from './zh.ts'
 
 const VERDICT: Readonly<Record<ProposalVerdict, string>> = {
   explained: 'explained',
-  'no-ground': 'no ground',
+  'no-ground': 'no ground found',
+  'offers-no-ground': 'offers no ground',
   'necessitation-conflict': 'conflicts with the case',
   trivial: 'trivial',
   'same-ground': 'same ground',
@@ -28,6 +29,9 @@ export const GROUND_EN: GroundMessages = {
   relationLegend: 'Relations',
   nonQualitative: 'non-qualitative',
   pairHeading: (a: string, b: string) => `${a} and ${b}`,
+  oneObject: 'one object',
+  twoObjects: 'two objects',
+  noClause: 'no clause',
   sameIndividual: 'The two names refer to one individual',
   distinctIndividuals: 'The two names refer to different individuals',
   details: 'Calculation details',
@@ -103,6 +107,8 @@ export const GROUND_EN: GroundMessages = {
     switch (v) {
       case 'explained':
         return same ? 'Yes: the proposal accounts for identity' : 'Yes: the proposal accounts for distinctness'
+      case 'offers-no-ground':
+        return 'This position declines to give an explanatory criterion.'
       case 'no-ground':
         if (necessitationOff) return 'No: identity no longer follows, but the difference remains unexplained'
         return same ? 'No: it gives no reason for identity' : 'No: it gives no reason for distinctness'
