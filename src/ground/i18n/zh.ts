@@ -23,6 +23,7 @@ const ZH_PROBLEMS: GroundProblemWording = {
     'duplicate-id': (p) => `${p.id} 用了兩次`,
     'unknown-individual': (p) => `沒有對象 ${p.id}`,
     'unknown-relation': (p) => `沒有關係 ${p.id}`,
+    'absent-clause': (p) => `${p.id} 沒有${p.clause === 'identity' ? '同一' : '相異'}條款`,
     'unknown-proposal': (p) => `沒有方案 ${p.id}`,
     'unknown-claim': (p) => `沒有主張 ${p.id}`,
     'unknown-variant': (p) => `定義 ${p.definition} 沒有變體 ${p.variant}`,
@@ -42,7 +43,8 @@ const ZH_PROBLEMS: GroundProblemWording = {
 
 const VERDICT: Readonly<Record<ProposalVerdict, string>> = {
   explained: '說明了',
-  'no-ground': '沒有立基',
+  'no-ground': '找不到立基',
+  'offers-no-ground': '不提供立基',
   'necessitation-conflict': '與設定衝突',
   trivial: '瑣碎',
   'same-ground': '立基相同',
@@ -62,6 +64,9 @@ export const GROUND_ZH = {
   relationLegend: '關係',
   nonQualitative: '非質性',
   pairHeading: (a: string, b: string) => `${a} 與 ${b}`,
+  oneObject: '一個對象',
+  twoObjects: '兩個對象',
+  noClause: '無此條款',
   sameIndividual: '兩個名稱指同一個對象',
   distinctIndividuals: '兩個名稱指不同的對象',
   details: '計算細節',
@@ -136,6 +141,8 @@ export const GROUND_ZH = {
     switch (v) {
       case 'explained':
         return same ? '能：方案找到了說明同一的理由' : '能：方案找到了說明相異的理由'
+      case 'offers-no-ground':
+        return '這個立場不提出解釋同一或相異的判準。'
       case 'no-ground':
         if (necessitationOff) return '不能：不再推出同一，卻仍說不出兩者為何不同'
         return same ? '不能：方案沒有找到同一的理由' : '不能：方案沒有找到相異的理由'

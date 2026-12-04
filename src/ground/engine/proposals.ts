@@ -24,8 +24,9 @@ export interface ClauseSpec {
 
 export interface ProposalSpec {
   readonly id: string
-  readonly identity: ClauseSpec
-  readonly distinctness: ClauseSpec
+  /** null: no explanatory clause for this kind of fact. Two null clauses explicitly decline explanation. */
+  readonly identity: ClauseSpec | null
+  readonly distinctness: ClauseSpec | null
 }
 
 /** The three proposals every case has. The property proposal quantifies over `Prop`, so the `scope` premise decides whether haecceities count. */
@@ -47,11 +48,12 @@ export const BUILTIN_PROPOSALS: readonly ProposalSpec[] = [
   },
 ]
 
-export type ProposalVerdict = 'explained' | 'no-ground' | 'necessitation-conflict' | 'trivial' | 'same-ground'
-
-export const PROPOSAL_VERDICTS = ['explained', 'no-ground', 'necessitation-conflict', 'trivial', 'same-ground'] as const satisfies readonly ProposalVerdict[]
+export const PROPOSAL_VERDICTS = ['explained', 'no-ground', 'necessitation-conflict', 'trivial', 'same-ground', 'offers-no-ground'] as const
+export type ProposalVerdict = typeof PROPOSAL_VERDICTS[number]
 
 export interface ClauseResult {
+  /** Not proposed (as opposed to a proposed ground that fails, or an empty ground that obtains). */
+  readonly absent?: true
   /** Every ground fact holds (for some predicate of the range, with `some`). */
   readonly holds: boolean
   /** It holds with `Prop` narrowed to the qualitative properties. */
@@ -126,13 +128,17 @@ export function proposalVerdict(spec: ProposalSpec, i: Interpretation, vocab: Vo
   if (ob === undefined) groundFail('unknown-individual', { id: b })
   const same = oa === ob
   const qual = premises.scope === 'qualitative' ? i : interpretation(i.structure, { scope: 'qualitative' })
-  const identity = evaluateClause(spec.identity, clauseFormulas(spec.identity, vocab, premises), i, qual, a, b)
-  const distinctness = evaluateClause(spec.distinctness, clauseFormulas(spec.distinctness, vocab, premises), i, qual, a, b)
+  const evaluate = (clause: ClauseSpec | null): ClauseResult => clause === null
+    ? { absent: true, holds: false, qualitativeHolds: false, facts: [], truth: [], mentionsY: false }
+    : evaluateClause(clause, clauseFormulas(clause, vocab, premises), i, qual, a, b)
+  const identity = evaluate(spec.identity)
+  const distinctness = evaluate(spec.distinctness)
   const relevant = same ? identity : distinctness
   const necessitate = premises.necessitation === 'on'
   let verdict: ProposalVerdict
-  if (!same && necessitate && identity.holds && identity.mentionsY) verdict = 'necessitation-conflict'
-  else if (relevant.holds) verdict = sameClause(spec.identity, spec.distinctness) ? 'same-ground' : relevant.qualitativeHolds ? 'explained' : 'trivial'
+  if (spec.identity === null && spec.distinctness === null) verdict = 'offers-no-ground'
+  else if (!same && necessitate && identity.holds && identity.mentionsY) verdict = 'necessitation-conflict'
+  else if (relevant.holds) verdict = spec.identity && spec.distinctness && sameClause(spec.identity, spec.distinctness) ? 'same-ground' : relevant.qualitativeHolds ? 'explained' : 'trivial'
   else verdict = 'no-ground'
   return { id: spec.id, same, identity, distinctness, verdict, necessitationOff: !same && !necessitate && identity.holds && identity.mentionsY && !distinctness.holds }
 }

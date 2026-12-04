@@ -38,7 +38,7 @@ describe('logic-atlas/ground/cases', () => {
   it('imports no figure or engine code', () => {
     const code = withoutComments(sources['./cases/index.ts'] ?? '')
     expect([...code.matchAll(/^import (?!type )[^;]*from '([^']+)'/gm)].map((m) => m[1])).toEqual([])
-    expect(Object.keys(cases).sort()).toEqual(['getGroundCase', 'groundCaseIds', 'listGroundCases'])
+    expect(Object.keys(cases).sort()).toEqual(['getGroundCase', 'groundCaseIds', 'listGroundCases', 'loadIdentityComparisons'])
   })
 
   it('is not imported by the figures', () => {

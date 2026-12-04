@@ -184,8 +184,8 @@ function ProposalVerdicts({ c, results, t }: { readonly c: GroundCase; readonly 
           {results.map((p) => (
             <tr key={p.id} data-proposal={p.id} data-verdict={p.verdict}>
               <th scope="row">{proposalLabel(c, p.id, t)}</th>
-              <td>{p.identity.holds ? t.clauseHolds : t.clauseFails}</td>
-              <td>{p.distinctness.holds ? t.clauseHolds : t.clauseFails}</td>
+              <td>{p.identity.absent ? t.noClause : p.identity.holds ? t.clauseHolds : t.clauseFails}</td>
+              <td>{p.distinctness.absent ? t.noClause : p.distinctness.holds ? t.clauseHolds : t.clauseFails}</td>
               <td>
                 <VerdictCell result={p} t={t} />
               </td>

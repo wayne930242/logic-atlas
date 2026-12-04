@@ -16,13 +16,17 @@ export default defineConfig({
     emptyOutDir: false,
     sourcemap: true,
     lib: {
-      entry: { ground: 'src/ground/index.ts', 'ground-cases': 'src/ground/cases/index.ts' },
+      entry: {
+        ground: 'src/ground/index.ts', 'ground-cases': 'src/ground/cases/index.ts',
+        'ground-spacetime': 'src/ground/spacetime/index.ts', 'ground-spacetime-cases': 'src/ground/spacetime/cases/index.ts',
+      },
       formats: ['es'],
       cssFileName: 'ground',
     },
     rolldownOptions: {
       external: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^zod(\/.*)?$/, /^katex(\/.*)?$/],
-      output: { chunkFileNames: 'ground-chunks/[name]-[hash].js' },
+      // Keep the original ground entry budgets as the vocabulary grows. Static-import checks parse minified ESM.
+      output: { minify: true, chunkFileNames: 'ground-chunks/[name]-[hash].js' },
     },
   },
 })

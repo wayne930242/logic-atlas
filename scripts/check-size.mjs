@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join, normalize, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
+import { parseSync } from 'vite'
 
 /**
  * Budgets in bytes for an entry's static closure, set from the measured size plus about 10%
@@ -22,12 +23,22 @@ export const BUDGETS = {
   // Set from the first ground build plus about 10% (113.8 kB raw, 30.8 kB gzip; the four cases 16.9 kB, 3.7 kB).
   './ground': { raw: 125_000, gzip: 34_000 },
   './ground/cases': { raw: 18_600, gzip: 4_100 },
+  // Spacetime entry closures: 3901/1895 and 1398/824 raw/gzip, plus ~10%.
+  './ground/spacetime': { raw: 4_300, gzip: 2_100 },
+  './ground/spacetime/cases': { raw: 1_550, gzip: 910 },
+  // Section IV is fetched on demand, separately from the synchronous cases registry.
+  './ground/cases (identity comparison)': { raw: 3_400, gzip: 1_800 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 
-const STATIC_IMPORT = /^(?:import|export)\b[^;]*?\bfrom\s*["']([^"']+)["']|^import\s*["']([^"']+)["']/gm
+/** Read actual module declarations; minified library builds can put every import on the same line. */
+function staticImports(path, code) {
+  const { program, errors } = parseSync(path, code)
+  if (errors.length) throw new Error(`Cannot inspect imports of ${path}: ${errors[0].message}`)
+  return program.body.flatMap(node => ['ImportDeclaration', 'ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node.type) && node.source ? [node.source.value] : [])
+}
 
 /** A `#` import's browser target, from package.json `imports`. */
 function packageImport(spec) {
@@ -44,8 +55,7 @@ export function closure(entry) {
     if (files.has(path)) return
     const code = readFileSync(path)
     files.set(path, { raw: code.length, gzip: gzipSync(code).length })
-    for (const m of code.toString('utf8').matchAll(STATIC_IMPORT)) {
-      const spec = m[1] ?? m[2]
+    for (const spec of staticImports(path, code.toString('utf8'))) {
       if (spec.startsWith('.')) visit(normalize(join(dirname(path), spec)))
       else if (spec.startsWith('#')) visit(packageImport(spec))
       else bare.add(spec)
@@ -77,7 +87,17 @@ function kb(n) {
 
 function main() {
   const report = {}
-  for (const [key, file] of Object.entries(entries())) report[key] = closure(file)
+  const files = entries()
+  for (const [key, file] of Object.entries(files)) report[key] = closure(file)
+  // Follow the built import (not a dist glob: local builds can leave old hashes there).
+  const registry = files['./ground/cases']
+  const code = readFileSync(registry, 'utf8')
+  const comparisons = parseSync(registry, code).module.dynamicImports.flatMap(({ moduleRequest: { start, end } }) => {
+    const hit = /^(["'`])(\.\/ground-chunks\/identity-element-[\w-]+\.js)\1$/.exec(code.slice(start, end))
+    return hit ? [join(dirname(registry), hit[2])] : []
+  })
+  if (comparisons.length !== 1) throw new Error('Expected one on-demand identity comparison chunk from ./ground/cases')
+  report['./ground/cases (identity comparison)'] = closure(comparisons[0])
   if (process.argv.includes('--json')) {
     console.log(JSON.stringify(report, null, 2))
   } else {
@@ -100,11 +120,15 @@ function main() {
     if (key !== './modal' && r.files.some((f) => /(^|[/\\])modal(-chunks[/\\]|\.js$)/.test(f))) failures.push(`${key} statically imports the modal build`)
   }
   // The ground figures and cases are built apart too (vite.lib.ground.config.ts); the figures never load the cases.
-  const GROUND_BUILD = /(^|[/\\])(ground(-cases)?\.js$|ground-chunks[/\\])/
+  const GROUND_BUILD = /(^|[/\\])(ground(-spacetime)?(-cases)?\.js$|ground-chunks[/\\])/
   for (const [key, r] of Object.entries(report)) {
     if (!key.startsWith('./ground') && r.files.some((f) => GROUND_BUILD.test(f))) failures.push(`${key} statically imports the ground build`)
   }
   if (report['./ground']?.files.some((f) => /ground-cases\.js$/.test(f))) failures.push('./ground statically imports the ground cases')
+  for (const [key, r] of Object.entries(report)) {
+    if (!key.startsWith('./ground/spacetime') && r.files.some(f => /ground-spacetime(-cases)?\.js$/.test(f))) failures.push(`${key} statically imports spacetime`)
+    if (key === './ground/spacetime' && r.files.some(f => /ground(-spacetime)?-cases\.js$/.test(f))) failures.push(`${key} statically imports cases`)
+  }
   const playground = report['./causal/playground']
   const caseChunks = playground?.files.filter((f) => /[/\\]cases[/\\]/.test(f)) ?? []
   if (caseChunks.length > 0) failures.push(`./causal/playground statically imports case data: ${caseChunks.join(', ')}`)

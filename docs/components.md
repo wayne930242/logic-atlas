@@ -589,7 +589,9 @@ Property steps compare individuals column by column in one table; relation steps
   between them, whether it is irreflexive or reflexive on the whole domain with the counterexample; and
   each proposal's verdict: `explained`, `no-ground`, `necessitation-conflict` (the identity clause's
   ground obtains for a distinct pair and grounding necessitation is on), `trivial` (only through
-  non-qualitative properties or haecceities) or `same-ground`.
+  non-qualitative properties or haecceities), `same-ground`, or `offers-no-ground` (the position declines to offer an explanation).
+  In custom proposal data, a `null` clause makes no claim about that kind of fact; two `null` clauses decline explanation altogether.
+  By contrast, `{ full: [] }` asserts a full ground with no members.
 - `ProposalTable` (`rows: [{ doc, pair, label?, premises? }]`, `proposals?`): select a case and a proposal to compare verdicts on the graph.
   The drawer also has the complete comparison matrix; selecting a cell brings that verdict onto the card.
 - `GroundChecker` (`doc`, `target?`, `switches?`, `presets?`, `initialPreset?`): the premise switches,
@@ -606,5 +608,37 @@ The same entry exports the engine, which needs no React: `parseRaw`, `resolveFor
 `discern`, `proposalVerdict`; `buildGroundGraph`, `selfGrounding`, `shortestCycle`, `chainRows`,
 `partialGrounds`; the finite-structure helpers `automorphisms`, `sameOrbit` and `checkRelation`; and
 the document functions `parseGroundJson`, `compileCase`, `analyzePair`, `analyzeGround`, `checkPresets`.
-`oracle/ground.py`, an independent Python checker, checks discernibility and closure in the tests (see
-oracle/README.md). The design is docs/identity-grounding-figures.md.
+
+`oracle/ground.py`, an independent Python checker, checks discernibility and closure in the tests (see `oracle/README.md`).
+The design is `docs/identity-grounding-figures.md`.
+
+### Light cones and the §4 proposal comparison
+
+`LightConeView` follows Erica Shumener, “The Distinctness of Objects Near and Far”, *Philosophy and Phenomenological Research* 112 (2026), Figs 1–2.
+For each event it computes the sign of the squared interval from the vertex, rather than reading the class from its position on the page.
+The panels show one space dimension, with `c = 1`; their coordinates illustrate the published geometry, not measured distances or times.
+Figure 2 compares the Foothill Blvd. drive and the spaceship flight relative to the husband's sandwich event, not relative to the theft.
+
+For the blog’s `GroundFigure.astro` wrapper, await the casebook in frontmatter at build time, not in the reader’s browser.
+Pass the resolved props to `ProposalTable`: the verdicts are in the generated HTML before hydration.
+
+```astro
+---
+import { LightConeView } from 'logic-atlas/ground/spacetime'
+import { separations, journeys } from 'logic-atlas/ground/spacetime/cases'
+import { ProposalTable } from 'logic-atlas/ground'
+import { loadIdentityComparisons } from 'logic-atlas/ground/cases'
+import 'logic-atlas/ground/style.css'
+
+const comparison = await loadIdentityComparisons()
+---
+<LightConeView doc={separations} />
+<LightConeView doc={journeys} />
+<ProposalTable client:visible {...comparison} />
+```
+
+`loadIdentityComparisons()` supplies the article's §4 comparison, including French's symmetric-state bosons and O’Leary-Hawthorne's reading of the spheres as one bundle in two places.
+The multilocation column links to a separate row because the one-bundle reading changes the number of objects in the model, not the grounds for two objects being distinct.
+The two zero-ground columns distinguish the identity-only proposal from Shumener's extension to distinctness; only the latter assigns both the same ground.
+These rows compare proposals discussed in Shumener, *Identity* (2022), §4, and “Identity” (2020), §IV; the source works do not draw this table.
+Demo: `#/ground/lightcone` and `#/ground/identity-element`.

@@ -9,6 +9,12 @@ const files = import.meta.glob<GroundCaseInput>('./*.json', { eager: true, impor
 
 const CASES: Readonly<Record<string, GroundCaseInput>> = Object.fromEntries(Object.entries(files).map(([path, doc]) => [path.replace(/^.*\/(.*)\.json$/, '$1'), doc]))
 
+/** Article-specific casebooks load on demand so the original synchronous registry stays small. */
+export async function loadIdentityComparisons() {
+  const { identityComparisons } = await import('./extensions/identity-element.ts')
+  return identityComparisons(getGroundCase('black-spheres-2mi'), getGroundCase('coinciding-spheres'))
+}
+
 /** Every bundled case id, sorted. */
 export const groundCaseIds: readonly string[] = Object.keys(CASES).sort()
 

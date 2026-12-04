@@ -1,3 +1,4 @@
+import { GroundIdentityDemo, GroundIdentityLinks } from './GroundIdentityDemo.tsx'
 import type { Locale } from '../components/index.ts'
 import { getGroundCase, listGroundCases } from '../ground/cases/index.ts'
 import { groundText } from '../ground/data/load.ts'
@@ -26,7 +27,8 @@ const TEXT = {
   },
 } as const
 
-export function GroundDemo({ locale }: { readonly locale: Locale }) {
+export function GroundDemo({ locale, id }: { readonly locale: Locale; readonly id?: string }) {
+  if (id === 'lightcone' || id === 'identity-element') return <GroundIdentityDemo id={id} locale={locale} />
   const d = TEXT[locale]
   const cases = listGroundCases()
   const pairCases = cases.filter((c) => (c.presets ?? []).some((p) => p.query.kind === 'pair'))
@@ -35,6 +37,7 @@ export function GroundDemo({ locale }: { readonly locale: Locale }) {
     <div className="demo-ground">
       <h1>{d.heading}</h1>
       <p className="demo-muted">{d.intro}</p>
+      <GroundIdentityLinks locale={locale} />
       <h2>{d.structure}</h2>
       <StructureView doc={getGroundCase('black-spheres-2mi')} />
       <h2>{d.discern}</h2>
