@@ -22,6 +22,12 @@ it('shows the three separations and keeps both thief journeys timelike from even
     const [start, car, ride] = p.events
     return [spacetimeInterval(start, ride).kind, spacetimeInterval(car, ride).kind]
   })).toEqual([['timelike', 'timelike'], ['spacelike', 'timelike']])
+  // Non-transitivity: 1–2 spacelike in both scenarios, 2–3 (2–3′) timelike, stated in the figure too.
+  expect(journeys.panels.map(p => spacetimeInterval(p.events[0], p.events[1]).kind)).toEqual(['spacelike', 'spacelike'])
+  const fig2 = renderToStaticMarkup(<LightConeView doc={journeys} locale="en" />)
+  expect(fig2).toContain('data-pair="2-3" data-interval="timelike"')
+  expect(fig2).toContain('data-pair="2-3′" data-interval="timelike"')
+  expect(fig2).toContain('<li data-interval="spacelike"><b>Event 2</b>')
 })
 
 it('checks the §4 proposals against both sphere worlds and French’s bosons, with a separate one-bundle reading', async () => {

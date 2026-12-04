@@ -297,6 +297,9 @@ logic-atlas/
 | `necessitation-conflict` | 事實不成立，但另一條款的立基成立，且 `necessitation` 開著 | 性質方案：兩球共有一切質性性質，依立基的必然性會判為同一，與設定衝突 |
 | `trivial` | 立基只靠非質性性質或此性成立 | `scope: all` 時以「與 Castor 同一」區分兩球 |
 | `same-ground` | 同一條款與相異條款的完整立基相同 | 擴充的空立基方案：兩者都以空集合為完整立基 |
+| `offers-no-ground` | 兩個條款都是 `null`：方案拒絕為同一或相異提供任何立基 | 拒絕解釋（Fiocco；參見 Merricks）：不論事實為何，都不給立基 |
+
+條款寫成 `null` 與寫成 `{ "full": [] }` 意思不同。`null` 是方案沒有這個條款：事實成立時判 `no-ground`（兩個都 `null` 時判 `offers-no-ground`），立基主張引用這個條款時報 `absent-clause`。`{ "full": [] }` 是空立基：這個條款有完整立基，而且是空集合，因此總是成立（只解釋同一的空立基方案在同一時判 `explained`、相異時因相異條款為 `null` 判 `no-ground`；推廣到相異的空立基方案兩條款相同，判 `same-ground`）。
 
 `necessitation` 關掉時，`necessitation-conflict` 改為 `no-ground`，並註明「不再推出同一，但仍說不出相異的立基」（identity-fundamental 註 16、29.identity 第 3 步）。
 

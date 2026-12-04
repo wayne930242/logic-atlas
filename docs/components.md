@@ -593,7 +593,9 @@ Property steps compare individuals column by column in one table; relation steps
   non-qualitative properties or haecceities), `same-ground`, or `offers-no-ground` (the position declines to offer an explanation).
   In custom proposal data, a `null` clause makes no claim about that kind of fact; two `null` clauses decline explanation altogether.
   By contrast, `{ full: [] }` asserts a full ground with no members.
-- `ProposalTable` (`rows: [{ doc, pair, label?, premises? }]`, `proposals?`): select a case and a proposal to compare verdicts on the graph.
+- `ProposalTable` (`rows: [{ doc, pair, label?, premises? }]`, `proposals?`, `reading?: { label, rowMap }`): select a case and a proposal to compare verdicts on the graph.
+  `reading` adds one column for a reading with a different ontology (O’Leary-Hawthorne's one bundle in two places): `label` heads it and `rowMap` maps a row's index to the row whose pair stands for it under that reading. It is not a grounding clause on the original domain.
+  A proposal with both clauses `null` gets `offers-no-ground`; a `null` clause is absent (no ground), while `{ full: [] }` is the empty ground, which always holds.
   The drawer also has the complete comparison matrix; selecting a cell brings that verdict onto the card.
 - `GroundChecker` (`doc`, `target?`, `switches?`, `presets?`, `initialPreset?`): the premise switches,
   the structure with its relational facts, the target and whether some fact partially grounds itself,

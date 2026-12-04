@@ -33,6 +33,11 @@ function Panel({ panel, locale }: { readonly panel: ConePanel; readonly locale: 
   const y = (n: number) => 119 - (n - center.t) * scale
   const title = local(panel.title, locale)
   const eventRows = panel.events.map((p, i) => ({ p, name: msg.event(p.id), interval: i === 0 ? null : spacetimeInterval(center, p) }))
+  const byId = new Map(panel.events.map(p => [p.id, p]))
+  const pairRows = (panel.pairs ?? []).flatMap(([a, b]) => {
+    const from = byId.get(a), to = byId.get(b)
+    return from && to ? [{ key: `${a}-${b}`, name: msg.pair(a, b), interval: spacetimeInterval(from, to) }] : []
+  })
   return <section>
     <h3>{title}</h3>
     <svg viewBox="0 0 288 240" role="img" aria-label={title}>
@@ -50,10 +55,12 @@ function Panel({ panel, locale }: { readonly panel: ConePanel; readonly locale: 
     </svg>
     <ul className="ca-small">{eventRows.map(({ p, name, interval }) => <li key={p.id} data-interval={interval?.kind}>
       <b>{name}</b> · {p.label && <>{local(p.label, locale)} · </>}{interval ? msg[interval.kind] : msg.vertex}
-    </li>)}</ul>
+    </li>)}
+    {pairRows.map(({ key, name, interval }) => <li key={key} data-pair={key} data-interval={interval.kind}><b>{name}</b> · {msg[interval.kind]}</li>)}</ul>
     <details className="ca-small"><summary>{msg.details}</summary>
       <p>S = (cΔt)² − Δx² − Δy² − Δz²</p>
       {eventRows.map(({ p, name, interval }) => <div key={p.id}>{name}: (x, t) = ({p.x}, {p.t}){interval && `; S = ${interval.value}`}</div>)}
+      {pairRows.map(({ key, name, interval }) => <div key={key}>{name}: S = {interval.value}</div>)}
     </details>
   </section>
 }

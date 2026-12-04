@@ -19,7 +19,8 @@ const tracks = (ride: ConePoint) => [
 export const journeys = {
   source: `${source}, Fig. 2.`,
   panels: [
-    { title: text.road, events: [husband, car, drive], worldlines: tracks(drive) },
-    { title: text.space, events: [husband, car, flight], worldlines: tracks(flight) },
+    // Shumener's argument turns on non-transitivity: 1–2 spacelike, 2–3 timelike, yet 1–3 timelike or spacelike.
+    { title: text.road, events: [husband, car, drive], worldlines: tracks(drive), pairs: [['2', '3']] },
+    { title: text.space, events: [husband, car, flight], worldlines: tracks(flight), pairs: [['2', '3′']] },
   ],
 } as const satisfies LightConeDoc

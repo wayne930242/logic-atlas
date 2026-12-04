@@ -8,6 +8,8 @@ export interface ConePanel {
   readonly title: GroundText
   readonly events: readonly [ConeEvent, ...ConeEvent[]]
   readonly worldlines?: readonly ConeWorldline[]
+  /** Intervals to state besides those from the vertex, as pairs of event ids (Fig. 2: from Event 2 to Event 3). */
+  readonly pairs?: readonly (readonly [string, string])[]
 }
 export interface LightConeDoc {
   readonly source: string
