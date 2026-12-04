@@ -35,7 +35,7 @@
         "id": "N_M",
         "label": {
           "zh-TW": "男性不論能力都想報熱門系所",
-          "en": "A man wants the competitive department whatever his aptitude"
+          "en": "Male applicant prefers the competitive department regardless of aptitude"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -112,7 +112,5 @@
       "N_D": 0.2
     }
   },
-  "latent_as_arcs": [
-    "U"
-  ]
+  "latent_as_arcs": ["U"]
 }

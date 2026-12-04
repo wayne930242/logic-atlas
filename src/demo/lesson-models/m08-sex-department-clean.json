@@ -17,7 +17,7 @@
         "id": "U",
         "label": {
           "zh-TW": "申請人的能力（只影響要不要報熱門系所）",
-          "en": "Applicant's aptitude (affects only whether to apply to the competitive department)"
+          "en": "Applicant aptitude (affects only the decision to apply to the competitive department)"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -35,7 +35,7 @@
         "id": "N_M",
         "label": {
           "zh-TW": "男性不論能力都想報熱門系所",
-          "en": "A man wants the competitive department whatever his aptitude"
+          "en": "Male applicant prefers the competitive department regardless of aptitude"
         },
         "kind": "exogenous",
         "domain": "boolean"

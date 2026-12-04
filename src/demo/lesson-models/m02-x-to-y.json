@@ -17,7 +17,7 @@
         "id": "N1",
         "label": {
           "zh-TW": "X 成立時 Y 的雜訊",
-          "en": "Y noise given X"
+          "en": "Noise in Y when X is true"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -26,7 +26,7 @@
         "id": "N0",
         "label": {
           "zh-TW": "X 不成立時 Y 的雜訊",
-          "en": "Y noise given not X"
+          "en": "Noise in Y when X is false"
         },
         "kind": "exogenous",
         "domain": "boolean"

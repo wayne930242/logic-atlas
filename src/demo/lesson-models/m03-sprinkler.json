@@ -8,7 +8,7 @@
         "id": "U_R",
         "label": {
           "zh-TW": "天氣背景",
-          "en": "Weather background"
+          "en": "Background weather conditions"
         },
         "kind": "exogenous",
         "domain": "boolean"

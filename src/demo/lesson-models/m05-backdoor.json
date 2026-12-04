@@ -8,7 +8,7 @@
         "id": "U_Z",
         "label": {
           "zh-TW": "年紀背景",
-          "en": "Age background"
+          "en": "Background factors affecting age"
         },
         "kind": "exogenous",
         "domain": "boolean"

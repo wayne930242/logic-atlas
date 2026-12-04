@@ -8,7 +8,7 @@
         "id": "U_G",
         "label": {
           "zh-TW": "成績背景",
-          "en": "Grades background"
+          "en": "Background factors affecting grades"
         },
         "kind": "exogenous",
         "domain": "boolean"

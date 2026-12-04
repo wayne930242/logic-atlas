@@ -15,13 +15,19 @@
       },
       {
         "id": "N_Z1",
-        "label": { "zh-TW": "家境好時補習", "en": "Tutored, well-off family" },
+        "label": {
+          "zh-TW": "家境好時補習",
+          "en": "Tutoring in a well-off family"
+        },
         "kind": "exogenous",
         "domain": "boolean"
       },
       {
         "id": "N_Z0",
-        "label": { "zh-TW": "家境不好時補習", "en": "Tutored, poorer family" },
+        "label": {
+          "zh-TW": "家境不好時補習",
+          "en": "Tutoring in a poorer family"
+        },
         "kind": "exogenous",
         "domain": "boolean"
       },

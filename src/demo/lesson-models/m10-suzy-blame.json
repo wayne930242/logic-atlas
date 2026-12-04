@@ -8,7 +8,7 @@
         "id": "PRE",
         "label": {
           "zh-TW": "瓶子在小蘇丟之前就破了（小比早就丟了）",
-          "en": "The bottle was already shattered before Suzy threw (Billy threw earlier)"
+          "en": "Bottle already broken by Billy when Suzy throws"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -29,11 +29,7 @@
           "en": "Billy's situation"
         },
         "kind": "exogenous",
-        "domain": [
-          0,
-          1,
-          2
-        ]
+        "domain": [0, 1, 2]
       },
       {
         "id": "ST",
@@ -48,14 +44,10 @@
         "id": "BT",
         "label": {
           "zh-TW": "小比丟的方式（0 不丟，1 丟，2 特別用力丟）",
-          "en": "How Billy throws (0 not at all, 1 throws, 2 throws extra hard)"
+          "en": "Billy's throw (0: no throw, 1: ordinary throw, 2: extra hard throw)"
         },
         "kind": "endogenous",
-        "domain": [
-          0,
-          1,
-          2
-        ]
+        "domain": [0, 1, 2]
       },
       {
         "id": "SH",
@@ -95,36 +87,12 @@
   },
   "priors": {
     "joint": {
-      "variables": [
-        "PRE",
-        "U_ST",
-        "U_BT"
-      ],
+      "variables": ["PRE", "U_ST", "U_BT"],
       "rows": [
-        [
-          1,
-          1,
-          1,
-          0.25
-        ],
-        [
-          0,
-          1,
-          2,
-          0.25
-        ],
-        [
-          0,
-          1,
-          1,
-          0.25
-        ],
-        [
-          0,
-          1,
-          0,
-          0.25
-        ]
+        [1, 1, 1, 0.25],
+        [0, 1, 2, 0.25],
+        [0, 1, 1, 0.25],
+        [0, 1, 0, 0.25]
       ]
     }
   }

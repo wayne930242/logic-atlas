@@ -8,7 +8,7 @@
         "id": "U_M",
         "label": {
           "zh-TW": "是否點燃火柴",
-          "en": "Whether the match is lit"
+          "en": "Lit match"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -17,7 +17,7 @@
         "id": "U_R",
         "label": {
           "zh-TW": "火柴附近是否有朗姆酒",
-          "en": "Whether there is rum near the match"
+          "en": "Rum near the match"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -26,7 +26,7 @@
         "id": "U_F",
         "label": {
           "zh-TW": "朗姆酒附近是否有其他易燃物",
-          "en": "Whether there is more flammable material near the rum"
+          "en": "Additional flammable material near the rum"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -35,7 +35,7 @@
         "id": "U_LI",
         "label": {
           "zh-TW": "船是否由勞合社承保",
-          "en": "Whether Lloyd's insures the ship"
+          "en": "Ship insured by Lloyd's"
         },
         "kind": "exogenous",
         "domain": "boolean"
@@ -44,7 +44,7 @@
         "id": "U_EU",
         "label": {
           "zh-TW": "主管是否精神不穩定",
-          "en": "Whether the executive is mentally unstable"
+          "en": "Executive's mental instability"
         },
         "kind": "exogenous",
         "domain": "boolean"
