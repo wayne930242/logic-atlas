@@ -519,7 +519,8 @@ import 'logic-atlas/ground/style.css'
 ]} />
 ```
 
-Every figure takes its case as `doc`: a document value (as written, or `getGroundCase(id)`) or its
+For the three finite diagrams below, pass the corresponding typed case object (not a JSON string).
+For figures that read a `ground-case`, `doc` accepts a document value (as written, or `getGroundCase(id)`) or its
 JSON text. A figure checks it with `parseGroundJson` and shows each problem with its code when it
 cannot draw it. Common props: `locale` and `caption`; the figures with presets take `presets` (`true`,
 the default, for all of the case's presets of the figure's kind; `false`; ids in the order shown; or
@@ -599,6 +600,24 @@ Property steps compare individuals column by column in one table; relation steps
   direct grounds and partial grounds in the drawer, alongside failed claims and premise switches.
   The card names the first eight inference steps in words. The grounds mode shows the complete chain in notation; select a fact there to inspect its grounds.
   It never draws the argument as boxes and arrows.
+
+Import these three diagrams from `logic-atlas/ground/pairing` and their case objects from `logic-atlas/ground/pairing/cases`.
+They use the same stylesheets and `locale` and `caption` props as the other ground figures, but neither `logic-atlas/ground` nor `getGroundCase` loads them.
+
+- `<IdentityHypotheses mode="classifications" doc={matchingCases[0]} />` follows Williamson, *Identity and Discrimination* (2013), pp. 71, 72, 85–86.
+  Supply `items` (one to six names) and undirected `edges`; self-matches are implicit.
+  The diagram places finer partitions above coarser ones, marking maximal M-relations and those with the fewest classes.
+  On p. 71 all five partitions appear, including the two that are not M-relations; the p. 85 case extends the book’s pictured split to show the other permitted partitions too.
+- `<CorrespondenceView doc={correspondenceCases[0]} />` follows Zalta, [“Frege’s Theorem and Foundations for Arithmetic”][frege-sep], §3.1 Figs 1–2 and §5.3 Fig. 3.
+  Supply `left`, `right`, `pairs` and a `relation` symbol. In Fig. 2 the added candidate arrows leave *h* without a partner; the cardinalities rule out every bijection, not just this candidate.
+  Fig. 3 instantiates the schematic lemma: remove *x* and *y* from a bijection and reconnect their former partners when necessary.
+  The fourth case uses the notes’ two knives and two forks in Fig. 1’s layout.
+- `<ParticleArrangements doc={particleCase} />` follows French and Bigaj, [“Identity and Individuality in Quantum Theory”][qt-sep], §2, diagrams (1)–(3).
+  The two boxes are fixed states. The classical count retains particle labels; the quantum counts identify swapped allocations, with double occupancy excluded for Fermi–Dirac statistics.
+  This counts arrangements; it does not test discernibility.
+
+[frege-sep]: https://plato.stanford.edu/entries/frege-theorem/
+[qt-sep]: https://plato.stanford.edu/entries/qt-idind/
 
 ### Engine
 

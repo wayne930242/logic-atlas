@@ -104,6 +104,24 @@
   overflow-x: auto;
 }
 
+/* Finite matching, correspondence and particle figures. Keep partition labels legible on narrow pages. */
+.ca-ground-match-graph, .ca-ground-pairing svg {
+  width: min(100%, 400px);
+  justify-self: center;
+  display: block;
+  margin-inline: auto;
+  fill: currentColor;
+}
+.ca-ground-node-label {
+  fill: currentColor;
+  stroke: var(--background, Canvas);
+  stroke-width: 6px;
+  paint-order: stroke fill;
+}
+.ca-ground-refinement { display: block; margin-inline: auto; max-width: none; }
+.ca-ground-refinement [data-maximal='true'] { font-weight: 650; }
+.ca-ground-boxes { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 6px; }
+
 /* ---- structure ---- */
 
 svg.ca-ground-structure {

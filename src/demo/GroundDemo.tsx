@@ -1,5 +1,6 @@
 import type { Locale } from '../components/index.ts'
 import { getGroundCase, listGroundCases } from '../ground/cases/index.ts'
+import { FiniteFigureLinks } from './FiniteGroundDemo.tsx'
 import { groundText } from '../ground/data/load.ts'
 import { DiscernibilityPanel, GroundChecker, ProposalTable, StructureView } from '../ground/index.ts'
 
@@ -34,6 +35,7 @@ export function GroundDemo({ locale }: { readonly locale: Locale }) {
   return (
     <div className="demo-ground">
       <h1>{d.heading}</h1>
+      <FiniteFigureLinks locale={locale}/>
       <p className="demo-muted">{d.intro}</p>
       <h2>{d.structure}</h2>
       <StructureView doc={getGroundCase('black-spheres-2mi')} />

@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join, normalize, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
+import { parseSync } from 'vite'
 
 /**
  * Budgets in bytes for an entry's static closure, set from the measured size plus about 10%
@@ -25,12 +26,20 @@ export const BUDGETS = {
   // Set from the first ground/structure build plus about 10% (47.3 kB raw, 14.5 kB gzip; the nine cases 13.1 kB, 3.0 kB).
   './ground/structure': { raw: 52_000, gzip: 16_000 },
   './ground/structure/cases': { raw: 14_500, gzip: 3_300 },
+  // Finite matching, pairing and arrangement diagrams, plus ~10% above the measured closures.
+  './ground/pairing': { raw: 15_700, gzip: 6_500 },
+  './ground/pairing/cases': { raw: 1_650, gzip: 880 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 
-const STATIC_IMPORT = /^(?:import|export)\b[^;]*?\bfrom\s*["']([^"']+)["']|^import\s*["']([^"']+)["']/gm
+/** All static import and re-export sources, including adjacent statements in minified ESM. */
+function staticSources(path, code) {
+  const { module, errors } = parseSync(path, code)
+  if (errors.length) throw new Error(`cannot measure invalid ESM: ${path}`)
+  return [...module.staticImports.map(i => i.moduleRequest.value), ...module.staticExports.flatMap(e => e.entries.flatMap(v => v.moduleRequest ? [v.moduleRequest.value] : []))]
+}
 
 /** A `#` import's browser target, from package.json `imports`. */
 function packageImport(spec) {
@@ -47,8 +56,7 @@ export function closure(entry) {
     if (files.has(path)) return
     const code = readFileSync(path)
     files.set(path, { raw: code.length, gzip: gzipSync(code).length })
-    for (const m of code.toString('utf8').matchAll(STATIC_IMPORT)) {
-      const spec = m[1] ?? m[2]
+    for (const spec of staticSources(path, code.toString('utf8'))) {
       if (spec.startsWith('.')) visit(normalize(join(dirname(path), spec)))
       else if (spec.startsWith('#')) visit(packageImport(spec))
       else bare.add(spec)
@@ -103,17 +111,19 @@ function main() {
     if (key !== './modal' && r.files.some((f) => /(^|[/\\])modal(-chunks[/\\]|\.js$)/.test(f))) failures.push(`${key} statically imports the modal build`)
   }
   // The ground figures and cases are built apart too (vite.lib.ground.config.ts); the figures never load the cases.
-  const GROUND_BUILD = /(^|[/\\])(ground(-cases)?\.js$|ground-chunks[/\\])/
+  const GROUND_BUILD = /(^|[/\\])(ground(?:-[\w-]+)?\.js$|ground-chunks[/\\])/
   for (const [key, r] of Object.entries(report)) {
     if (!key.startsWith('./ground') && r.files.some((f) => GROUND_BUILD.test(f))) failures.push(`${key} statically imports the ground build`)
   }
-  if (report['./ground']?.files.some((f) => /ground-cases\.js$/.test(f))) failures.push('./ground statically imports the ground cases')
+  // No figure entry loads a cases file (ground-cases.js, ground-pairing-cases.js, ground-structure-cases.js).
+  for (const [entry, r] of Object.entries(report)) {
+    if (entry.startsWith('./ground') && !entry.endsWith('/cases') && r.files.some(f => /[/\\]ground(?:-[\w-]+)?-cases\.js$/.test(f))) failures.push(`${entry} statically imports case data`)
+  }
   // The structure figures and cases are a third build (vite.lib.ground-structure.config.ts); only they load it.
   const STRUCTURE_BUILD = /(^|[/\\])(ground-structure(-cases)?\.js$|ground-structure-chunks[/\\])/
   for (const [key, r] of Object.entries(report)) {
     if (!key.startsWith('./ground/structure') && r.files.some((f) => STRUCTURE_BUILD.test(f))) failures.push(`${key} statically imports the ground/structure build`)
   }
-  if (report['./ground/structure']?.files.some((f) => /ground-structure-cases\.js$/.test(f))) failures.push('./ground/structure statically imports its cases')
   const playground = report['./causal/playground']
   const caseChunks = playground?.files.filter((f) => /[/\\]cases[/\\]/.test(f)) ?? []
   if (caseChunks.length > 0) failures.push(`./causal/playground statically imports case data: ${caseChunks.join(', ')}`)

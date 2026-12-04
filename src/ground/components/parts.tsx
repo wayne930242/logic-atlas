@@ -1,6 +1,3 @@
-import type { ReactNode } from 'react'
-import type { Locale } from '../../engine/types.ts'
-import { LocaleScope } from '../../components/i18n/messages.ts'
 import { Segmented } from '../../components/shared/parts.tsx'
 import { Tex } from '../../components/text/Tex.tsx'
 import type { GroundProblem } from '../engine/errors.ts'
@@ -22,32 +19,7 @@ export type GroundDocInput = GroundCaseInput | string
 /** Which presets a figure shows: all of the case's, none, the case's by id in this order, or presets given inline. */
 export type GroundPresetsProp = boolean | readonly string[] | readonly GroundPresetInput[]
 
-export interface GroundCommonProps {
-  /** Interface language; default the surrounding `LocaleProvider`'s, else zh-TW. */
-  readonly locale?: Locale
-  /** A caption under the figure. */
-  readonly caption?: ReactNode
-}
-
-export function GroundRoot({ locale, name, caption, children }: { readonly locale?: Locale; readonly name: string; readonly caption?: ReactNode; readonly children: ReactNode }) {
-  return (
-    <LocaleScope locale={locale}>
-      <RootBox name={name} caption={caption}>
-        {children}
-      </RootBox>
-    </LocaleScope>
-  )
-}
-
-function RootBox({ name, caption, children }: { readonly name: string; readonly caption?: ReactNode; readonly children: ReactNode }) {
-  const t = useGroundMessages()
-  return (
-    <figure className={`ca-root not-prose ca-panel ca-ground ca-ground-${name}`} lang={t.locale}>
-      {children}
-      {caption !== undefined && <figcaption className="ca-ground-caption ca-muted">{caption}</figcaption>}
-    </figure>
-  )
-}
+export { GroundRoot, type GroundCommonProps } from './root.tsx'
 
 /** A case that could not be drawn: every problem with its code (the first as `data-code`). */
 export function GroundProblems({ problems }: { readonly problems: readonly GroundProblem[] }) {

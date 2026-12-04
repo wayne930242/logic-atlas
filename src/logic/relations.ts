@@ -10,6 +10,36 @@ export interface FiniteRelation {
   readonly pairs: readonly (readonly [string, string])[]
 }
 
+/** A typed relation between two finite concepts. The concepts can overlap. */
+export interface Correspondence {
+  readonly left: readonly string[]
+  readonly right: readonly string[]
+  readonly pairs: readonly (readonly [string, string])[]
+}
+
+export interface PartnerIssue {
+  readonly side: 'left' | 'right'
+  readonly element: string
+  readonly degree: number
+}
+
+/** Functional and injective mean at most one partner; a bijection needs exactly one on each side. */
+export function checkCorrespondence(r: Correspondence) {
+  const partners = (xs: readonly string[]) => new Map(xs.map(x => [x, new Set<string>()]))
+  const left = partners(r.left), right = partners(r.right)
+  if (left.size !== r.left.length || right.size !== r.right.length) throw new RangeError('duplicate concept member')
+  for (const [x,y] of r.pairs) {
+    if (!left.has(x) || !right.has(y)) throw new RangeError('pair outside the concepts')
+    left.get(x)!.add(y)
+    right.get(y)!.add(x)
+  }
+  const issues: PartnerIssue[] = []
+  for (const [side, members] of [['left',left],['right',right]] as const) {
+    for (const [element,p] of members) if (p.size !== 1) issues.push({ side, element, degree: p.size })
+  }
+  return { functional: !issues.some(i => i.side === 'left' && i.degree > 1), injective: !issues.some(i => i.side === 'right' && i.degree > 1), bijection: !issues.length, issues }
+}
+
 /** A property's verdict: `witness` lists the elements that break it, in the order the property names them. */
 export type RelationCheck = { readonly holds: true } | { readonly holds: false; readonly witness: readonly string[] }
 
