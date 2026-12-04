@@ -71,6 +71,14 @@
       "types": "./dist/types/ground/cases/index.d.ts",
       "import": "./dist/ground-cases.js"
     },
+    "./ground/pairing": {
+      "types": "./dist/types/ground/pairing/index.d.ts",
+      "import": "./dist/ground-pairing.js"
+    },
+    "./ground/pairing/cases": {
+      "types": "./dist/types/ground/pairing/cases/index.d.ts",
+      "import": "./dist/ground-pairing-cases.js"
+    },
     "./causal/engine": {
       "types": "./dist/types/engine/index.d.ts",
       "import": "./dist/engine.js"

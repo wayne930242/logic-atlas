@@ -16,13 +16,17 @@ export default defineConfig({
     emptyOutDir: false,
     sourcemap: true,
     lib: {
-      entry: { ground: 'src/ground/index.ts', 'ground-cases': 'src/ground/cases/index.ts' },
+      entry: {
+        ground: 'src/ground/index.ts', 'ground-cases': 'src/ground/cases/index.ts',
+        'ground-pairing': 'src/ground/pairing/index.ts', 'ground-pairing-cases': 'src/ground/pairing/cases/index.ts',
+      },
       formats: ['es'],
       cssFileName: 'ground',
     },
     rolldownOptions: {
       external: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/, /^zod(\/.*)?$/, /^katex(\/.*)?$/],
-      output: { chunkFileNames: 'ground-chunks/[name]-[hash].js' },
+      // Keep PURE annotations for host tree shaking while compacting the shipped ESM.
+      output: { minify: { codegen: { removeWhitespace: true } }, comments: { annotation: true }, chunkFileNames: 'ground-chunks/[name]-[hash].js' },
     },
   },
 })

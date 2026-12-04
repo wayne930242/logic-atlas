@@ -45,6 +45,14 @@ checks.push(
   ['logic-atlas/ground', 'GroundChecker', { doc: gc('black-spheres-2mi'), initialPreset: 'irr-conditional' }, 'data-rule="claim:weak-distinct"'],
 )
 
+const { matchingCases, correspondenceCases, particleCase } = await import('logic-atlas/ground/pairing/cases')
+const pairing = 'logic-atlas/ground/pairing'
+checks.push(
+  [pairing, 'IdentityHypotheses', { doc: matchingCases[0] }, 'data-maximal="true"'],
+  [pairing, 'CorrespondenceView', { doc: correspondenceCases[1], locale: 'en' }, 'h has no partner'],
+  [pairing, 'ParticleArrangements', { doc: particleCase }, 'data-rule="BE" data-count="3"'],
+)
+
 const failures = []
 for (const [entry, name, props, expected] of checks) {
   const mod = await import(entry)

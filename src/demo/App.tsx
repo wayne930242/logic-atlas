@@ -4,12 +4,15 @@ import { CasePage, CausalPlayground, CiteBlock, LANGUAGE_NAMES, LocaleProvider, 
 import { caseIds, getCase } from '../data/index.ts'
 import { Explorer } from './explorer/Explorer.tsx'
 import { Interactions } from './Interactions.tsx'
+import { FiniteGroundDemo } from './FiniteGroundDemo.tsx'
+import { finitePage } from './finite-pages.ts'
 import { GroundDemo } from './GroundDemo.tsx'
 import { ModalDemo } from './ModalDemo.tsx'
 
 interface Route {
   readonly page: 'index' | 'explorer' | 'playground' | 'case' | 'lesson' | 'editor' | 'interactions' | 'modal' | 'ground'
   readonly id: string
+  readonly groundFigure?: ReturnType<typeof finitePage>
   readonly step: number
   /** `lang=en` in the route (`#/case/x?lang=en`) or in the page's query string; default zh-TW. */
   readonly locale: Locale
@@ -30,7 +33,7 @@ function parse(hash: string, search: string): Route {
   }
   if (parts[0] === 'interactions') return { page: 'interactions', id: parts[1] ?? 'all', step, locale }
   if (parts[0] === 'modal') return { page: 'modal', id: 'rock-throwing', step, locale }
-  if (parts[0] === 'ground') return { page: 'ground', id: 'rock-throwing', step, locale }
+  if (parts[0] === 'ground') return { page: 'ground', id: 'rock-throwing', groundFigure: finitePage(parts[1]), step, locale }
   const id = parts[1] !== undefined && caseIds.includes(parts[1]) ? parts[1] : 'rock-throwing'
   if (parts[0] === 'playground') return { page: 'playground', id, step, locale }
   if (parts[0] === 'case') return { page: 'case', id, step, locale }
@@ -78,8 +81,9 @@ function switchHref(route: Route, locale: Locale): string {
     else params.delete('lang')
     return `#${path}?${params.toString()}`
   }
+  if (route.page === 'ground') return href(route.groundFigure ? `/ground/${route.groundFigure}` : '/ground', locale)
   const path =
-    route.page === 'index' ? '/' : route.page === 'lesson' || route.page === 'editor' || route.page === 'modal' || route.page === 'ground' ? `/${route.page}` : `/${route.page}/${route.id}`
+    route.page === 'index' ? '/' : route.page === 'lesson' || route.page === 'editor' || route.page === 'modal' ? `/${route.page}` : `/${route.page}/${route.id}`
   return href(path, locale, route.page === 'case' && route.step > 1 ? `step=${route.step}` : '')
 }
 
@@ -312,7 +316,7 @@ export function App() {
           {route.page === 'lesson' && (locale === 'en' ? <LessonEn /> : <LessonZh />)}
           {route.page === 'interactions' && <Interactions key={`${route.id}-${locale}`} item={route.id} />}
           {route.page === 'modal' && <ModalDemo key={locale} locale={locale} />}
-          {route.page === 'ground' && <GroundDemo key={locale} locale={locale} />}
+          {route.page === 'ground' && (route.groundFigure ? <FiniteGroundDemo page={route.groundFigure} locale={locale} /> : <GroundDemo key={locale} locale={locale} />)}
           {route.page === 'editor' && (
             <ModelEditor
               key={`${route.id}-${locale}`}

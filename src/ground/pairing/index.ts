@@ -1,0 +1,8 @@
+export { IdentityHypotheses, type IdentityHypothesesProps } from '../components/IdentityHypotheses.tsx'
+export { CorrespondenceView, type CorrespondenceViewProps } from '../components/CorrespondenceView.tsx'
+export { ParticleArrangements, type ParticleArrangementsProps } from '../components/ParticleArrangements.tsx'
+export type { MatchingCase, CorrespondenceCase, FigureSource } from '../data/finite-figures.ts'
+export { classifications, type Classification, type MatchingGraph } from '../engine/classifications.ts'
+export { checkCorrespondence, type Correspondence, type PartnerIssue } from '../../logic/relations.ts'
+export { removeCorrespondents } from '../engine/correspondence.ts'
+export { particleOrbits, type ParticleRule } from '../engine/particle-orbits.ts'
