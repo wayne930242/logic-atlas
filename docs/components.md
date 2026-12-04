@@ -608,3 +608,84 @@ The same entry exports the engine, which needs no React: `parseRaw`, `resolveFor
 the document functions `parseGroundJson`, `compileCase`, `analyzePair`, `analyzeGround`, `checkPresets`.
 `oracle/ground.py`, an independent Python checker, checks discernibility and closure in the tests (see
 oracle/README.md). The design is docs/identity-grounding-figures.md.
+
+## Grounding structures and parthood models
+
+`logic-atlas/ground/structure` (unreleased) draws two published kinds of structure picture. It is a
+third build (`vite.lib.ground-structure.config.ts`), apart from `logic-atlas/ground`, so neither entry
+loads the other's code. Its cases are `logic-atlas/ground/structure/cases` (CC BY 4.0), which the
+figures never import. Load the causal stylesheet and its own:
+
+```mdx
+import { GroundStructureView, ParthoodView } from 'logic-atlas/ground/structure'
+import { getStructureCase } from 'logic-atlas/ground/structure/cases'
+import 'logic-atlas/causal/style.css'
+import 'logic-atlas/ground/structure/style.css'
+
+<GroundStructureView client:visible doc={getStructureCase('dixon-s2')} />
+<ParthoodView client:visible doc={getStructureCase('parthood-mutual')} />
+```
+
+Both figures take `doc` (a document value or its JSON text), `locale` and `caption`, render on the
+server with the answer in the markup, and show each problem with its code when they cannot draw a
+document. Pass a document of the other kind and the figure reports `wrong-kind`.
+`checkStructureExpectations(doc)` returns the expectations the engine does not meet (empty when all
+hold); a host can fail its build on it. `structureCaseIds` and `listStructureCases()` list the cases:
+`dixon-s1`, `dixon-s2`, `dixon-s3`, `bevan-h`, `bevan-j`, `parthood-spheres`, `parthood-bottle-burger`,
+`parthood-mutual`, `parthood-atoms`.
+
+### Documents
+
+`kind: "grounding-structure"`, a grounding structure: `id`, `title`, `sources`, and
+
+- `notation`: `lines` (Dixon, "Infinite Descent", in Raven 2020, Fig. 16.2) or `arrows` (Bevan,
+  "Metaphysical Foundationalism", *Philosophical Studies* 2025, §2.2, Figs 1–2).
+- `nodes` (`{ id, symbol?, label? }`; `a0` or `a_0` prints as a₀, `0_b` as 0 with the subscript b) and
+  `tails`, the ellipses that end an infinite sequence. A tail listed among its own grounds means "each
+  one is grounded by the next"; a ground between two tails stands for the same pattern. Neither is drawn.
+- `full` (`{ grounded, by: [...] }`: grounded by the nodes `by` jointly) and `partial`
+  (`{ grounded, by, proper? }`). Only grounds that follow from these by Full Cut and transitivity are
+  assumed, as Dixon's caption says. A node that partially grounds itself is an error (`ground-cycle`).
+- `columns` and `rows`: where a node is drawn, over the computed layout.
+- `priorities` (`{ id, label, style: dashed | dotted, ties: [[a, b], ...] }`): Bevan's priority orders,
+  each tie a pair the order ranks as equally fundamental. A tie between a ground and what it grounds
+  breaks his Direction principle and is an error (`priority-direction`).
+- `expect`: `fullFoundations`, `descent`, `fundamental`.
+
+`kind: "parthood-model"`, a finite model of parthood: `id`, `title`, `sources`, and
+
+- `individuals` (`{ id, symbol?, label? }`), `parts` (`[x, y]`: x is part of y), `reflexive` (default
+  `true`: everything is part of itself; `false` for the nihilist who denies all parthood) and
+  `continues` (individuals whose branching repeats, drawn with an ellipsis, Varzi's Fig. 6). Parthood is
+  read as transitive.
+- `columns`; `presets` (`{ id, label, pair, test?, expect: { verdict?, mutual?, overlap? } }`);
+  `expect` (`antisymmetric`, `atoms`).
+
+### Figures
+
+- `GroundStructureView` (`doc`, `priorities?`): the structure top-down, grounded nodes above their
+  grounds, the infinite part as a finite front section ending in an ellipsis. In Dixon's notation a
+  solid, dashed or dotted line runs down from a node to what fully, partially or properly partially
+  grounds it, and a solid line to a box means a joint full ground. In Bevan's notation an arrow runs up
+  from a ground to what it grounds, and each priority order is drawn as dashed or dotted ties with a
+  toggle button (`priorities` sets which show first; default all). A legend lists only the marks in
+  use. The answer: whether every non-fundamental node has a full ground made of fundamental nodes only,
+  found by Full Cut (Dixon's Full Foundations, Bevan's parafoundationalism; S₁, S₃, H and J yes, S₂ no),
+  the fundamental nodes, the nodes without such a ground, and the longest infinite descent. The drawer
+  lists the full grounds given and the fundamental ground Full Cut found for each node.
+- `ParthoodView` (`doc`, `pair?`, `presets?`, `initialPreset?`): the model as a Hasse diagram in Varzi's
+  notation (SEP "Mereology", Fig. 2 caption): dots, a line from a part up to the whole for each cover of
+  transitive parthood, a horizontal line for mutual parthood (Fig. 3, left), self-parthood and implied
+  lines left out. For the selected pair, the parthood proposal's verdict (Shumener, "Identity", in Raven
+  2020, pp. 15–17: [x = y] grounded in [Pxy], [Pyx]; [x ≠ y] in [¬Pxy] or [¬Pyx]): `explained`,
+  `no-ground` (nothing is part of itself), or `necessitation-conflict` (two individuals are part of
+  each other, so the proposal would count them as one). It also states whether P is antisymmetric,
+  with the mutual pair when not, and which individuals are atoms (no part but themselves). Clicking
+  two individuals picks a pair. The drawer lists each individual's parts and the lines drawn.
+
+### Engine
+
+`analyzeGrounding` (fundamental nodes, Full Cut foundations, descent), `groundingIssues`,
+`partialGroundRelation`; `analyzeParthood`, `parthoodPair`, `parthoodRelation`; the shared relation
+functions `checkRelation`, `checkAntisymmetry`, `transitiveClosure` and `transitiveReduction` (from
+`src/logic/relations.ts`); and `parseStructureJson`, `checkStructureDoc`, `checkStructureExpectations`.

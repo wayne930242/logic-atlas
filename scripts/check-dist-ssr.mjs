@@ -45,6 +45,13 @@ checks.push(
   ['logic-atlas/ground', 'GroundChecker', { doc: gc('black-spheres-2mi'), initialPreset: 'irr-conditional' }, 'data-rule="claim:weak-distinct"'],
 )
 
+// The structure figures take bundled cases from logic-atlas/ground/structure/cases.
+const { getStructureCase } = await import('logic-atlas/ground/structure/cases')
+checks.push(
+  ['logic-atlas/ground/structure', 'GroundStructureView', { doc: getStructureCase('dixon-s2') }, 'data-full-foundations="false"'],
+  ['logic-atlas/ground/structure', 'ParthoodView', { doc: getStructureCase('parthood-mutual') }, 'data-verdict="necessitation-conflict"'],
+)
+
 const failures = []
 for (const [entry, name, props, expected] of checks) {
   const mod = await import(entry)
