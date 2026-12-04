@@ -39,6 +39,8 @@ export const STRUCTURE_EN: StructureMessages = {
     listedHeading: 'Full grounds listed',
     cutHeading: 'Full grounds of fundamental nodes only, found by Full Cut',
     tail: '⋯',
+    /** Between a node and the none text when Full Cut finds no fundamental ground for it. */
+    noCut: ': ',
   },
   parthood: {
     figure: (n: number) => `Parthood model, ${n} individuals`,
@@ -63,7 +65,7 @@ export const STRUCTURE_EN: StructureMessages = {
     atoms: 'Atoms (no part but themselves): ',
     noAtoms: 'No atoms.',
     legend: 'Line: the lower individual is part of the upper (parthood is transitive; self-parthood is not drawn). Horizontal line: part of each other.',
-    continues: '⋯: the branching pattern repeats without end.',
+    continues: '⋯: it has more parts than are drawn.',
     partsHeading: 'Each individual’s parts',
     partsOf: (x: string, parts: string) => `${x}: ${parts}`,
     linesHeading: 'Lines drawn (transitive reduction)',

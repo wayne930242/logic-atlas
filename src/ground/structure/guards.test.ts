@@ -51,7 +51,6 @@ describe('logic-atlas/ground/structure', () => {
         "GroundStructureView",
         "LANGUAGE_NAMES",
         "LocaleProvider",
-        "MAX_CUT_SETS",
         "MAX_STRUCTURE_DOC_CHARS",
         "PARTHOOD_VERDICTS",
         "ParthoodView",

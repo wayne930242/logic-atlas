@@ -19,6 +19,18 @@ describe('GroundStructureView', () => {
     expect([...container.querySelectorAll('.ca-gs-legend li')].map((li) => li.getAttribute('data-kind'))).toEqual(['partial', 'proper', 'box'])
   })
 
+  it('writes each ground on the left of what it grounds, and an unfounded node without <', () => {
+    const { container } = render(<GroundStructureView doc={getStructureCase('dixon-s2')} locale="en" />)
+    fireEvent.click(screen.getByText('Calculation details'))
+    const listed = container.querySelector('li[data-grounded="a0"]')?.textContent ?? ''
+    expect(listed.startsWith('{')).toBe(true)
+    expect(listed.indexOf('}')).toBeLessThan(listed.indexOf('<'))
+    const cut = container.querySelector('[data-cut="a0"]')
+    expect(cut?.getAttribute('data-found')).toBe('false')
+    expect(cut?.textContent).not.toContain('<')
+    expect(cut?.textContent).toMatch(/: none$/)
+  })
+
   it('S1 holds: every a_n is fully grounded by b, found by Full Cut', () => {
     const { container } = render(<GroundStructureView doc={getStructureCase('dixon-s1')} />)
     expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-full-foundations')).toBe('true')
@@ -57,11 +69,11 @@ describe('ParthoodView', () => {
   it('picks a pair by clicking two individuals and leaves the preset', () => {
     const { container } = render(<ParthoodView doc={getStructureCase('parthood-bottle-burger')} />)
     expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-pair')).toBe('bottle,burger')
-    fireEvent.click(container.querySelector('[data-node="cap"]') as Element)
-    expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-pair')).toBe('burger,cap')
+    fireEvent.click(container.querySelector('[data-node="bottle"]') as Element)
+    expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-pair')).toBe('burger,bottle')
     expect(container.querySelector('[data-preset="distinct"]')?.getAttribute('aria-pressed')).toBe('false')
-    fireEvent.keyDown(container.querySelector('[data-node="bottle"]') as Element, { key: 'Enter' })
-    expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-pair')).toBe('cap,bottle')
+    fireEvent.keyDown(container.querySelector('[data-node="burger"]') as Element, { key: 'Enter' })
+    expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-pair')).toBe('bottle,burger')
     expect(container.querySelector('.ca-gs-headline')?.textContent).toContain('至少有一方')
   })
 

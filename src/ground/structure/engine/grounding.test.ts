@@ -91,6 +91,24 @@ describe('full foundations (Dixon, Fig. 16.2)', () => {
     expect(r.descent).toBeUndefined()
   })
 
+  it('founds a node whose joint ground has many alternatives per member (no search cap)', () => {
+    // t is fully grounded by m1..m7 jointly; each m_i by any one of f1..f4: 4^7 cut sets, one answer.
+    const ms = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']
+    const fs = ['f1', 'f2', 'f3', 'f4']
+    const spec: GroundingSpec = {
+      nodes: ['t', ...ms, ...fs],
+      tails: [],
+      full: [{ grounded: 't', by: ms }, ...ms.flatMap((m) => fs.map((f) => ({ grounded: m, by: [f] })))],
+      partial: [],
+    }
+    const r = analyzeGrounding(spec)
+    expect(r.fundamental).toEqual(fs)
+    expect(r.fullFoundations).toBe(true)
+    expect(r.unfounded).toEqual([])
+    expect(r.foundations.t).toEqual(['f1'])
+    expect(r.foundations.m7).toEqual(['f1'])
+  })
+
   it('counts a partial ground as grounding, and a node with only partial grounds as unfounded', () => {
     const r = analyzeGrounding({ nodes: ['x', 'f'], tails: [], full: [], partial: [{ grounded: 'x', by: 'f', proper: true }] })
     expect(r.fundamental).toEqual(['f'])

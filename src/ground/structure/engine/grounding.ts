@@ -38,9 +38,6 @@ export interface GroundingReport {
 
 export type GroundingIssue = { readonly code: 'ground-cycle'; readonly node: string } | { readonly code: 'priority-direction'; readonly order: string; readonly a: string; readonly b: string }
 
-/** Full Cut explores at most this many grounds per node. */
-export const MAX_CUT_SETS = 512
-
 function allNodes(spec: GroundingSpec): string[] {
   return [...spec.nodes, ...spec.tails]
 }
@@ -86,36 +83,40 @@ export function analyzeGrounding(spec: GroundingSpec): GroundingReport {
   const fullOf = new Map<string, (readonly string[])[]>()
   for (const g of spec.full) fullOf.set(g.grounded, [...(fullOf.get(g.grounded) ?? []), g.by])
   const sorted = (xs: Iterable<string>) => [...new Set(xs)].sort((a, b) => (rank.get(a) ?? 0) - (rank.get(b) ?? 0))
-  const foundations: Record<string, readonly string[]> = {}
-  const unfounded: string[] = []
-  for (const x of nodes) {
-    if (!grounded.has(x)) continue
-    const found = cutToFundamental(x, fullOf, isFundamental, sorted)
-    if (found === undefined) unfounded.push(x)
-    else foundations[x] = found
-  }
+  const foundations = foundedBy(nodes, fullOf, isFundamental, sorted)
+  const unfounded = nodes.filter((x) => grounded.has(x) && foundations[x] === undefined)
   const descent = longestDescent(spec, nodes, grounded)
   return { fundamental, foundations, unfounded, fullFoundations: unfounded.length === 0, ...(descent ? { descent } : {}) }
 }
 
-/** Breadth-first Full Cut from x's full grounds: replace a member by one of its full grounds until only fundamental nodes are left. */
-function cutToFundamental(x: string, fullOf: ReadonlyMap<string, readonly (readonly string[])[]>, isFundamental: ReadonlySet<string>, sorted: (xs: Iterable<string>) => string[]): readonly string[] | undefined {
-  const queue = (fullOf.get(x) ?? []).map((g) => sorted(g))
-  const seen = new Set(queue.map((g) => g.join('\u0000')))
-  for (let k = 0; k < queue.length && k < MAX_CUT_SETS; k++) {
-    const set = queue[k] as string[]
-    if (set.every((m) => isFundamental.has(m))) return set
-    for (const m of set) {
-      for (const h of fullOf.get(m) ?? []) {
-        const next = sorted([...set.filter((n) => n !== m), ...h])
-        const key = next.join('\u0000')
-        if (seen.has(key)) continue
-        seen.add(key)
-        queue.push(next)
+/**
+ * Full Cut as a least fixpoint: a grounded node is founded once one of its full grounds has only
+ * fundamental or founded members, and its foundation is the union of those members' foundations (a
+ * fundamental member stands for itself). Rounds run over the nodes in order and a node keeps the first
+ * foundation it gets, so the shallowest cut wins and ties go to the earlier full ground.
+ */
+function foundedBy(nodes: readonly string[], fullOf: ReadonlyMap<string, readonly (readonly string[])[]>, isFundamental: ReadonlySet<string>, sorted: (xs: Iterable<string>) => string[]): Record<string, readonly string[]> {
+  const found: Record<string, readonly string[]> = {}
+  const base = (m: string): readonly string[] | undefined => (isFundamental.has(m) ? [m] : found[m])
+  for (let changed = true; changed; ) {
+    changed = false
+    const round: Record<string, readonly string[]> = {}
+    for (const x of nodes) {
+      if (isFundamental.has(x) || found[x] !== undefined) continue
+      for (const g of fullOf.get(x) ?? []) {
+        const parts = g.map(base)
+        if (parts.every((p) => p !== undefined)) {
+          round[x] = sorted(parts.flat() as string[])
+          break
+        }
       }
     }
+    for (const [x, f] of Object.entries(round)) {
+      found[x] = f
+      changed = true
+    }
   }
-  return undefined
+  return found
 }
 
 /** The longest path grounded → ground that ends in a grounded tail; ties go to the earlier node. */

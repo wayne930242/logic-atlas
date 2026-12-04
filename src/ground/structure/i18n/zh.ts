@@ -53,6 +53,8 @@ export const STRUCTURE_ZH = {
     listedHeading: '列出的完整立基',
     cutHeading: '經完整切割找到、只含基礎節點的完整立基',
     tail: '⋯',
+    /** Between a node and the none text when Full Cut finds no fundamental ground for it. */
+    noCut: '：',
   },
   parthood: {
     figure: (n: number) => `部分關係模型，${n} 個個體`,
@@ -77,7 +79,7 @@ export const STRUCTURE_ZH = {
     atoms: '原子（除自身外沒有部分）：',
     noAtoms: '沒有原子。',
     legend: '直線：下方個體是上方個體的部分（部分關係遞移，自身部分不畫）；橫線：互為部分。',
-    continues: '⋯：這個分支的分解模式無窮重複。',
+    continues: '⋯：它還有沒畫出來的部分。',
     partsHeading: '每個個體的部分',
     partsOf: (x: string, parts: string) => `${x}：${parts}`,
     linesHeading: '圖上的線（遞移化簡）',

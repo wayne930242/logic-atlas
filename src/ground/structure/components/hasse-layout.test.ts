@@ -13,7 +13,6 @@ function laid(id: string) {
 }
 
 const y = (l: ReturnType<typeof laid>, id: string) => l.nodes.find((n) => n.id === id)?.y
-const x = (l: ReturnType<typeof laid>, id: string) => l.nodes.find((n) => n.id === id)?.x
 
 describe('Hasse diagrams of the parthood models', () => {
   it('mutual parthood is one horizontal line (Varzi, Fig. 3 left)', () => {
@@ -22,11 +21,12 @@ describe('Hasse diagrams of the parthood models', () => {
     expect(y(l, 'x')).toBe(y(l, 'y'))
   })
 
-  it('wholes sit above their parts, centred over them; no line between bottle and burger', () => {
+  it('bottle and burger: no line between them, each with an ellipsis for its undrawn parts', () => {
+    // Shumener (2020, p. 16) says only that both have proper parts; none is named, so none is drawn.
     const l = laid('parthood-bottle-burger')
-    expect(l.lines.map((e) => `${e.lower}<${e.upper}`)).toEqual(['cap<bottle', 'body<bottle', 'bun<burger', 'patty<burger'])
-    expect(y(l, 'bottle')).toBeLessThan(y(l, 'cap') as number)
-    expect(x(l, 'bottle')).toBe(((x(l, 'cap') as number) + (x(l, 'body') as number)) / 2)
+    expect(l.lines).toEqual([])
+    expect(y(l, 'bottle')).toBe(y(l, 'burger'))
+    expect(l.ellipses.map((e) => e.id)).toEqual(['bottle', 'burger'])
   })
 
   it('atoms branch off a descending staircase that ends in an ellipsis (Varzi, Fig. 6)', () => {

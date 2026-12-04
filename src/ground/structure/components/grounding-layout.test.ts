@@ -14,9 +14,9 @@ const kinds = (l: ReturnType<typeof laid>) => l.links.map((e) => `${e.from}-${e.
 const row = (l: ReturnType<typeof laid>, id: string) => l.nodes.find((n) => n.id === id)?.row
 
 describe('Dixon’s Fig. 16.2 laid out', () => {
-  it('S1: solid lines from each a_n down to a_{n+1} and to b; no boxes', () => {
+  it('S1: solid lines from each a_n down to a_{n+1} and to b; no boxes, no line from b to the ellipsis', () => {
     const l = laid('dixon-s1')
-    expect(kinds(l)).toEqual(['a0-a1:full', 'a1-a2:full', 'a2-a3:full', 'a3-at:full', 'a0-b:full', 'a1-b:full', 'a2-b:full', 'a3-b:full', 'at-b:full'])
+    expect(kinds(l)).toEqual(['a0-a1:full', 'a1-a2:full', 'a2-a3:full', 'a3-at:full', 'a0-b:full', 'a1-b:full', 'a2-b:full', 'a3-b:full'])
     expect(l.boxes).toEqual([])
     expect(row(l, 'a0')).toBe(0)
     expect(row(l, 'at')).toBe(4)
@@ -30,6 +30,19 @@ describe('Dixon’s Fig. 16.2 laid out', () => {
     expect(kinds(l)).toEqual(['a0-a1:partial', 'a1-a2:partial', 'a2-a3:partial', 'a3-at:partial', 'a0-b:proper', 'a1-b:proper'])
     // Each box is linked from the node it grounds, by a solid line ending at the box.
     expect(l.boxes.every((b) => b.link.startsWith('M'))).toBe(true)
+  })
+
+  it('S2: the names of box members sit beyond the box corners', () => {
+    const l = laid('dixon-s2')
+    const corners = l.boxes.flatMap((b) => [...b.path.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => ({ x: Number(m[1]), y: Number(m[2]) })))
+    for (const id of ['b', 'a1']) {
+      const n = l.nodes.find((m) => m.id === id) as (typeof l.nodes)[number]
+      // The name's near edge, on its baseline 7 above the dot: no corner of a box around n is closer to the dot.
+      const near = { x: n.x + (n.labelLeft ? -n.labelGap : n.labelGap), y: n.y - 7 }
+      const own = corners.filter((c) => Math.hypot(c.x - n.x, c.y - n.y) < 20)
+      expect(own.length).toBeGreaterThan(0)
+      for (const c of own) expect(Math.hypot(c.x - n.x, c.y - n.y)).toBeLessThan(Math.hypot(near.x - n.x, near.y - n.y))
+    }
   })
 
   it('S3: a tree of solid lines; each b_n one row below a_n, beside a_{n+1}', () => {

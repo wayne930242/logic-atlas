@@ -21,6 +21,8 @@ export interface PlacedNode {
   readonly symbol: ReturnType<typeof nodeSymbol>
   /** In Dixon's notation the name sits left of a dot whose lines run up to the right (his b, b₀, b₁). */
   readonly labelLeft: boolean
+  /** In Dixon's notation, how far the name's near edge sits from the dot: past the box ends for a box member. */
+  readonly labelGap: number
 }
 
 export interface PlacedLink {
@@ -71,6 +73,9 @@ export interface GroundingLayout {
 export const DOT_R = 3.5
 const FONT = 15
 const BOX = 9
+const LABEL_GAP = 7
+/** Clears a box's corners (at most BOX·√2 from a member) with a little room. */
+const BOXED_LABEL_GAP = Math.ceil(BOX * Math.SQRT2) + 5
 const SPACING = { lines: { col: 56, row: 44 }, arrows: { col: 72, row: 54 } } as const
 
 type Point = { readonly x: number; readonly y: number }
@@ -101,6 +106,7 @@ export function groundingLayout(doc: GroundingStructureDoc): GroundingLayout {
     tail: tails.has(id),
     symbol: symbolOf.get(id) ?? nodeSymbol(''),
     labelLeft: false,
+    labelGap: LABEL_GAP,
   }))
   const arrows = doc.notation === 'arrows'
   if (!arrows) {
@@ -108,6 +114,9 @@ export function groundingLayout(doc: GroundingStructureDoc): GroundingLayout {
       const ups = links.filter(([, lower]) => lower === n.id).map(([upper]) => nodes.find((m) => m.id === upper)?.x ?? n.x)
       if (ups.length > 0 && ups.reduce((a, b) => a + b, 0) / ups.length > n.x + 1) (n as { labelLeft: boolean }).labelLeft = true
     }
+    // A box around a joint ground runs past its members; their names move out beyond its corners (Dixon's b in S₂).
+    const boxed = new Set(doc.full.filter((g) => g.by.length > 1 && !g.by.includes(g.grounded)).flatMap((g) => g.by))
+    for (const n of nodes) if (boxed.has(n.id)) (n as { labelGap: number }).labelGap = BOXED_LABEL_GAP
   }
   const at = new Map(nodes.map((n) => [n.id, n]))
   // How far a line stops short of a node: a dot in Dixon's notation, a name in Bevan's, an ellipsis for a tail.
@@ -126,6 +135,8 @@ export function groundingLayout(doc: GroundingStructureDoc): GroundingLayout {
       const lower = by[0] as string
       // Between two tails the ground stands for the pattern (each a_n by its b_n): no line, like a tail's self-reference.
       if (tails.has(g.grounded) && tails.has(lower)) return
+      // Dixon draws no line from a ground to the ellipsis of a sequence it grounds (b in S₁); Bevan's arrows do reach it.
+      if (!arrows && tails.has(g.grounded)) return
       const [top, bottom] = segment(g.grounded, lower)
       if (arrows) out.push({ key: `full${k}`, kind: 'arrow', from: g.grounded, to: lower, path: line(bottom, top), head: arrowHead(top, top.x - bottom.x, top.y - bottom.y) })
       else out.push({ key: `full${k}`, kind: 'full', from: g.grounded, to: lower, path: line(top, bottom) })
@@ -157,7 +168,7 @@ export function groundingLayout(doc: GroundingStructureDoc): GroundingLayout {
   const labelBox = (n: PlacedNode) => {
     const w = textWidth(n.symbol.text, FONT)
     if (arrows) return [n.x - w / 2, n.x + w / 2, n.y - 12, n.y + 8]
-    return n.labelLeft ? [n.x - 8 - w, n.x + DOT_R, n.y - 22, n.y + DOT_R] : [n.x - DOT_R, n.x + 8 + w, n.y - 22, n.y + DOT_R]
+    return n.labelLeft ? [n.x - n.labelGap - 1 - w, n.x + DOT_R, n.y - 22, n.y + DOT_R] : [n.x - DOT_R, n.x + n.labelGap + 1 + w, n.y - 22, n.y + DOT_R]
   }
   const boxes4 = nodes.filter((n) => !n.tail).map(labelBox)
   const xs = [...boxes4.flatMap((b) => [b[0] as number, b[1] as number]), ...placedTails.flatMap((t) => t.dots.map((d) => d.x))]

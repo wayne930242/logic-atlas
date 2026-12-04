@@ -708,7 +708,8 @@ hold); a host can fail its build on it. `structureCaseIds` and `listStructureCas
 
 - `individuals` (`{ id, symbol?, label? }`), `parts` (`[x, y]`: x is part of y), `reflexive` (default
   `true`: everything is part of itself; `false` for the nihilist who denies all parthood) and
-  `continues` (individuals whose branching repeats, drawn with an ellipsis, Varzi's Fig. 6). Parthood is
+  `continues` (individuals with more parts than drawn, marked with an ellipsis as in Varzi's Fig. 6;
+  never counted as atoms: the bottle and the burger, whose parts Shumener does not name). Parthood is
   read as transitive.
 - `columns`; `presets` (`{ id, label, pair, test?, expect: { verdict?, mutual?, overlap? } }`);
   `expect` (`antisymmetric`, `atoms`).

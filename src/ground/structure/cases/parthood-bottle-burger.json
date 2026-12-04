@@ -4,17 +4,14 @@
   "title": { "zh-TW": "部分關係提議：可樂瓶與起司漢堡", "en": "The parthood proposal: the Coca-Cola bottle and the cheeseburger" },
   "sources": [
     { "cite": "shumener2020identity", "pages": "16" },
-    { "cite": "varzi2026mereology", "pages": "§3.1, Fig. 2 (notation)" }
+    { "cite": "varzi2026mereology", "pages": "§3.1, Fig. 2; §3.4, Fig. 6 (notation, ellipsis)" }
   ],
   "individuals": [
     { "id": "bottle", "label": { "zh-TW": "可樂瓶", "en": "bottle" } },
-    { "id": "burger", "label": { "zh-TW": "起司漢堡", "en": "cheeseburger" } },
-    { "id": "cap", "label": { "zh-TW": "瓶蓋", "en": "cap" } },
-    { "id": "body", "label": { "zh-TW": "瓶身", "en": "body" } },
-    { "id": "bun", "label": { "zh-TW": "麵包", "en": "bun" } },
-    { "id": "patty", "label": { "zh-TW": "肉排", "en": "patty" } }
+    { "id": "burger", "label": { "zh-TW": "起司漢堡", "en": "cheeseburger" } }
   ],
-  "parts": [["cap", "bottle"], ["body", "bottle"], ["bun", "burger"], ["patty", "burger"]],
+  "parts": [],
+  "continues": ["bottle", "burger"],
   "presets": [
     {
       "id": "distinct",
@@ -37,5 +34,5 @@
       "expect": { "verdict": "explained", "mutual": true }
     }
   ],
-  "expect": { "antisymmetric": true, "atoms": ["cap", "body", "bun", "patty"] }
+  "expect": { "antisymmetric": true, "atoms": [] }
 }

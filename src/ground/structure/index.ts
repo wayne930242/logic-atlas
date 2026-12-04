@@ -21,7 +21,7 @@ export type { GroundingStructureDoc, GroundingStructureInput, PairPreset, Partho
 export { groundingStructureSchema, parthoodModelSchema, structureCaseSchema } from './data/schema.ts'
 
 export type { GroundingIssue, GroundingReport, GroundingSpec } from './engine/grounding.ts'
-export { MAX_CUT_SETS, analyzeGrounding, groundingIssues, partialGroundRelation } from './engine/grounding.ts'
+export { analyzeGrounding, groundingIssues, partialGroundRelation } from './engine/grounding.ts'
 export type { PairParthood, ParthoodModel, ParthoodReport, ParthoodVerdict } from './engine/parthood.ts'
 export { PARTHOOD_VERDICTS, analyzeParthood, parthoodPair, parthoodRelation } from './engine/parthood.ts'
 export type { FiniteRelation, RelationCheck, RelationProperty, RelationReduction } from '../../logic/relations.ts'

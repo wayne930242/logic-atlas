@@ -161,7 +161,7 @@ function GroundingPicture({ doc, layout, report, shown }: { readonly doc: Ground
             data-descent={descent.has(n.id) ? 'true' : undefined}
           >
             {!arrows && <circle cx={n.x} cy={n.y} r={DOT_R} className="ca-gs-dot" />}
-            <text x={arrows ? n.x : n.labelLeft ? n.x - 7 : n.x + 7} y={arrows ? n.y + 5 : n.y - 7} textAnchor={arrows ? 'middle' : n.labelLeft ? 'end' : 'start'} className="ca-gs-name">
+            <text x={arrows ? n.x : n.labelLeft ? n.x - n.labelGap : n.x + n.labelGap} y={arrows ? n.y + 5 : n.y - 7} textAnchor={arrows ? 'middle' : n.labelLeft ? 'end' : 'start'} className="ca-gs-name">
               <SvgSymbol symbol={n.symbol} />
             </text>
           </g>
@@ -204,6 +204,8 @@ function GroundsList({ doc, report, symbol }: { readonly doc: GroundingStructure
       {'}'}
     </>
   )
+  // Ground goes left, as in Dixon's and Bevan's `Γ < x`.
+  const node = (x: string) => (doc.tails.includes(x) ? t.grounding.tail : <NodeMath symbol={symbol(x)} />)
   const grounded = [...new Set(doc.full.map((g) => g.grounded))]
   return (
     <div className="ca-gs-grounds">
@@ -211,14 +213,14 @@ function GroundsList({ doc, report, symbol }: { readonly doc: GroundingStructure
       <ul>
         {grounded.map((x) => (
           <li key={x} data-grounded={x}>
-            {doc.tails.includes(x) ? t.grounding.tail : <NodeMath symbol={symbol(x)} />}
-            {' < '}
             {doc.full
               .filter((g) => g.grounded === x)
               .map((g, k) => (
                 <span key={k}>
                   {k > 0 && '; '}
                   {set(g.by)}
+                  {' < '}
+                  {node(x)}
                 </span>
               ))}
           </li>
@@ -230,9 +232,19 @@ function GroundsList({ doc, report, symbol }: { readonly doc: GroundingStructure
           .sort((a, b) => [...doc.nodes.map((n) => n.id), ...doc.tails].indexOf(a) - [...doc.nodes.map((n) => n.id), ...doc.tails].indexOf(b))
           .map((x) => (
             <li key={x} data-cut={x} data-found={String(report.foundations[x] !== undefined)}>
-              {doc.tails.includes(x) ? t.grounding.tail : <NodeMath symbol={symbol(x)} />}
-              {' < '}
-              {report.foundations[x] ? set(report.foundations[x]) : t.none}
+              {report.foundations[x] ? (
+                <>
+                  {set(report.foundations[x])}
+                  {' < '}
+                  {node(x)}
+                </>
+              ) : (
+                <>
+                  {node(x)}
+                  {t.grounding.noCut}
+                  {t.none}
+                </>
+              )}
             </li>
           ))}
       </ul>
