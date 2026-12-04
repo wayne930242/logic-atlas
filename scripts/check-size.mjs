@@ -22,6 +22,9 @@ export const BUDGETS = {
   // Set from the first ground build plus about 10% (113.8 kB raw, 30.8 kB gzip; the four cases 16.9 kB, 3.7 kB).
   './ground': { raw: 125_000, gzip: 34_000 },
   './ground/cases': { raw: 18_600, gzip: 4_100 },
+  // Set from the first ground/structure build plus about 10% (47.3 kB raw, 14.5 kB gzip; the nine cases 13.1 kB, 3.0 kB).
+  './ground/structure': { raw: 52_000, gzip: 16_000 },
+  './ground/structure/cases': { raw: 14_500, gzip: 3_300 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -105,6 +108,12 @@ function main() {
     if (!key.startsWith('./ground') && r.files.some((f) => GROUND_BUILD.test(f))) failures.push(`${key} statically imports the ground build`)
   }
   if (report['./ground']?.files.some((f) => /ground-cases\.js$/.test(f))) failures.push('./ground statically imports the ground cases')
+  // The structure figures and cases are a third build (vite.lib.ground-structure.config.ts); only they load it.
+  const STRUCTURE_BUILD = /(^|[/\\])(ground-structure(-cases)?\.js$|ground-structure-chunks[/\\])/
+  for (const [key, r] of Object.entries(report)) {
+    if (!key.startsWith('./ground/structure') && r.files.some((f) => STRUCTURE_BUILD.test(f))) failures.push(`${key} statically imports the ground/structure build`)
+  }
+  if (report['./ground/structure']?.files.some((f) => /ground-structure-cases\.js$/.test(f))) failures.push('./ground/structure statically imports its cases')
   const playground = report['./causal/playground']
   const caseChunks = playground?.files.filter((f) => /[/\\]cases[/\\]/.test(f)) ?? []
   if (caseChunks.length > 0) failures.push(`./causal/playground statically imports case data: ${caseChunks.join(', ')}`)

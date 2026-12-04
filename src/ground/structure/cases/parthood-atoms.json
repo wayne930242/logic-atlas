@@ -1,0 +1,50 @@
+{
+  "kind": "parthood-model",
+  "id": "parthood-atoms",
+  "title": { "zh-TW": "無窮下降的原子模型", "en": "An infinitely descending atomistic model" },
+  "sources": [{ "cite": "varzi2026mereology", "pages": "§3.4, Fig. 6" }, { "cite": "shumener2020identity", "pages": "16–17" }],
+  "individuals": [
+    { "id": "x", "symbol": "x" },
+    { "id": "y", "symbol": "y" },
+    { "id": "z", "symbol": "z" },
+    { "id": "a", "symbol": "a" },
+    { "id": "b", "symbol": "b" },
+    { "id": "c", "symbol": "c" }
+  ],
+  "parts": [["y", "x"], ["a", "x"], ["z", "y"], ["b", "y"], ["c", "z"]],
+  "continues": ["z"],
+  "columns": { "x": 1, "a": 0, "y": 2, "b": 1, "z": 3, "c": 2 },
+  "presets": [
+    {
+      "id": "atoms",
+      "label": { "zh-TW": "兩個原子", "en": "Two atoms" },
+      "pair": ["a", "b"],
+      "test": {
+        "zh-TW": "原子沒有真部分，部分關係還能說明兩個原子相異嗎？",
+        "en": "Atoms have no proper parts: can parthood still account for two atoms being distinct?"
+      },
+      "expect": { "verdict": "explained", "mutual": false, "overlap": false }
+    },
+    {
+      "id": "atom-self",
+      "label": { "zh-TW": "原子與自身", "en": "An atom and itself" },
+      "pair": ["a", "a"],
+      "test": {
+        "zh-TW": "原子唯一的部分是它自己，這能說明它與自身同一嗎？",
+        "en": "An atom's only part is itself: does that account for its self-identity?"
+      },
+      "expect": { "verdict": "explained", "mutual": true }
+    },
+    {
+      "id": "whole-part",
+      "label": { "zh-TW": "整體與部分", "en": "Whole and part" },
+      "pair": ["x", "y"],
+      "test": {
+        "zh-TW": "y 是 x 的真部分，部分關係能說明兩者相異嗎？",
+        "en": "y is a proper part of x: can parthood account for their being distinct?"
+      },
+      "expect": { "verdict": "explained", "mutual": false, "overlap": true }
+    }
+  ],
+  "expect": { "antisymmetric": true, "atoms": ["a", "b", "c"] }
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "grounding-structure",
+  "id": "bevan-h",
+  "title": { "zh-TW": "Bevan 的立基結構 H", "en": "Bevan's grounding structure H" },
+  "sources": [{ "cite": "bevan2025metaphysical", "pages": "§2.2, Fig. 1" }],
+  "notation": "arrows",
+  "nodes": [
+    { "id": "n0a", "symbol": "0_a" },
+    { "id": "n0b", "symbol": "0_b" },
+    { "id": "n1a", "symbol": "1_a" },
+    { "id": "n1b", "symbol": "1_b" },
+    { "id": "n2a", "symbol": "2_a" },
+    { "id": "n2b", "symbol": "2_b" },
+    { "id": "c", "symbol": "c" }
+  ],
+  "tails": ["ta", "tb"],
+  "full": [
+    { "grounded": "n0a", "by": ["n1a"] },
+    { "grounded": "n1a", "by": ["n2a"] },
+    { "grounded": "n2a", "by": ["ta"] },
+    { "grounded": "ta", "by": ["ta"] },
+    { "grounded": "ta", "by": ["c"] },
+    { "grounded": "n0b", "by": ["n1b"] },
+    { "grounded": "n1b", "by": ["n2b"] },
+    { "grounded": "n2b", "by": ["tb"] },
+    { "grounded": "tb", "by": ["tb"] },
+    { "grounded": "tb", "by": ["c"] }
+  ],
+  "columns": { "n0a": 0, "n1a": 0, "n2a": 0, "ta": 0, "n0b": 2, "n1b": 2, "n2b": 2, "tb": 2, "c": 1 },
+  "priorities": [
+    {
+      "id": "R1",
+      "label": { "zh-TW": "R₁：nₐ 與 n_b 一樣基礎", "en": "R₁: nₐ and n_b equally fundamental" },
+      "style": "dashed",
+      "ties": [["n0a", "n0b"], ["n1a", "n1b"], ["n2a", "n2b"]]
+    },
+    {
+      "id": "R2",
+      "label": { "zh-TW": "R₂：nₐ 與 (n+1)_b 一樣基礎", "en": "R₂: nₐ and (n+1)_b equally fundamental" },
+      "style": "dotted",
+      "ties": [["n0a", "n1b"], ["n1a", "n2b"], ["n2a", "tb"]]
+    }
+  ],
+  "expect": { "fullFoundations": true, "descent": true, "fundamental": ["c"] }
+}

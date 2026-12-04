@@ -11,6 +11,7 @@ Interactive structural causal models and a dataset of philosophical causation an
 - A bundled case dataset with stories, models, verdicts, and sources.
 - Modal-logic figures (Kripke models, frame conditions, spheres) for a modal-logic lesson series.
 - Identity and grounding figures (discernibility on finite structures, grounding derivations) and their cases.
+- Pictures of grounding structures (Dixon, Bevan) and parthood models as Hasse diagrams (Varzi), with their cases.
 - A Traditional Chinese (`zh-TW`) and English (`en`) interface and bilingual case text.
 
 ## Install
@@ -50,9 +51,12 @@ There is no root export: choose `logic-atlas/causal`, `logic-atlas/modal` or `lo
 | `logic-atlas/modal` | Modal-logic figures: `IntensionTable`, `KripkeView`, `FrameConditions`, `StrictImplication`, `TcsCheck`, `SphereView`, `SurgeryVsSimilarity`; `parseModalJson`; the modal engine (see [Modal logic figures](docs/components.md#modal-logic-figures)) |
 | `logic-atlas/ground` | Identity and grounding figures: `StructureView`, `DiscernibilityPanel`, `ProposalTable`, `GroundChecker`; `parseGroundJson`, `checkPresets`; the ground engine (see [Identity and grounding figures](docs/components.md#identity-and-grounding-figures)) |
 | `logic-atlas/ground/cases` | The bundled ground cases: `getGroundCase`, `groundCaseIds`, `listGroundCases` |
+| `logic-atlas/ground/structure` | Grounding-structure pictures and parthood Hasse diagrams: `GroundStructureView`, `ParthoodView`; `parseStructureJson`, `checkStructureExpectations`; their engine (see [Grounding structures and parthood models](docs/components.md#grounding-structures-and-parthood-models)) |
+| `logic-atlas/ground/structure/cases` | The bundled structure cases: `getStructureCase`, `structureCaseIds`, `listStructureCases` |
 | `logic-atlas/causal/style.css` | Styles for the components; import it once |
 | `logic-atlas/modal/style.css` | Styles for the modal figures, loaded with `style.css` |
 | `logic-atlas/ground/style.css` | Styles for the ground figures, loaded with `style.css` |
+| `logic-atlas/ground/structure/style.css` | Styles for the structure figures, loaded with `style.css` |
 
 ## Documentation
 

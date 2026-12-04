@@ -5,7 +5,7 @@ import { GROUND_EN } from './i18n/en.ts'
 import { GROUND_ZH } from './i18n/zh.ts'
 
 /** Interface text lives in i18n/ (zh.ts, en.ts). Any other ground source with a CJK character outside a comment is a forgotten string. */
-const sources: Record<string, string> = import.meta.glob(['./**/*.ts', './**/*.tsx', '!./**/*.test.ts', '!./**/*.test.tsx', '!./i18n/*.ts'], {
+const sources: Record<string, string> = import.meta.glob(['./**/*.ts', './**/*.tsx', '!./**/*.test.ts', '!./**/*.test.tsx', '!./**/i18n/*.ts'], {
   query: '?raw',
   import: 'default',
   eager: true,

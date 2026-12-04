@@ -1,0 +1,29 @@
+{
+  "kind": "grounding-structure",
+  "id": "dixon-s1",
+  "title": { "zh-TW": "Dixon 的立基結構 S₁", "en": "Dixon's grounding structure S₁" },
+  "sources": [{ "cite": "dixon2020infinite", "pages": "Fig. 16.2" }],
+  "notation": "lines",
+  "nodes": [
+    { "id": "a0", "symbol": "a0" },
+    { "id": "a1", "symbol": "a1" },
+    { "id": "a2", "symbol": "a2" },
+    { "id": "a3", "symbol": "a3" },
+    { "id": "b", "symbol": "b" }
+  ],
+  "tails": ["at"],
+  "full": [
+    { "grounded": "a0", "by": ["a1"] },
+    { "grounded": "a1", "by": ["a2"] },
+    { "grounded": "a2", "by": ["a3"] },
+    { "grounded": "a3", "by": ["at"] },
+    { "grounded": "at", "by": ["at"] },
+    { "grounded": "a0", "by": ["b"] },
+    { "grounded": "a1", "by": ["b"] },
+    { "grounded": "a2", "by": ["b"] },
+    { "grounded": "a3", "by": ["b"] },
+    { "grounded": "at", "by": ["b"] }
+  ],
+  "columns": { "a0": 2, "a1": 2.8, "a2": 3.3, "a3": 3.8, "at": 4.3, "b": 0 },
+  "expect": { "fullFoundations": true, "descent": true, "fundamental": ["b"] }
+}

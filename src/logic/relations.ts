@@ -60,3 +60,81 @@ export function checkRelation(r: FiniteRelation, property: RelationProperty): Re
       return HOLDS
   }
 }
+
+// Antisymmetry, transitive closure and reduction: the Hasse diagram of a parthood model (Varzi, SEP
+// "Mereology", Figs 2–3). Kept apart from `checkRelation` so the entries that only check frame
+// conditions do not carry them.
+
+/** Whether `r` is antisymmetric; a failure names the first (x, y) in the element order with x ≠ y, x R y and y R x. */
+export function checkAntisymmetry(r: FiniteRelation): RelationCheck {
+  const has = relates(r)
+  for (const x of r.elements) for (const y of r.elements) if (x !== y && has(x, y) && has(y, x)) return fails(x, y)
+  return HOLDS
+}
+
+/** The transitive closure of `r` (Warshall): its pairs row by row in the element order. */
+export function transitiveClosure(r: FiniteRelation): FiniteRelation {
+  const reach = reachability(r)
+  const xs = r.elements
+  return { elements: xs, pairs: xs.flatMap((x, i) => xs.flatMap((y, j) => (reach[i]?.[j] ? [[x, y] as const] : []))) }
+}
+
+/** The lines of a Hasse diagram of `r`, read through its reflexive and transitive closure R*. */
+export interface RelationReduction {
+  /**
+   * Pairs (a, b) with a below b: a R* b, not b R* a, and nothing strictly between them. Elements that
+   * are R*-related both ways count as one point; a cover of such a class links the members the
+   * input relates directly (else its first members).
+   */
+  readonly covers: readonly (readonly [string, string])[]
+  /** Distinct elements related both ways (the failures of antisymmetry): each class as a path of consecutive members. */
+  readonly mutual: readonly (readonly [string, string])[]
+}
+
+/** The transitive reduction of `r`'s reflexive and transitive closure: what a Hasse diagram draws. */
+export function transitiveReduction(r: FiniteRelation): RelationReduction {
+  const xs = r.elements
+  const reach = reachability(r)
+  const at = (i: number, j: number) => i === j || (reach[i]?.[j] ?? false)
+  // Classes of mutually related elements, in the order of their first member.
+  const classOf = xs.map(() => -1)
+  const classes: number[][] = []
+  xs.forEach((_, i) => {
+    if ((classOf[i] as number) >= 0) return
+    const members = xs.map((_, j) => j).filter((j) => at(i, j) && at(j, i))
+    for (const j of members) classOf[j] = classes.length
+    classes.push(members)
+  })
+  const rep = (c: number) => (classes[c] as number[])[0] as number
+  const below = (c: number, d: number) => c !== d && at(rep(c), rep(d))
+  const covers: (readonly [string, string])[] = []
+  classes.forEach((_, c) => {
+    classes.forEach((upper, d) => {
+      if (!below(c, d) || classes.some((_, e) => below(c, e) && below(e, d))) return
+      const lower = classes[c] as number[]
+      const direct = r.pairs.find(([a, b]) => lower.includes(xs.indexOf(a)) && upper.includes(xs.indexOf(b)))
+      covers.push(direct ?? [xs[rep(c)] as string, xs[rep(d)] as string])
+    })
+  })
+  const mutual = classes.flatMap((members) => members.slice(1).map((j, k) => [xs[members[k] as number] as string, xs[j] as string] as const))
+  return { covers, mutual }
+}
+
+/** reach[i][j]: element j is reached from element i by one or more steps of `r`. */
+function reachability(r: FiniteRelation): boolean[][] {
+  const xs = r.elements
+  const index = new Map(xs.map((x, i) => [x, i]))
+  const reach = xs.map(() => xs.map(() => false))
+  for (const [a, b] of r.pairs) {
+    const i = index.get(a)
+    const j = index.get(b)
+    if (i !== undefined && j !== undefined) (reach[i] as boolean[])[j] = true
+  }
+  for (let k = 0; k < xs.length; k++) {
+    for (let i = 0; i < xs.length; i++) {
+      if (!reach[i]?.[k]) continue
+      for (let j = 0; j < xs.length; j++) if (reach[k]?.[j]) (reach[i] as boolean[])[j] = true
+    }
+  }
+  return reach
+}
