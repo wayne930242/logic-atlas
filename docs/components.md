@@ -9,7 +9,7 @@
 
 ## Package
 
-`logic-atlas` (0.27.1) ships ESM with type declarations and CSS files (`./causal/style.css`,
+`logic-atlas` (0.28.0) ships ESM with type declarations and CSS files (`./causal/style.css`,
 `./modal/style.css` for the [modal logic figures](#modal-logic-figures), and, unreleased,
 `./ground/style.css` for the [identity and grounding figures](#identity-and-grounding-figures)):
 [see the package entries](../README.md#entries).

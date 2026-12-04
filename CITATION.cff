@@ -7,8 +7,8 @@ authors:
   - given-names: Wei
     family-names: Hung
     alias: 洪偉
-version: 0.27.1
-date-released: "2026-11-30"
+version: 0.28.0
+date-released: "2026-12-04"
 url: "https://github.com/wayne930242/logic-atlas"
 license:
   - MIT
