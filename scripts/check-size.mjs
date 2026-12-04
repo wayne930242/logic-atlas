@@ -20,20 +20,24 @@ export const BUDGETS = {
   './causal/playground': { raw: 420_000, gzip: 133_000 },
   // Set at 0.25.0 from the measured size plus about 10% (102.7 kB raw, 27.8 kB gzip, one file).
   './modal': { raw: 113_000, gzip: 30_600 },
-  // Set from the first ground build plus about 10% (113.8 kB raw, 30.8 kB gzip; the four cases 16.9 kB, 3.7 kB).
-  './ground': { raw: 125_000, gzip: 34_000 },
-  './ground/cases': { raw: 18_600, gzip: 4_100 },
-  // Set from the first ground/structure build plus about 10% (47.3 kB raw, 14.5 kB gzip; the nine cases 13.1 kB, 3.0 kB).
-  './ground/structure': { raw: 52_000, gzip: 16_000 },
-  './ground/structure/cases': { raw: 14_500, gzip: 3_300 },
-  // Finite matching, pairing and arrangement diagrams, plus ~10% above the measured closures.
-  './ground/pairing': { raw: 15_700, gzip: 6_500 },
-  './ground/pairing/cases': { raw: 1_650, gzip: 880 },
-  // Spacetime entry closures: 3901/1895 and 1398/824 raw/gzip, plus ~10%.
-  './ground/spacetime': { raw: 4_300, gzip: 2_100 },
-  './ground/spacetime/cases': { raw: 1_550, gzip: 910 },
-  // Section IV is fetched on demand, separately from the synchronous cases registry.
+  // The ground build (vite.lib.ground.config.ts) ships minified: ./ground, ./ground/cases, ./ground/pairing,
+  // ./ground/spacetime and their cases are measured minified. Set from the tree that joins the ground figures
+  // plus about 10%: ./ground 100.0 kB raw, 31.4 kB gzip (gzip capped at the first unminified
+  // budget, 34 000); the four cases 13.0 kB, 3.6 kB.
+  './ground': { raw: 110_000, gzip: 34_000 },
+  './ground/cases': { raw: 14_300, gzip: 4_000 },
+  // Finite matching, pairing and arrangement diagrams (minified): 18.6 kB raw, 7.6 kB gzip; cases 1.6 kB, 0.8 kB.
+  './ground/pairing': { raw: 20_500, gzip: 8_400 },
+  './ground/pairing/cases': { raw: 1_750, gzip: 900 },
+  // Light cones (minified): 4.4 kB raw, 2.0 kB gzip; cases 1.4 kB, 0.8 kB.
+  './ground/spacetime': { raw: 4_850, gzip: 2_250 },
+  './ground/spacetime/cases': { raw: 1_600, gzip: 920 },
+  // Section IV, fetched on demand apart from the synchronous cases registry (minified): 3.1 kB raw, 1.6 kB gzip.
   './ground/cases (identity comparison)': { raw: 3_400, gzip: 1_800 },
+  // The structure build (vite.lib.ground-structure.config.ts) is not minified: 47.7 kB raw, 14.7 kB gzip; the nine
+  // cases 12.7 kB, 2.9 kB, measured on the same tree, plus about 10%.
+  './ground/structure': { raw: 52_500, gzip: 16_200 },
+  './ground/structure/cases': { raw: 13_900, gzip: 3_200 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')

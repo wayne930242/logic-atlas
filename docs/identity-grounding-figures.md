@@ -553,6 +553,8 @@ logic-atlas/
 | `logic-atlas/ground/cases` | 40 kB | 10 kB | 約 25 份案例 |
 | 既有的因果與模態入口 | 不得變大 | 不得變大 | 分開建置 |
 
+現行預算以 check-size.mjs 為準：ground 建置（`ground`、`ground/cases`、`ground/pairing`、`ground/spacetime` 及其案例）輸出壓縮後的檔案，以壓縮後的大小計量；`ground/structure` 另外建置，未壓縮。
+
 硬性檢查：元件入口不得靜態引用案例；ground 以外的入口不得引用 ground 建置的檔案；每個入口在 Node 上能伺服器渲染。
 
 ## 14. 階段
