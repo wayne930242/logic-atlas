@@ -1,0 +1,25 @@
+{
+  "kind": "grounding-structure",
+  "id": "bevan-j",
+  "title": { "zh-TW": "Bevan 的立基結構 J", "en": "Bevan's grounding structure J" },
+  "sources": [{ "cite": "bevan2025metaphysical", "pages": "§2.2, Fig. 2" }],
+  "notation": "arrows",
+  "nodes": [
+    { "id": "n0", "symbol": "0" },
+    { "id": "n1", "symbol": "1" },
+    { "id": "n2", "symbol": "2" },
+    { "id": "a", "symbol": "a" },
+    { "id": "b", "symbol": "b" }
+  ],
+  "tails": ["t"],
+  "full": [
+    { "grounded": "n0", "by": ["n1"] },
+    { "grounded": "n1", "by": ["n2"] },
+    { "grounded": "n2", "by": ["t"] },
+    { "grounded": "t", "by": ["t"] },
+    { "grounded": "t", "by": ["a"] },
+    { "grounded": "b", "by": ["a"] }
+  ],
+  "columns": { "n0": 2, "n1": 2, "n2": 2, "t": 2, "a": 1, "b": 0 },
+  "expect": { "fullFoundations": true, "descent": true, "fundamental": ["a"] }
+}

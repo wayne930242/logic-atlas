@@ -1,0 +1,21 @@
+{
+  "kind": "parthood-model",
+  "id": "parthood-mutual",
+  "title": { "zh-TW": "互為部分的兩元素模型", "en": "A two-element model with mutual parthood" },
+  "sources": [
+    { "cite": "varzi2026mereology", "pages": "§3.1, Fig. 3 (left)" },
+    { "cite": "shumener2020identity", "pages": "15–16" }
+  ],
+  "individuals": [{ "id": "x", "symbol": "x" }, { "id": "y", "symbol": "y" }],
+  "parts": [["x", "y"], ["y", "x"]],
+  "presets": [
+    {
+      "id": "mutual",
+      "label": { "zh-TW": "x 與 y 互為部分", "en": "x and y part of each other" },
+      "pair": ["x", "y"],
+      "test": { "zh-TW": "沒有反對稱性，互為部分能推出 x = y 嗎？", "en": "Without antisymmetry, does mutual parthood yield x = y?" },
+      "expect": { "verdict": "necessitation-conflict", "mutual": true, "overlap": true }
+    }
+  ],
+  "expect": { "antisymmetric": false, "atoms": [] }
+}

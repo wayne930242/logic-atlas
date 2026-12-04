@@ -1,0 +1,33 @@
+{
+  "kind": "parthood-model",
+  "id": "parthood-spheres",
+  "title": { "zh-TW": "部分關係提議：Castor 與 Pollux", "en": "The parthood proposal: Castor and Pollux" },
+  "sources": [
+    { "cite": "shumener2020identity", "pages": "16" },
+    { "cite": "varzi2026mereology", "pages": "§3.1, Fig. 2 (notation)" }
+  ],
+  "individuals": [{ "id": "castor", "symbol": "c", "label": "Castor" }, { "id": "pollux", "symbol": "p", "label": "Pollux" }],
+  "presets": [
+    {
+      "id": "distinct",
+      "label": { "zh-TW": "兩球互不為部分", "en": "Neither sphere is part of the other" },
+      "pair": ["castor", "pollux"],
+      "test": {
+        "zh-TW": "不看銀製或重量，部分關係能說明兩球為什麼相異嗎？",
+        "en": "Without silver or weight, can parthood account for the spheres being two?"
+      },
+      "expect": { "verdict": "explained", "mutual": false, "overlap": false }
+    },
+    {
+      "id": "self",
+      "label": { "zh-TW": "Castor 與自身", "en": "Castor and itself" },
+      "pair": ["castor", "castor"],
+      "test": {
+        "zh-TW": "Castor 是自己的非真部分，這能說明它與自身同一嗎？",
+        "en": "Castor is an improper part of itself: does that account for its self-identity?"
+      },
+      "expect": { "verdict": "explained", "mutual": true }
+    }
+  ],
+  "expect": { "antisymmetric": true, "atoms": ["castor", "pollux"] }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "parthood-model",
+  "id": "parthood-bottle-burger",
+  "title": { "zh-TW": "部分關係提議：可樂瓶與起司漢堡", "en": "The parthood proposal: the Coca-Cola bottle and the cheeseburger" },
+  "sources": [
+    { "cite": "shumener2020identity", "pages": "16" },
+    { "cite": "varzi2026mereology", "pages": "§3.1, Fig. 2 (notation)" }
+  ],
+  "individuals": [
+    { "id": "bottle", "label": { "zh-TW": "可樂瓶", "en": "bottle" } },
+    { "id": "burger", "label": { "zh-TW": "起司漢堡", "en": "cheeseburger" } },
+    { "id": "cap", "label": { "zh-TW": "瓶蓋", "en": "cap" } },
+    { "id": "body", "label": { "zh-TW": "瓶身", "en": "body" } },
+    { "id": "bun", "label": { "zh-TW": "麵包", "en": "bun" } },
+    { "id": "patty", "label": { "zh-TW": "肉排", "en": "patty" } }
+  ],
+  "parts": [["cap", "bottle"], ["body", "bottle"], ["bun", "burger"], ["patty", "burger"]],
+  "presets": [
+    {
+      "id": "distinct",
+      "label": { "zh-TW": "瓶子與漢堡", "en": "Bottle and burger" },
+      "pair": ["bottle", "burger"],
+      "test": {
+        "zh-TW": "兩者互不為部分、也沒有共同的部分，這能說明它們為什麼相異嗎？",
+        "en": "Neither is part of the other and they share no part: does that account for their being two?"
+      },
+      "expect": { "verdict": "explained", "mutual": false, "overlap": false }
+    },
+    {
+      "id": "self",
+      "label": { "zh-TW": "漢堡與自身", "en": "Burger and itself" },
+      "pair": ["burger", "burger"],
+      "test": {
+        "zh-TW": "漢堡是自己的非真部分，這能說明它與自身同一嗎？",
+        "en": "The burger is an improper part of itself: does that account for its self-identity?"
+      },
+      "expect": { "verdict": "explained", "mutual": true }
+    }
+  ],
+  "expect": { "antisymmetric": true, "atoms": ["cap", "body", "bun", "patty"] }
+}

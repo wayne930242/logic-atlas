@@ -1,0 +1,178 @@
+/*
+ * logic-atlas/ground/structure figures. Built on the shared .ca-root tokens (the causal style.css):
+ * colours come only from the host's tokens and the --ca-* set; every class here starts with ca-gs-.
+ */
+
+.ca-gs {
+  margin: 0;
+  padding: 14px 16px;
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ca-gs .ca-gs-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 220px;
+}
+@container (min-width: 700px) {
+  .ca-gs .ca-gs-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.ca-gs-evidence {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ca-gs-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.ca-gs-question {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+.ca-gs-headline {
+  display: block;
+  font-size: clamp(1.3rem, 3.2cqi, 1.8rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.ca-gs-answer > p:not(.ca-gs-question) {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.ca-gs-caption,
+.ca-gs-note {
+  font-size: 13px;
+  margin: 0;
+}
+.ca-gs-drawer {
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 14px;
+}
+.ca-gs-drawer > summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+.ca-gs-drawer :where(ul, p) {
+  margin: 6px 0;
+}
+.ca-gs-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---- diagrams ---- */
+
+svg.ca-gs-svg {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+.ca-gs-line {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.3;
+}
+.ca-gs-line[data-kind='partial'] {
+  stroke-dasharray: 6 4;
+}
+.ca-gs-line[data-kind='proper'] {
+  stroke-dasharray: 1.5 3;
+  stroke-linecap: round;
+}
+.ca-gs-head {
+  fill: var(--foreground);
+}
+.ca-gs-box-outline {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.1;
+}
+.ca-gs-tie {
+  fill: none;
+  stroke: var(--ca-amber);
+  stroke-width: 1.5;
+}
+.ca-gs-tie[data-style='dashed'] {
+  stroke-dasharray: 6 4;
+}
+.ca-gs-tie[data-style='dotted'] {
+  stroke-dasharray: 1.5 3;
+  stroke-linecap: round;
+}
+.ca-gs-tail circle,
+.ca-gs-dot {
+  fill: var(--foreground);
+}
+.ca-gs-name {
+  font-size: 15px;
+  fill: var(--foreground);
+}
+.ca-gs-italic,
+.ca-gs-svg[data-notation='lines'] .ca-gs-name {
+  font-family: 'KaTeX_Math', 'Times New Roman', serif;
+  font-style: italic;
+}
+.ca-gs-sub {
+  font-size: 11px;
+  font-style: normal;
+}
+.ca-gs-node[data-fundamental='true'] .ca-gs-name {
+  font-weight: 700;
+}
+.ca-gs-node[data-unfounded='true'] .ca-gs-dot {
+  fill: var(--ca-amber);
+}
+.ca-gs-node[role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.ca-gs-hit {
+  fill: transparent;
+  stroke: none;
+}
+.ca-gs-node[data-highlight='true'] .ca-gs-hit {
+  fill: var(--ca-amber-fill);
+  stroke: var(--ca-amber);
+  stroke-width: 1.5;
+}
+.ca-gs-node:focus-visible .ca-gs-hit {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.ca-gs-legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  color: var(--muted-foreground);
+}
+.ca-gs-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ca-gs-toggle[data-style='dashed'],
+.ca-gs-toggle[data-style='dotted'] {
+  border-style: dashed;
+}
+.ca-gs-toggle[data-style='dotted'] {
+  border-style: dotted;
+}
