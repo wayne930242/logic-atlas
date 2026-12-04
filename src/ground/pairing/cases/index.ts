@@ -22,6 +22,11 @@ export const matchingCases: readonly MatchingCase[] = [
       ['x', 'y'],
       ['y', 'z'],
     ],
+    order: [
+      [['w'], ['x', 'y'], ['z']],
+      [['w', 'x'], ['y'], ['z']],
+      [['w'], ['x'], ['y', 'z']],
+    ],
   },
   {
     id: 'matching-middle-pair',
@@ -57,7 +62,8 @@ const example = {
 } as const
 export const correspondenceCases: readonly CorrespondenceCase[] = [
   { ...example, id: 'frege-witness', source: zalta + '§3.1, Fig. 1' },
-  { ...example, right: [...example.right, 'h'], id: 'frege-unequal', source: zalta + '§3.1, Fig. 2' },
+  // Fig. 2 draws no arrows: the sizes alone rule out a bijection.
+  { ...example, right: [...example.right, 'h'], pairs: [], id: 'frege-unequal', source: zalta + '§3.1, Fig. 2' },
   {
     left: ['x', 'a', 'b'],
     right: ['y', 'c', 'd'],

@@ -10,6 +10,7 @@ import { groundText } from '../data/load.ts'
 import type { GroundCaseInput, GroundPreset, GroundPresetInput } from '../data/schema.ts'
 import { groundProblemMessage, useGroundMessages } from '../i18n/messages.ts'
 import { premiseLabel } from './case-text.ts'
+import { ProblemBox } from './root.tsx'
 
 /** Pieces every ground figure shares: the root box, problems, facts, case loading, premise switches and presets. */
 
@@ -24,18 +25,7 @@ export { GroundRoot, type GroundCommonProps } from './root.tsx'
 /** A case that could not be drawn: every problem with its code (the first as `data-code`). */
 export function GroundProblems({ problems }: { readonly problems: readonly GroundProblem[] }) {
   const t = useGroundMessages()
-  return (
-    <div className="ca-editor-errors ca-doc-error" role="alert" data-code={problems[0]?.code}>
-      <p>{t.docInvalid}</p>
-      <ul>
-        {problems.map((p, i) => (
-          <li key={`${p.code}-${i}`}>
-            <code className="ca-mono">{p.code}</code> {groundProblemMessage(p, t)}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+  return <ProblemBox heading={t.docInvalid} problems={problems.map((p) => ({ code: p.code, message: groundProblemMessage(p, t) }))} />
 }
 
 /** One typeset fact in brackets; its plain text stays in `aria-label` and `data-text`. */

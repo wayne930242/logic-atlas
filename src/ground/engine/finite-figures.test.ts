@@ -27,6 +27,21 @@ describe('Williamson: equivalences contained in M', () => {
       expect(p.maximal).toBe(!covers.length)
     }
   })
+  it('puts listed partitions first within their row, in the listed order', () => {
+    const doc = cases.matchingCases[1]!
+    const row = (order?: typeof doc.order) => ground.classifications(doc, false, order).filter((p) => p.blocks.length === 3).map((p) => p.blocks.map((b) => b.join(',')).join('|'))
+    expect(row(doc.order)).toEqual(['w|x,y|z', 'w,x|y|z', 'w|x|y,z'])
+    expect(row([[['z'], ['y', 'x'], ['w']]])[0]).toBe('w|x,y|z')
+  })
+  it('reports input it cannot draw as problems, with codes', () => {
+    const codes = (ps: readonly { code: string }[]) => ps.map((p) => p.code)
+    expect(codes(ground.matchingProblems({ items: [...'abcdefg'], edges: [['a', 'h']] }))).toEqual(['item-count', 'unknown-endpoint'])
+    expect(codes(ground.matchingProblems({ items: ['x', 'y'], edges: [] }, [[['x']]]))).toEqual(['unknown-partition'])
+    expect(codes(ground.correspondenceProblems({ left: ['a', 'a'], right: ['b'], pairs: [['a', 'c']] }))).toEqual(['duplicate-member', 'pair-outside'])
+    expect(codes(ground.correspondenceProblems({ left: ['a'], right: ['b', 'c'], pairs: [['a', 'b']] }, ['a', 'd']))).toEqual(['remove-outside', 'remove-needs-bijection'])
+    for (const doc of [...cases.matchingCases]) expect(ground.matchingProblems(doc, doc.order)).toEqual([])
+    for (const doc of cases.correspondenceCases) expect(ground.correspondenceProblems(doc, doc.remove)).toEqual([])
+  })
   it('enumerates the six-item complete graph exactly once per partition, and rejects seven items', () => {
     const items = [...'abcdef']
     const edges = items.flatMap((x, i) => items.slice(i + 1).map((y) => [x, y] as const))

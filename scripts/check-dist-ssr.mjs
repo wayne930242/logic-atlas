@@ -59,7 +59,7 @@ const { matchingCases, correspondenceCases, particleCase } = await import('logic
 const pairing = 'logic-atlas/ground/pairing'
 checks.push(
   [pairing, 'IdentityHypotheses', { doc: matchingCases[0] }, 'data-maximal="true"'],
-  [pairing, 'CorrespondenceView', { doc: correspondenceCases[1], locale: 'en' }, 'h has no partner'],
+  [pairing, 'CorrespondenceView', { doc: correspondenceCases[1], locale: 'en' }, 'F has 3 members and G has 4'],
   [pairing, 'ParticleArrangements', { doc: particleCase }, 'data-rule="BE" data-count="3"'],
 )
 

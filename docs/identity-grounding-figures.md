@@ -389,6 +389,8 @@ logic-atlas/
 | `GroundChecker` | `doc`、`target`、`switches` | 圖旁顯示問題、答案及前八步推導的文字摘要；完整公式、各事實的立基與前提收在「計算細節」 | B | 1 |
 | `GroundCompare` | `doc`、`target`、`left`、`right` | 同一目標在兩個情形或兩組前提下並排，最後一行說兩邊的差別（外在論、個別化的比較） | B | 3 |
 
+> 現況：`IdentityHypotheses` 的 `mode` 目前只有 `classifications`（Williamson 的相配關係與分割）；`hypotheses` 尚未實作。
+
 `GroundChecker` 的推導內容（identity-fundamental 的第一個預設；公式只在「計算細節」展開）：
 
 ```text

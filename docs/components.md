@@ -608,15 +608,20 @@ They use the same stylesheets and `locale` and `caption` props as the other grou
 
 - `<IdentityHypotheses mode="classifications" doc={matchingCases[0]} />` follows Williamson, *Identity and Discrimination* (2013), pp. 71, 72, 85–86.
   Supply `items` (one to six names) and undirected `edges`; self-matches are implicit.
+  `order` (optional) lists partitions in the source's left-to-right order within their row, as `[["w"], ["x", "y"], ["z"]]`; the p. 72 case follows the book's middle row.
+  `mode` takes only `"classifications"` for now.
   The diagram places finer partitions above coarser ones, marking maximal M-relations and those with the fewest classes.
   On p. 71 all five partitions appear, including the two that are not M-relations; the p. 85 case extends the book’s pictured split to show the other permitted partitions too.
 - `<CorrespondenceView doc={correspondenceCases[0]} />` follows Zalta, [“Frege’s Theorem and Foundations for Arithmetic”][frege-sep], §3.1 Figs 1–2 and §5.3 Fig. 3.
-  Supply `left`, `right`, `pairs` and a `relation` symbol. In Fig. 2 the added candidate arrows leave *h* without a partner; the cardinalities rule out every bijection, not just this candidate.
-  Fig. 3 instantiates the schematic lemma: remove *x* and *y* from a bijection and reconnect their former partners when necessary.
+  Supply `left`, `right`, `pairs` and a `relation` symbol, and optionally `concepts` (the two concepts' names; default F and G) and `remove`.
+  Fig. 2 draws no arrows (`pairs: []`): the verdict is the computed count, three members against four, so no pairing can be a bijection.
+  Fig. 3 instantiates the schematic lemma: remove *x* and *y* from a bijection and reconnect their former partners when necessary; the reduced concepts are labelled F⁻ˣ and G⁻ʸ, as Zalta writes them.
   The fourth case uses the notes’ two knives and two forks in Fig. 1’s layout.
 - `<ParticleArrangements doc={particleCase} />` follows French and Bigaj, [“Identity and Individuality in Quantum Theory”][qt-sep], §2, diagrams (1)–(3).
   The two boxes are fixed states. The classical count retains particle labels; the quantum counts identify swapped allocations, with double occupancy excluded for Fermi–Dirac statistics.
   This counts arrangements; it does not test discernibility.
+
+Input the diagrams cannot draw (a pair outside the concepts, more than six items, `remove` on a correspondence that is no bijection) shows a problem box with each problem's code instead of throwing; `matchingProblems` and `correspondenceProblems` return the same problems.
 
 [frege-sep]: https://plato.stanford.edu/entries/frege-theorem/
 [qt-sep]: https://plato.stanford.edu/entries/qt-idind/

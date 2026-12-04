@@ -27,3 +27,19 @@ function RootBox({ name, caption, children }: Omit<GroundCommonProps, 'locale'> 
     </figure>
   )
 }
+
+/** Input a figure cannot draw: a heading and each problem with its code (the first as `data-code`). */
+export function ProblemBox({ heading, problems }: { readonly heading: string; readonly problems: readonly { readonly code: string; readonly message: string }[] }) {
+  return (
+    <div className="ca-editor-errors ca-doc-error" role="alert" data-code={problems[0]?.code}>
+      <p>{heading}</p>
+      <ul>
+        {problems.map((p, i) => (
+          <li key={`${p.code}-${i}`}>
+            <code className="ca-mono">{p.code}</code> {p.message}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

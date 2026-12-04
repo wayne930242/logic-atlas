@@ -13,9 +13,14 @@ export interface Classification {
   readonly fewest: boolean
 }
 
+/** A partition as `[["w"], ["x", "y"], ["z"]]`; members and blocks in any order. */
+export type Partition = readonly (readonly string[])[]
+
 /** Enumerate each partition once: in item order, join an existing block or start the last block.
- * Subpartitions of a clique are cliques, so any strict coarsening factors into single block merges. */
-export function classifications({ items, edges }: MatchingGraph, showExcluded = false): Classification[] {
+ * Subpartitions of a clique are cliques, so any strict coarsening factors into single block merges.
+ * Partitions with more classes come first; among equally many, those in `order` lead, in its order
+ * (a source's left-to-right row), the rest follow in enumeration order. */
+export function classifications({ items, edges }: MatchingGraph, showExcluded = false, order: readonly Partition[] = []): Classification[] {
   if (!items.length || items.length > 6 || new Set(items).size !== items.length) throw new RangeError('expected 1–6 distinct items')
   const neighbours = new Map(items.map((x) => [x, new Set([x])]))
   for (const [x, y] of edges) {
@@ -42,7 +47,12 @@ export function classifications({ items, edges }: MatchingGraph, showExcluded = 
     extend(i + 1, [...blocks, [x]], admissible)
   }
   extend(0, [], true)
-  nodes.sort((a, b) => b.blocks.length - a.blocks.length)
+  // Blocks in item order, each block's members too: the enumeration's own form.
+  const key = (blocks: Partition) =>
+    JSON.stringify(blocks.map((b) => [...b].sort((x, y) => items.indexOf(x) - items.indexOf(y))).sort((b, c) => items.indexOf(b[0]!) - items.indexOf(c[0]!)))
+  const rank = new Map(order.map((p, i) => [key(p), i]))
+  const place = (blocks: Partition) => rank.get(key(blocks)) ?? order.length
+  nodes.sort((a, b) => b.blocks.length - a.blocks.length || place(a.blocks) - place(b.blocks))
   const min = Math.min(...nodes.filter((p) => p.admissible).map((p) => p.blocks.length))
   return nodes.map((p) => {
     const coarser = nodes.flatMap((q, j) =>

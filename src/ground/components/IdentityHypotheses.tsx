@@ -1,7 +1,8 @@
 import { classifications } from '../engine/classifications.ts'
+import { matchingProblems } from '../engine/finite-problems.ts'
 import type { MatchingCase } from '../data/finite-figures.ts'
 import { usePairingMessages } from '../i18n/pairing.ts'
-import { GroundRoot, type GroundCommonProps } from './root.tsx'
+import { GroundRoot, ProblemBox, type GroundCommonProps } from './root.tsx'
 
 export interface IdentityHypothesesProps extends GroundCommonProps {
   readonly doc: MatchingCase
@@ -19,7 +20,9 @@ export function IdentityHypotheses({ doc, locale, caption }: IdentityHypothesesP
 
 function Diagram({ doc }: { readonly doc: MatchingCase }) {
   const t = usePairingMessages()
-  const nodes = classifications(doc, doc.showExcluded)
+  const problems = matchingProblems(doc, doc.order)
+  if (problems.length > 0) return <ProblemBox heading={t.docInvalid} problems={problems.map((p) => ({ code: p.code, message: t.problem(p) }))} />
+  const nodes = classifications(doc, doc.showExcluded, doc.order)
   const pts = doc.items.map((_, i) => doc.positions?.[i] ?? ([36 + (328 * i) / Math.max(1, doc.items.length - 1), 60] as const))
   const levels = [...new Set(nodes.map((n) => n.blocks.length))].map((k) => nodes.filter((n) => n.blocks.length === k))
   const label = (blocks: readonly (readonly string[])[]) => `{${blocks.map((b) => `{${b.join(',')}}`).join(',')}}`

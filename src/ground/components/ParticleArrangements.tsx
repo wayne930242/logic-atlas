@@ -16,7 +16,6 @@ export function ParticleArrangements({ doc, locale, caption }: ParticleArrangeme
   )
 }
 
-const rules = { MB: 'Maxwell–Boltzmann', BE: 'Bose–Einstein', FD: 'Fermi–Dirac' } as const
 function Diagram() {
   const t = usePairingMessages()
   return (
@@ -27,7 +26,7 @@ function Diagram() {
         return (
           <div key={rule} data-rule={rule} data-count={orbits.length}>
             <b>
-              {rules[rule]} · {t.count(orbits.length)}
+              {t.rules[rule]} · {t.count(orbits.length)}
             </b>
             <div className="ca-ground-boxes">
               {orbits.map(([allocation]) => {
