@@ -12,6 +12,7 @@ Interactive structural causal models and a dataset of philosophical causation an
 - Modal-logic figures (Kripke models, frame conditions, spheres) for a modal-logic lesson series.
 - Identity and grounding figures (discernibility on finite structures, grounding derivations) and their cases.
 - Pictures of grounding structures (Dixon, Bevan) and parthood models as Hasse diagrams (Varzi), with their cases.
+- Finite matching, correspondence and particle-arrangement diagrams (Williamson, Zalta, French and Bigaj) and Shumener's light cones, with their cases.
 - A Traditional Chinese (`zh-TW`) and English (`en`) interface and bilingual case text.
 
 ## Install
@@ -53,6 +54,10 @@ There is no root export: choose `logic-atlas/causal`, `logic-atlas/modal` or `lo
 | `logic-atlas/ground/cases` | The bundled ground cases: `getGroundCase`, `groundCaseIds`, `listGroundCases` |
 | `logic-atlas/ground/structure` | Grounding-structure pictures and parthood Hasse diagrams: `GroundStructureView`, `ParthoodView`; `parseStructureJson`, `checkStructureExpectations`; their engine (see [Grounding structures and parthood models](docs/components.md#grounding-structures-and-parthood-models)) |
 | `logic-atlas/ground/structure/cases` | The bundled structure cases: `getStructureCase`, `structureCaseIds`, `listStructureCases` |
+| `logic-atlas/ground/pairing` | Finite diagrams: `IdentityHypotheses`, `CorrespondenceView`, `ParticleArrangements`; `classifications`, `checkCorrespondence`, `removeCorrespondents`, `particleOrbits` (see [Identity and grounding figures](docs/components.md#identity-and-grounding-figures)) |
+| `logic-atlas/ground/pairing/cases` | The bundled pairing cases: `matchingCases`, `correspondenceCases`, `particleCase` |
+| `logic-atlas/ground/spacetime` | Light cones: `LightConeView`, `spacetimeInterval` |
+| `logic-atlas/ground/spacetime/cases` | The bundled light-cone documents: `separations`, `journeys` |
 | `logic-atlas/causal/style.css` | Styles for the components; import it once |
 | `logic-atlas/modal/style.css` | Styles for the modal figures, loaded with `style.css` |
 | `logic-atlas/ground/style.css` | Styles for the ground figures, loaded with `style.css` |
