@@ -9,7 +9,7 @@
 
 ## Package
 
-`logic-atlas` (0.28.0) ships ESM with type declarations and CSS files (`./causal/style.css`,
+`logic-atlas` (0.29.0) ships ESM with type declarations and CSS files (`./causal/style.css`,
 `./modal/style.css` for the [modal logic figures](#modal-logic-figures), and, unreleased,
 `./ground/style.css` for the [identity and grounding figures](#identity-and-grounding-figures)):
 [see the package entries](../README.md#entries).
@@ -550,7 +550,7 @@ the expectations not met (empty when all hold); a document that does not check t
 - `ground`: `claims`, each a proposal's clause (`{ id, proposal, clause }`) or written out
   (`{ id, grounded, full | partial, some? }`, schematic in its free variables); `targets`, closed formulas.
 - `premises`: defaults over the built-in ones; `switches`: the premises `GroundChecker` shows.
-- `presets`: `{ id, label, premises?, query, show?, test?, expect }`. `query` is `{ kind: "pair", pair }`
+- `presets`: `{ id, label, premises?, query, show?, explanation?, expect }`. `query` is `{ kind: "pair", pair }`
   (expect `shared`, `propertyDiscernible`, `absolute`, `relative`, `weak`, `irreflexiveWitness`,
   `allReflexive`, `proposals: { id: verdict }`, `clauses: { id: { identity?, distinctness? } }`),
   `{ kind: "cycle", target? }` or `{ kind: "grounds", target }` (expect `selfGround`, `selfGroundFact`,
@@ -569,8 +569,8 @@ and `necessitation` (`on`/`off`); `universal` (`unrestricted`/`restricted`); `ex
 
 ### Figures
 
-A preset’s `label` names the step; its `test` is the reader’s question in each language.
-The card answers that question from the computed result and explains its bearing on the argument.
+A preset’s `label` names the step; its `explanation` states, in each language, what the case shows at that step.
+The card states the computed result plainly and explains its bearing on the argument. An older `test` field still loads but is not shown.
 Property steps compare individuals column by column in one table; relation steps show the edge instead.
 **Calculation details** opens a drawer with one mode at a time; every mode is present in the server-rendered markup.
 **Download image** saves the current graph and headline as an SVG in the figure's language.
