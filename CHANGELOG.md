@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.29.1
+The first published release with the 0.29.0 changes below. The 0.29.0 tag was never published to npm: its release check failed because `CITATION.cff` still named 0.28.0.
+
 ## 0.29.0
 The grounding and parthood figures state their results directly in English and Traditional Chinese. Bundled presets now use `explanation` for prose about the selected case; older documents with a `test` prompt still load, but the prompt is not shown.
 Pass `analysis={false}` to `GroundStructureView` or `ParthoodView` to omit the verdict and calculation details while keeping the diagram, legend, controls and optional `caption`.
