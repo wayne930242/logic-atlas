@@ -50,7 +50,7 @@ export const STRUCTURE_ZH = {
     priorities: '優先序',
     showPriority: (label: string) => `顯示 ${label}`,
     listedHeading: '列出的完整立基',
-    cutHeading: '經完整切割找到、只含基礎節點的完整立基',
+    cutHeading: '只含基礎節點的完整立基',
     tail: '⋯',
     /** Between a node and the none text when Full Cut finds no fundamental ground for it. */
     noCut: '：',

@@ -36,7 +36,7 @@ export const STRUCTURE_EN: StructureMessages = {
     priorities: 'Priority orders',
     showPriority: (label: string) => `Show ${label}`,
     listedHeading: 'Full grounds listed',
-    cutHeading: 'Full grounds of fundamental nodes only, found by Full Cut',
+    cutHeading: 'Full grounds made only of fundamental nodes',
     tail: '⋯',
     /** Between a node and the none text when Full Cut finds no fundamental ground for it. */
     noCut: ': ',
