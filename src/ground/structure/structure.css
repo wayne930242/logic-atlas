@@ -29,6 +29,9 @@
   gap: 10px;
   min-width: 0;
 }
+.ca-gs-evidence:only-child {
+  grid-column: 1 / -1;
+}
 .ca-gs-label {
   display: flex;
   align-items: center;
@@ -36,17 +39,13 @@
   flex-wrap: wrap;
   font-size: 14px;
 }
-.ca-gs-question {
-  font-size: 1rem;
-  margin: 0 0 8px;
-}
 .ca-gs-headline {
   display: block;
   font-size: clamp(1.3rem, 3.2cqi, 1.8rem);
   line-height: 1.25;
   text-wrap: balance;
 }
-.ca-gs-answer > p:not(.ca-gs-question) {
+.ca-gs-answer > p {
   margin: 6px 0 0;
   font-size: 14px;
   color: var(--muted-foreground);

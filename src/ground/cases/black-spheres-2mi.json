@@ -56,7 +56,7 @@
       "show": ["structure", "properties", "discern"],
       "label": { "zh-TW": "質性性質", "en": "Qualitative properties" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "Castor 與 Pollux 能靠質性性質區分嗎？", "en": "Can a qualitative property distinguish Castor from Pollux?" },
+      "explanation": { "zh-TW": "兩者都是鐵球，也都距離另一個球兩英里。", "en": "Both are iron spheres two miles from another sphere." },
       "expect": {
         "shared": true,
         "propertyDiscernible": false,
@@ -71,7 +71,7 @@
       "label": { "zh-TW": "算入此性", "en": "Include identity properties" },
       "premises": { "scope": "all" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "把「與 Castor 同一」算成性質，就能解釋兩球為何不同嗎？", "en": "Does counting “being identical to Castor” explain why the spheres differ?" },
+      "explanation": { "zh-TW": "判定 Pollux 不具有「與 Castor 同一」這項性質，已預設兩球相異。", "en": "Denying Pollux the property of being identical to Castor presupposes their distinctness." },
       "expect": { "propertyDiscernible": false, "proposals": { "property": "trivial" } }
     },
     {
@@ -79,7 +79,7 @@
       "show": ["relations", "verdicts"],
       "label": { "zh-TW": "比較距離", "en": "Compare distances" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "相距兩英里能區分這兩個球嗎？", "en": "Can being two miles apart distinguish the spheres?" },
+      "explanation": { "zh-TW": "兩球相距兩英里，卻都不與自身相距兩英里。", "en": "The spheres are two miles apart, but neither is two miles from itself." },
       "expect": { "weak": true, "irreflexiveWitness": "d2", "allReflexive": false, "proposals": { "weak": "explained" } }
     },
     {
@@ -87,7 +87,7 @@
       "label": { "zh-TW": "用相異定義關係", "en": "Define the relation by distinctness" },
       "premises": { "def:Irr": "conditional", "equivalents": "on" },
       "query": { "kind": "cycle", "target": "castor != pollux" },
-      "test": { "zh-TW": "解釋兩球為何相異，會用到兩球相異這件事嗎？", "en": "Does the explanation of distinctness rely on distinctness itself?" },
+      "explanation": { "zh-TW": "若用相異來定義非自反性，兩球相異就成了自身的部分立基。", "en": "Defining irreflexivity by distinctness makes the spheres’ distinctness partially ground itself." },
       "expect": {
         "selfGround": true,
         "selfGroundFact": "castor != pollux",
@@ -99,7 +99,7 @@
       "label": { "zh-TW": "不共享立基", "en": "Separate grounds" },
       "premises": { "def:Irr": "conditional", "equivalents": "off" },
       "query": { "kind": "cycle", "target": "castor != pollux" },
-      "test": { "zh-TW": "等值的說法不必共享立基，還會循環嗎？", "en": "Does the circle survive without shared grounds for equivalents?" },
+      "explanation": { "zh-TW": "取消等值式共享立基的前提，循環就中斷了。", "en": "Dropping shared grounds for equivalents breaks the circle." },
       "expect": { "selfGround": false }
     },
     {
@@ -107,7 +107,7 @@
       "label": { "zh-TW": "只排除自身", "en": "Exclude self-relations" },
       "premises": { "def:Irr": "negation", "equivalents": "on" },
       "query": { "kind": "cycle", "target": "castor != pollux" },
-      "test": { "zh-TW": "只排除球與自身有此關係，還會循環嗎？", "en": "Does excluding self-relations still lead in a circle?" },
+      "explanation": { "zh-TW": "只排除對象與自身有此關係，就不必以兩球相異為前提。", "en": "Excluding self-relations does not presuppose the spheres’ distinctness." },
       "expect": { "selfGround": false, "partial": ["d2(castor, pollux)", "~d2(castor, castor)"], "notPartial": ["castor != pollux"] }
     },
     {
@@ -120,7 +120,7 @@
         "existence": "quantified"
       },
       "query": { "kind": "cycle", "target": "castor = castor" },
-      "test": { "zh-TW": "用存在解釋 Castor 與自身同一，會循環嗎？", "en": "Does explaining Castor’s self-identity by existence lead in a circle?" },
+      "explanation": { "zh-TW": "Castor 與自身同一已是其存在的立基，不能再用其存在作非循環的解釋。", "en": "Castor’s self-identity already grounds its existence, so appealing to existence is circular." },
       "expect": { "selfGround": true, "selfGroundFact": "castor = castor", "chainRules": ["existential", "claim:existence-identity"] }
     },
     {
@@ -133,7 +133,7 @@
         "existence": "predicate"
       },
       "query": { "kind": "grounds", "target": "castor != pollux" },
-      "test": { "zh-TW": "兩球各自存在，就能共同解釋兩球不同嗎？", "en": "Can their respective existences explain why there are two spheres?" },
+      "explanation": { "zh-TW": "這裡的兩項立基是 Castor 存在和 Pollux 存在。", "en": "The two ground facts are that Castor exists and that Pollux exists." },
       "expect": { "selfGround": false, "fullGrounds": [["E(castor)", "E(pollux)"]] }
     }
   ]

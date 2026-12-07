@@ -19,7 +19,7 @@ const bosons: GroundCaseInput = {
   },
 }
 const bundle: GroundCaseInput = {
-  kind: 'ground-case', id: 'multilocated-bundle', title: text.bundle, description: text.bundleQuestion,
+  kind: 'ground-case', id: 'multilocated-bundle', title: text.bundle, description: text.bundleMass,
   structure: {
     individuals: [{ id: 'bundle' }], names: { castor: 'bundle', pollux: 'bundle' },
     properties: [

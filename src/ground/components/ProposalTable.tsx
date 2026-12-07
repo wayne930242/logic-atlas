@@ -155,7 +155,6 @@ function TableBody({ rows, reading, proposals = DEFAULT_PROPOSALS }: ProposalTab
           {p?.id === 'property' && <PropertyGrid c={selected.c} names={[d.a, d.b]} scope={scope} />}
         </div>
         <Headline
-          question={p && t.proposalQ(proposalLabel(selected.c, p.id, t), d.same)}
           note={
             p?.id === 'property'
               ? p.identity.holds

@@ -12,9 +12,9 @@
       "id": "distinct",
       "label": { "zh-TW": "兩球互不為部分", "en": "Neither sphere is part of the other" },
       "pair": ["castor", "pollux"],
-      "test": {
-        "zh-TW": "不看銀製或重量，部分關係能說明兩球為什麼相異嗎？",
-        "en": "Without silver or weight, can parthood account for the spheres being two?"
+      "explanation": {
+        "zh-TW": "兩球互不為部分。不必比較材質或重量，它們就符合相異條款。",
+        "en": "Neither sphere is part of the other. They meet the distinctness condition regardless of their material or weight."
       },
       "expect": { "verdict": "explained", "mutual": false, "overlap": false }
     },
@@ -22,9 +22,9 @@
       "id": "self",
       "label": { "zh-TW": "Castor 與自身", "en": "Castor and itself" },
       "pair": ["castor", "castor"],
-      "test": {
-        "zh-TW": "Castor 是自己的非真部分，這能說明它與自身同一嗎？",
-        "en": "Castor is an improper part of itself: does that account for its self-identity?"
+      "explanation": {
+        "zh-TW": "Castor 是它自己的部分，因此符合同一條款。",
+        "en": "Castor is part of itself and thus meets the identity condition."
       },
       "expect": { "verdict": "explained", "mutual": true }
     }

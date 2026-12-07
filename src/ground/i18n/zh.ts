@@ -78,30 +78,24 @@ export const GROUND_ZH = {
   grounds: '立基',
   identicalTo: (name: string) => `與 ${name} 同一`,
   assumesName: '要判斷誰有這項性質，得先認出這個名字指誰。',
-  relationQ: '能靠關係分辨它們嗎？',
-  groundsQ: '有沒有完整的理由說明這項事實？',
-  propertyQ: '能靠質性性質區分這兩個對象嗎？',
-  proposalQ: (name: string, same: boolean) => `${name}能解釋${same ? '這個對象為什麼與自身同一' : '這兩個對象為什麼不同'}嗎？`,
-  alike: '不能：兩者的質性性質完全相同',
-  apart: '能：有性質只屬於其中一方',
+  alike: '兩者的質性性質完全相同。',
+  apart: '至少有一項質性性質只屬於其中一方。',
   missing: '所以不能用質性性質解釋它們不同。',
   counted: '兩者都有相同的性質，符合方案用來解釋同一的條件。',
   distinctTest: '這個方案需要找出一項只有一方具有的性質。',
   identityTest: '只有再要求完整立基保證結論，才會推出兩者同一。',
-  relationYes: (r: string) => `能：兩者之間有「${r}」這個關係`,
-  relationNo: '不能：這個關係沒有把兩者區分開',
+  relationYes: (r: string) => `「${r}」這個關係可以區分兩者。`,
+  relationNo: '模型中沒有可以弱區分兩者的質性關係。',
   distanceWhy: '兩者有這個關係，但至少一方與自身沒有這個關係。',
-  circularIdentity: (n: string) => `不能：「與 ${n} 同一」已經預設了答案`,
-  cycleQ: '這個解釋會用到它原本要解釋的事實嗎？',
-  cycleYes: '會：解釋繞回了出發點',
-  cycleNo: '不會：這條推導沒有繞回原點',
+  circularIdentity: (n: string) => `用「與 ${n} 同一」來區分兩者，已經預設了兩者相異。`,
+  cycleYes: '這條推導用待解釋的事實來解釋它自身。',
+  cycleNo: '這條推導沒有形成循環。',
   circleMeaning: '若事實不能解釋自身，就得放棄這組前提中的至少一項。',
   separateMeaning: '這個改動避開了循環，但仍須說明為何接受新的前提。',
-  existGrounds: '能：在這個方案裡，兩者各自存在就夠了',
+  existGrounds: '在這個方案中，兩者各自存在，合起來就是它們相異的完整立基。',
   existMeaning: '解釋用的是它們各自存在，不是「這兩項存在事實不同」。',
   presetSet: '此步設定',
-  noFullGround: '沒有完整立基',
-  answered: (label: string, value: string) => `${label}：${value}`,
+  noFullGround: '目前的前提沒有給出這項事實的完整立基。',
   propertiesHeading: '性質',
   qualitative: '質性',
   haecceity: '此性',
@@ -133,25 +127,25 @@ export const GROUND_ZH = {
   verdictColumn: '判決',
   identityClause: '同一條款',
   distinctnessClause: '相異條款',
-  clauseHolds: '立基成立',
-  clauseFails: '立基不成立',
+  clauseHolds: '立基成立。',
+  clauseFails: '立基不成立。',
   proposalNames: { property: '性質方案', weak: '弱可分辨性方案', existence: '存在方案' } as Readonly<Record<string, string>>,
   verdict: VERDICT,
   verdictReason: (v: ProposalVerdict, same: boolean, necessitationOff: boolean): string => {
     switch (v) {
       case 'explained':
-        return same ? '能：方案找到了說明同一的理由' : '能：方案找到了說明相異的理由'
+        return same ? '這個方案說明了個體為何與自身同一。' : '這個方案說明了兩者為何相異。'
       case 'offers-no-ground':
         return '這個立場不提出解釋同一或相異的判準。'
       case 'no-ground':
-        if (necessitationOff) return '不能：不再推出同一，卻仍說不出兩者為何不同'
-        return same ? '不能：方案沒有找到同一的理由' : '不能：方案沒有找到相異的理由'
+        if (necessitationOff) return '這個方案不再推出同一，卻仍無法說明兩者為何相異。'
+        return same ? '這個方案無法說明個體為何與自身同一。' : '這個方案無法說明兩者為何相異。'
       case 'necessitation-conflict':
-        return '會把兩者判成同一個，但案例裡有兩個'
+        return '這個方案把兩者判成同一個個體，但案例設定它們相異。'
       case 'trivial':
-        return '只能靠指名個體的性質來區分'
+        return '只有把非質性性質算進來，這個條款的立基才成立。'
       case 'same-ground':
-        return '同一與相異有相同的完整立基'
+        return '同一與相異有相同的完整立基。'
     }
   },
   scopeNote: '「所有性質」「所有關係」只涵蓋這個案例列出的性質與關係。',

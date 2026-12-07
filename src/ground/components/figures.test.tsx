@@ -12,11 +12,14 @@ describe('GroundChecker', () => {
   it('reruns the chain when a premise is switched and clears the preset’s check', () => {
     const { container } = render(<GroundChecker doc={getGroundCase('black-spheres-2mi')} initialPreset="irr-conditional" />)
     expect(rules(container)).toEqual(['disjunction', 'equivalents', 'universal', 'claim:weak-distinct', 'transitivity'])
+    const note = () => container.querySelector('.ca-ground-answer p')?.textContent
+    expect(note()).toContain('若用相異來定義非自反性')
     expect(container.querySelector('.ca-ground-preset-check')?.getAttribute('data-ok')).toBe('true')
     fireEvent.click(screen.getByText('計算細節'))
     const definition = screen.getByRole('group', { name: '非自反性的定義' })
     fireEvent.click(within(definition).getByRole('button', { name: '沒有對象與自身有此關係' }))
     expect(rules(container)).toEqual([])
+    expect(note()).not.toContain('若用相異來定義非自反性')
     expect(container.querySelector('.ca-ground-result')?.getAttribute('data-self-ground')).toBe('false')
     expect(container.querySelector('.ca-ground-preset-check')).toBeNull()
   })
@@ -36,7 +39,7 @@ describe('GroundChecker', () => {
 })
 
 describe('DiscernibilityPanel', () => {
-  it('shows only qualitative rows beside a property question, then shows the relation instead', () => {
+  it('shows qualitative properties and then a relation, without question headings', () => {
     const { container } = render(<DiscernibilityPanel doc={getGroundCase('black-spheres-2mi')} initialPreset="shared-qualities" locale="en" />)
     const drawer = () => container.querySelector('details') as HTMLDetailsElement
     expect(drawer()).not.toBeNull()
@@ -45,7 +48,8 @@ describe('DiscernibilityPanel', () => {
     expect(card.querySelectorAll('table')).toHaveLength(1)
     expect(card.querySelector('[data-property=TwoMilesFromCastor]')).toBeNull()
     expect(card.querySelector('.ca-ground-edge')).toBeNull()
-    expect(card.querySelector('.ca-ground-question')?.textContent).toContain('Castor')
+    expect(card.querySelector('.ca-ground-answer')?.textContent).not.toMatch(/[?？]|^(Yes|No):/)
+    expect(card.querySelector('.ca-ground-answer p')?.textContent).toContain('iron spheres')
     expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('share every qualitative property')
     fireEvent.click(container.querySelector('[data-preset="weak"]') as Element)
     expect(container.querySelector('.ca-ground-headline')?.textContent).toContain('two miles apart')

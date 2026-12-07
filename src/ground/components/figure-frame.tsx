@@ -40,10 +40,9 @@ function Modes({ modes, initial }: { readonly modes: readonly DetailMode[]; read
   )
 }
 
-export function Headline({ children, note, question }: { readonly children: ReactNode; readonly note?: ReactNode; readonly question?: string }) {
+export function Headline({ children, note }: { readonly children: ReactNode; readonly note?: ReactNode }) {
   return (
     <div className="ca-ground-answer" aria-live="polite">
-      {question && <p className="ca-ground-question">{question}</p>}
       <strong className="ca-ground-headline">{children}</strong>
       {note && <p>{note}</p>}
     </div>

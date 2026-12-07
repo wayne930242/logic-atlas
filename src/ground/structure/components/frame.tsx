@@ -15,6 +15,8 @@ export type StructureDocInput = StructureCaseInput | string
 export interface StructureCommonProps {
   /** Interface language; default the surrounding `LocaleProvider`'s, else zh-TW. */
   readonly locale?: Locale
+  /** Show computed results and calculation details; default true. */
+  readonly analysis?: boolean
   /** A caption under the figure. */
   readonly caption?: ReactNode
 }
@@ -78,10 +80,9 @@ export function StructureHead({ mode, title }: { readonly mode: 'grounding' | 'p
   )
 }
 
-export function Answer({ question, children, notes }: { readonly question: string; readonly children: ReactNode; readonly notes: readonly ReactNode[] }) {
+export function Answer({ children, notes }: { readonly children: ReactNode; readonly notes: readonly ReactNode[] }) {
   return (
     <div className="ca-gs-answer" aria-live="polite">
-      <p className="ca-gs-question">{question}</p>
       <strong className="ca-ground-headline ca-gs-headline">{children}</strong>
       {notes.map((n, k) => (
         <p key={k}>{n}</p>

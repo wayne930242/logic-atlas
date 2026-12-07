@@ -64,7 +64,9 @@ const pairPresetSchema = z
     id: caseId,
     label: structureTextSchema,
     pair: z.tuple([id, id]),
-    /** The article's question, shown above the computed answer. */
+    /** Prose accompanying the computed result while this preset is active. */
+    explanation: structureTextSchema.optional(),
+    /** Legacy prompt; accepted for documents written before 0.29, never displayed. */
     test: structureTextSchema.optional(),
     expect: z
       .object({

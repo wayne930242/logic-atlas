@@ -34,7 +34,7 @@
       "label": { "zh-TW": "兩球重合", "en": "Coinciding spheres" },
       "premises": { "necessitation": "off" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "距離為零還能區分兩個重合的球嗎？", "en": "Can zero distance distinguish coincident spheres?" },
+      "explanation": { "zh-TW": "重合的兩球相距為零，每顆球到自身的距離也是零。", "en": "Each sphere is at zero distance from itself as well as from the other." },
       "expect": {
         "shared": true,
         "weak": false,
@@ -48,7 +48,7 @@
       "label": { "zh-TW": "要求立基保證結論", "en": "Require a guarantee" },
       "premises": { "necessitation": "on" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "若完整立基保證結論，關係方案會把兩球判成什麼？", "en": "If full grounds guarantee the conclusion, what does the relation proposal imply?" },
+      "explanation": { "zh-TW": "若完整立基保證結論，弱可分辨性方案就會把兩球判成同一個。", "en": "With necessitation, the weak-discernibility proposal counts the spheres as one." },
       "expect": { "proposals": { "weak": "necessitation-conflict", "existence": "explained" } }
     }
   ]

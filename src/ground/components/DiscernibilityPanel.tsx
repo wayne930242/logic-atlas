@@ -11,7 +11,7 @@ import { FigureHead, Headline } from './figure-frame.tsx'
 import { groundErrorMessage, useGroundMessages } from '../i18n/messages.ts'
 import type { GroundCommonProps, GroundDocInput, GroundPresetsProp } from './parts.tsx'
 import { GroundProblems, GroundRoot, PremiseSwitches, PresetBar } from './parts.tsx'
-import { labelOf, proposalLabel, resolvePresets, useGroundCase } from './case-text.ts'
+import { labelOf, resolvePresets, useGroundCase } from './case-text.ts'
 import { StructurePicture } from './StructureView.tsx'
 import { usePremiseState } from './use-premises.ts'
 
@@ -57,7 +57,7 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
   const { c, presetList } = props
   const t = useGroundMessages()
   const state = usePremiseState(c, presetList, props.initialPreset)
-  // Editing a premise leaves its question on screen, but not the preset's checkmark.
+  // After a premise edit, keep the focus but clear the preset's checkmark.
   const [editedPreset, setEditedPreset] = useState<typeof state.active>()
   const topic = state.active ?? (props.show === undefined ? editedPreset : undefined)
   const firstPair = (): readonly [string, string] => {
@@ -96,7 +96,6 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
   const clause = state.active && proposal && expect?.clauses?.[proposal.id]
   const relationStep = initial === 'relations' || initial === 'discern'
   const names = shownPair
-  const question = groundText(state.active?.test, t.locale)
   let title = d.sharesQualitative ? t.alike : t.apart
   let note = d.sharesQualitative ? t.missing : t.distinctTest
   const wantsVerdict = initial === 'verdicts' || (expect?.proposals && !focus?.includes('structure') && expect.weak === undefined)
@@ -109,7 +108,7 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
         ? holds
           ? t.apart
           : t.alike
-        : t.answered(holds ? t.yes : t.no, identity && proposal.id === 'property' && holds ? t.counted : holds ? t.clauseHolds : t.clauseFails)
+        : identity && proposal.id === 'property' && holds ? t.counted : holds ? t.clauseHolds : t.clauseFails
     note = identity ? t.identityTest : t.distinctTest
   } else if (relationStep && (expect?.weak !== undefined || !expect?.proposals)) {
     title = d.weak.witness ? t.relationYes(labelOf(c, d.weak.witness, t)) : t.relationNo
@@ -149,12 +148,7 @@ function DiscernLoaded(props: DiscernibilityPanelProps & { readonly c: GroundCas
           <StructurePicture c={c} highlight={shownPair} onSelect={select} relations={relationStep} witness={d.irreflexiveWitness ?? d.weak.witness} />
           {!relationStep && <PropertyGrid c={c} names={names} scope={state.premises.scope} onlyHaecceities={identityProperty} />}
         </div>
-        <Headline
-          question={question ?? (relationStep && !wantsVerdict ? t.relationQ : wantsVerdict && proposal ? t.proposalQ(proposalLabel(c, proposal.id, t), d.same) : t.propertyQ)}
-          note={note}
-        >
-          {title}
-        </Headline>
+        <Headline note={state.mismatches?.length === 0 && !props.proposals ? groundText(state.active?.explanation, t.locale) ?? note : note}>{title}</Headline>
       </div>
       <PresetBar
         presets={presetList}

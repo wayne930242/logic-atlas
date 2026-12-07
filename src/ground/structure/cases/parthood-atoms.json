@@ -19,9 +19,9 @@
       "id": "atoms",
       "label": { "zh-TW": "兩個原子", "en": "Two atoms" },
       "pair": ["a", "b"],
-      "test": {
-        "zh-TW": "原子沒有真部分，部分關係還能說明兩個原子相異嗎？",
-        "en": "Atoms have no proper parts: can parthood still account for two atoms being distinct?"
+      "explanation": {
+        "zh-TW": "原子 a 和 b 都沒有真部分，也互不為部分，因此符合相異條款。",
+        "en": "Atoms a and b have no proper parts. Neither is part of the other, so they meet the distinctness condition."
       },
       "expect": { "verdict": "explained", "mutual": false, "overlap": false }
     },
@@ -29,9 +29,9 @@
       "id": "atom-self",
       "label": { "zh-TW": "原子與自身", "en": "An atom and itself" },
       "pair": ["a", "a"],
-      "test": {
-        "zh-TW": "原子唯一的部分是它自己，這能說明它與自身同一嗎？",
-        "en": "An atom's only part is itself: does that account for its self-identity?"
+      "explanation": {
+        "zh-TW": "原子 a 唯一的部分是它自己，因此符合同一條款。",
+        "en": "Atom a has only itself as a part, so it meets the identity condition."
       },
       "expect": { "verdict": "explained", "mutual": true }
     },
@@ -39,9 +39,9 @@
       "id": "whole-part",
       "label": { "zh-TW": "整體與部分", "en": "Whole and part" },
       "pair": ["x", "y"],
-      "test": {
-        "zh-TW": "y 是 x 的真部分，部分關係能說明兩者相異嗎？",
-        "en": "y is a proper part of x: can parthood account for their being distinct?"
+      "explanation": {
+        "zh-TW": "y 是 x 的真部分，x 卻不是 y 的部分，因此兩者符合相異條款。",
+        "en": "y is a proper part of x, but x is not part of y. The pair meets the distinctness condition."
       },
       "expect": { "verdict": "explained", "mutual": false, "overlap": true }
     }

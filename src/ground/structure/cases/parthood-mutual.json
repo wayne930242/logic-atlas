@@ -13,7 +13,7 @@
       "id": "mutual",
       "label": { "zh-TW": "x 與 y 互為部分", "en": "x and y part of each other" },
       "pair": ["x", "y"],
-      "test": { "zh-TW": "沒有反對稱性，互為部分能推出 x = y 嗎？", "en": "Without antisymmetry, does mutual parthood yield x = y?" },
+      "explanation": { "zh-TW": "x 和 y 互為部分，模型卻把它們列為兩個個體。少了反對稱性，互為部分推不出 x = y。", "en": "x and y are parts of each other but distinct in the model. Without antisymmetry, mutual parthood does not entail x = y." },
       "expect": { "verdict": "necessitation-conflict", "mutual": true, "overlap": true }
     }
   ],

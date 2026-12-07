@@ -31,13 +31,13 @@ export function GroundStructureView(props: GroundStructureViewProps) {
   )
 }
 
-function Body({ doc, priorities }: GroundStructureViewProps) {
+function Body({ doc, priorities, analysis }: GroundStructureViewProps) {
   const loaded = useStructureDoc(doc, 'grounding-structure')
   if (!loaded.ok) return <StructureProblems problems={loaded.errors} />
-  return <Loaded doc={loaded.doc} priorities={priorities} />
+  return <Loaded doc={loaded.doc} priorities={priorities} analysis={analysis} />
 }
 
-function Loaded({ doc, priorities }: { readonly doc: GroundingStructureDoc; readonly priorities?: readonly string[] }) {
+function Loaded({ doc, priorities, analysis = true }: Omit<GroundStructureViewProps, 'doc'> & { readonly doc: GroundingStructureDoc }) {
   const t = useStructureMessages()
   const g = t.grounding
   const layout = useMemo(() => groundingLayout(doc), [doc])
@@ -83,9 +83,7 @@ function Loaded({ doc, priorities }: { readonly doc: GroundingStructureDoc; read
           <GroundingPicture doc={doc} layout={layout} report={report} shown={shown} />
           <Legend doc={doc} layout={layout} />
         </div>
-        <Answer question={g.question} notes={notes}>
-          {report.fullFoundations ? g.holds : g.fails}
-        </Answer>
+        {analysis && <Answer notes={notes}>{report.fullFoundations ? g.holds : g.fails}</Answer>}
       </div>
       {doc.priorities.length > 0 && (
         <div className="ca-gs-toggles" role="group" aria-label={g.priorities}>
@@ -109,10 +107,14 @@ function Loaded({ doc, priorities }: { readonly doc: GroundingStructureDoc; read
           })}
         </div>
       )}
-      <p className="ca-gs-note ca-small ca-muted">{g.finite}</p>
-      <Drawer>
-        <GroundsList doc={doc} report={report} symbol={symbol} />
-      </Drawer>
+      {analysis && (
+        <>
+          {doc.tails.length > 0 && <p className="ca-gs-note ca-small ca-muted">{g.finite}</p>}
+          <Drawer>
+            <GroundsList doc={doc} report={report} symbol={symbol} />
+          </Drawer>
+        </>
+      )}
     </>
   )
 }

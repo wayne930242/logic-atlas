@@ -9,11 +9,12 @@ afterEach(cleanup)
 describe('GroundStructureView', () => {
   it('draws S2 with boxes and says Full Foundations fails, naming the unfounded nodes', () => {
     const { container } = render(<GroundStructureView doc={getStructureCase('dixon-s2')} locale="en" />)
+    expect(container.querySelector('.ca-gs-answer')?.textContent).not.toMatch(/[?？]|^(Yes|No):/)
     expect(container.querySelectorAll('.ca-gs-box')).toHaveLength(4)
     expect(container.querySelectorAll('.ca-gs-link[data-kind="partial"]')).toHaveLength(4)
     expect(container.querySelectorAll('.ca-gs-link[data-kind="proper"]')).toHaveLength(2)
     expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-full-foundations')).toBe('false')
-    expect(container.querySelector('.ca-gs-headline')?.textContent).toContain('No:')
+    expect(container.querySelector('.ca-gs-headline')?.textContent).toContain('no full ground')
     expect(container.querySelector('[data-node="a0"]')?.getAttribute('data-unfounded')).toBe('true')
     expect(container.querySelector('[data-node="b"]')?.getAttribute('data-fundamental')).toBe('true')
     expect([...container.querySelectorAll('.ca-gs-legend li')].map((li) => li.getAttribute('data-kind'))).toEqual(['partial', 'proper', 'box'])
@@ -51,6 +52,17 @@ describe('GroundStructureView', () => {
     expect([...container.querySelectorAll('.ca-gs-tie')].map((p) => p.getAttribute('data-order'))).toEqual(['R1', 'R1', 'R1'])
   })
 
+  it('keeps the drawing, legend, priority controls and author caption without analysis', () => {
+    const { container } = render(<GroundStructureView doc={getStructureCase('bevan-h')} analysis={false} caption={<em>優先序</em>} />)
+    expect(container.querySelector('figcaption em')?.textContent).toBe('優先序')
+    expect(container.querySelector('.ca-gs-label')?.textContent).toContain('Bevan')
+    expect(container.querySelector('.ca-gs-legend li')).not.toBeNull()
+    fireEvent.click(container.querySelector('[data-priority="R2"]')!)
+    expect(container.querySelector('[data-order="R1"]')).not.toBeNull()
+    expect(container.querySelector('[data-order="R2"]')).toBeNull()
+    expect(container.querySelector('.ca-gs-answer, .ca-gs-note, details')).toBeNull()
+  })
+
   it('shows the problem of a document of the other kind', () => {
     const { container } = render(<GroundStructureView doc={getStructureCase('parthood-mutual')} locale="en" />)
     expect(container.querySelector('[role="alert"]')?.getAttribute('data-code')).toBe('wrong-kind')
@@ -82,6 +94,16 @@ describe('ParthoodView', () => {
     expect([...container.querySelectorAll('[data-atom="true"]')].map((g) => g.getAttribute('data-node'))).toEqual(['a', 'b', 'c'])
     expect(container.querySelector('[data-continues="z"]')).not.toBeNull()
     expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-pair')).toBe('a,a')
+    expect(container.querySelector('.ca-gs-answer')?.textContent).toContain('Atom a has only itself as a part')
+  })
+
+  it('keeps the caption and lets the reader change pairs without showing preset verdicts', () => {
+    const { container } = render(<ParthoodView doc={getStructureCase('parthood-atoms')} analysis={false} caption={<em>原子</em>} />)
+    fireEvent.click(container.querySelector('[data-preset="atom-self"]')!)
+    expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-pair')).toBe('a,a')
+    expect(container.querySelector('.ca-gs-legend')).not.toBeNull()
+    expect(container.querySelector('figcaption em')?.textContent).toBe('原子')
+    expect(container.querySelector('.ca-gs-answer, .ca-gs-preset-check, details')).toBeNull()
   })
 
   it('reports an unknown preset id', () => {

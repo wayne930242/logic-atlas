@@ -43,30 +43,24 @@ export const GROUND_EN: GroundMessages = {
   grounds: 'Grounds',
   identicalTo: (name: string) => `identical to ${name}`,
   assumesName: 'You must already know which individual the name picks out.',
-  relationQ: 'Can a relation distinguish them?',
-  groundsQ: 'Is there a full ground for this fact?',
-  propertyQ: 'Can a qualitative property tell these individuals apart?',
-  proposalQ: (name: string, same: boolean) => `Can the ${name} explain ${same ? 'this individual’s self-identity' : 'why these individuals differ'}?`,
-  alike: 'No: they share every qualitative property',
-  apart: 'Yes: only one has the property',
+  alike: 'They share every qualitative property.',
+  apart: 'At least one qualitative property belongs to one but not the other.',
   missing: 'There is no qualitative difference to explain their distinctness.',
   counted: 'They share every property counted by the identity condition.',
   distinctTest: 'The proposal needs a property that belongs to one but not the other.',
   identityTest: 'Meeting this condition does not by itself entail identity.',
-  relationYes: (r: string) => `Yes: the relation “${r}” tells them apart`,
-  relationNo: 'No: this relation does not distinguish them',
+  relationYes: (r: string) => `The relation “${r}” distinguishes them.`,
+  relationNo: 'No qualitative relation in the model weakly distinguishes them.',
   distanceWhy: 'They bear this relation to one another, but at least one does not bear it to itself.',
-  circularIdentity: (n: string) => `No: “identical to ${n}” assumes the answer`,
-  cycleQ: 'Does the explanation rely on the fact it set out to explain?',
-  cycleYes: 'Yes: the explanation comes full circle',
-  cycleNo: 'No: this derivation does not come full circle',
+  circularIdentity: (n: string) => `Using “identical to ${n}” to tell them apart presupposes that they differ.`,
+  cycleYes: 'The derivation uses the very fact it seeks to explain.',
+  cycleNo: 'The derivation contains no cycle.',
   circleMeaning: 'If nothing partially grounds itself, at least one premise must go.',
   separateMeaning: 'Blocking the circle does not justify the new premise.',
-  existGrounds: 'Yes: their respective existences suffice on this proposal',
+  existGrounds: 'On this proposal, their respective existences jointly ground their distinctness.',
   existMeaning: 'The grounds are their existences, not the fact that those existences differ.',
   presetSet: 'Set by this step',
-  noFullGround: 'No full ground',
-  answered: (label: string, value: string) => `${label}: ${value}`,
+  noFullGround: 'The current premises give no full ground for this fact.',
   propertiesHeading: 'Properties',
   qualitative: 'qualitative',
   haecceity: 'haecceity',
@@ -99,25 +93,25 @@ export const GROUND_EN: GroundMessages = {
   verdictColumn: 'Verdict',
   identityClause: 'Identity clause',
   distinctnessClause: 'Distinctness clause',
-  clauseHolds: 'ground obtains',
-  clauseFails: 'ground does not obtain',
+  clauseHolds: 'The ground obtains.',
+  clauseFails: 'The ground does not obtain.',
   proposalNames: { property: 'property proposal', weak: 'weak-discernibility proposal', existence: 'existence proposal' },
   verdict: VERDICT,
   verdictReason: (v: ProposalVerdict, same: boolean, necessitationOff: boolean): string => {
     switch (v) {
       case 'explained':
-        return same ? 'Yes: the proposal accounts for identity' : 'Yes: the proposal accounts for distinctness'
+        return same ? 'The proposal accounts for self-identity.' : 'The proposal accounts for the distinctness of the two individuals.'
       case 'offers-no-ground':
         return 'This position declines to give an explanatory criterion.'
       case 'no-ground':
-        if (necessitationOff) return 'No: identity no longer follows, but the difference remains unexplained'
-        return same ? 'No: it gives no reason for identity' : 'No: it gives no reason for distinctness'
+        if (necessitationOff) return 'Identity no longer follows, but the difference remains unexplained.'
+        return same ? 'The proposal does not account for self-identity.' : 'The proposal does not account for the distinctness of the two individuals.'
       case 'necessitation-conflict':
-        return 'It says they are one, although the case stipulates two'
+        return 'The proposal counts the two as one, although the case stipulates distinct individuals.'
       case 'trivial':
-        return 'it obtains only through non-qualitative properties or haecceities'
+        return 'The ground for this clause obtains only when non-qualitative properties count.'
       case 'same-ground':
-        return 'identity and distinctness have the same full ground'
+        return 'Identity and distinctness have the same full ground.'
     }
   },
   scopeNote: 'Only the properties and relations in this case are counted.',

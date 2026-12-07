@@ -17,9 +17,9 @@
       "id": "distinct",
       "label": { "zh-TW": "瓶子與漢堡", "en": "Bottle and burger" },
       "pair": ["bottle", "burger"],
-      "test": {
-        "zh-TW": "兩者互不為部分、也沒有共同的部分，這能說明它們為什麼相異嗎？",
-        "en": "Neither is part of the other and they share no part: does that account for their being two?"
+      "explanation": {
+        "zh-TW": "瓶子與漢堡互不為部分，已經符合相異條款。圖中也沒有兩者共同的部分。",
+        "en": "Neither the bottle nor the burger is part of the other, which suffices for the distinctness condition. They also share no part in the diagram."
       },
       "expect": { "verdict": "explained", "mutual": false, "overlap": false }
     },
@@ -27,9 +27,9 @@
       "id": "self",
       "label": { "zh-TW": "漢堡與自身", "en": "Burger and itself" },
       "pair": ["burger", "burger"],
-      "test": {
-        "zh-TW": "漢堡是自己的非真部分，這能說明它與自身同一嗎？",
-        "en": "The burger is an improper part of itself: does that account for its self-identity?"
+      "explanation": {
+        "zh-TW": "漢堡是它自己的部分，因此符合同一條款。",
+        "en": "The burger is part of itself and thus meets the identity condition."
       },
       "expect": { "verdict": "explained", "mutual": true }
     }

@@ -127,7 +127,7 @@ function CheckerLoaded(props: GroundCheckerProps & { readonly c: GroundCase; rea
       <div className="ca-ground-stage ca-ground-result" data-self-ground={String(a.selfGrounding.length > 0)}>
         <StructurePicture c={c} relations={Object.keys(reading?.premises ?? {}).some((key) => key.startsWith('def:'))} />
         <div>
-          <Headline question={groundText(state.active?.test, t.locale) ?? (isGrounds ? t.groundsQ : t.cycleQ)} note={note}>
+          <Headline note={state.mismatches?.length === 0 ? groundText(state.active?.explanation, t.locale) ?? note : note}>
             {existenceGrounds ? t.existGrounds : headline}
           </Headline>
           {a.chain && (

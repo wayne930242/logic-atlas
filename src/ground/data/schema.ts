@@ -167,7 +167,9 @@ export const presetSchema = z
     premises: premiseSettingsSchema.optional(),
     query: querySchema,
     show: z.array(sectionSchema).optional(),
-    /** The article step's question, shown above its computed answer. */
+    /** Prose accompanying the computed result while this preset is active. */
+    explanation: groundTextSchema.optional(),
+    /** Legacy prompt; accepted for documents written before 0.29, never displayed. */
     test: groundTextSchema.optional(),
     expect: z.union([pairExpectSchema, groundExpectSchema]),
   })

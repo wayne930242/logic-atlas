@@ -32,15 +32,14 @@ export const STRUCTURE_ZH = {
   modes: { grounding: '立基結構', parthood: '部分關係模型' },
   grounding: {
     figure: (n: number) => `立基結構，${n} 個節點`,
-    question: '每個非基礎的節點，都有一組只由基礎節點組成的完整立基嗎？',
-    holds: '有：每個非基礎節點都由基礎節點完整立基',
-    fails: '沒有：有節點找不到只由基礎節點組成的完整立基',
+    holds: '每個非基礎節點都有一組只含基礎節點的完整立基。',
+    fails: '有些非基礎節點沒有只含基礎節點的完整立基。',
     fundamental: '基礎節點：',
     noFundamental: '沒有基礎節點。',
     unfounded: '找不到這種立基的節點：',
     descent: '無窮下降：',
     noDescent: '沒有無窮下降。',
-    finite: '只畫出有限的前段；省略號代表其餘無窮多個節點，其間只假定完整切割與遞移性推得出的立基。',
+    finite: '省略號表示後面還有無窮多個節點。完整立基中的節點可以用它自己的完整立基取代，部分立基則可以沿著鏈逐步推得。除此之外，圖中不另假定其他立基關係。',
     legend: {
       full: '實線：上方節點由下方節點完整立基',
       partial: '虛線：部分立基',
@@ -59,15 +58,14 @@ export const STRUCTURE_ZH = {
   parthood: {
     figure: (n: number) => `部分關係模型，${n} 個個體`,
     selectIndividual: (name: string) => `選擇 ${name}`,
-    question: (a: string, b: string, same: boolean) => (same ? `部分關係提議能說明 ${a} 為什麼與自身同一嗎？` : `部分關係提議能說明 ${a} 與 ${b} 為什麼相異嗎？`),
     verdict: (v: ParthoodVerdict, same: boolean): string => {
       switch (v) {
         case 'explained':
-          return same ? '能：它是自己的部分，同一條款的立基成立' : '能：至少有一方不是另一方的部分'
+          return same ? '這個個體是自己的部分，符合同一條款。' : '至少有一方不是另一方的部分，因此符合相異條款。'
         case 'no-ground':
-          return '不能：它不是自己的部分，同一條款的立基不成立'
+          return '這個個體不是自己的部分，不符合同一條款。'
         case 'necessitation-conflict':
-          return '會把兩者判成同一個，但模型裡有兩個'
+          return '兩個個體互為部分，同一條款卻把它們判成同一個。'
       }
     },
     relation: (a: string, b: string, aInB: boolean, bInA: boolean) => `${a}${aInB ? '是' : '不是'} ${b} 的部分；${b}${bInA ? '是' : '不是'} ${a} 的部分。`,

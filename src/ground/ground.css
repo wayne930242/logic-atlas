@@ -34,11 +34,6 @@
 .ca-ground-evidence > .ca-ground-scroll {
   max-width: 100%;
 }
-.ca-ground-answer .ca-ground-question {
-  font-size: 1rem;
-  color: var(--foreground);
-  margin: 0 0 8px;
-}
 .ca-ground-properties small,
 .ca-ground-switch-label small {
   color: var(--muted-foreground);

@@ -18,15 +18,14 @@ export const STRUCTURE_EN: StructureMessages = {
   modes: { grounding: 'Grounding structure', parthood: 'Parthood model' },
   grounding: {
     figure: (n: number) => `Grounding structure, ${n} nodes`,
-    question: 'Is every non-fundamental node fully grounded by fundamental nodes alone?',
-    holds: 'Yes: every non-fundamental node is fully grounded by fundamental nodes',
-    fails: 'No: some node has no full ground made of fundamental nodes only',
+    holds: 'Fundamental nodes alone fully ground every non-fundamental node.',
+    fails: 'Some non-fundamental nodes have no full ground consisting solely of fundamental nodes.',
     fundamental: 'Fundamental nodes: ',
     noFundamental: 'No node is fundamental.',
     unfounded: 'Nodes without such a ground: ',
     descent: 'Infinite descent: ',
     noDescent: 'No infinite descent.',
-    finite: 'Only a finite front section is drawn; an ellipsis stands for the infinitely many other nodes, and only grounds that follow by Full Cut and transitivity are assumed among them.',
+    finite: 'Only the first few nodes are drawn. An ellipsis means the sequence continues indefinitely. A node in a full ground can be replaced by its own full ground, and a chain of partial grounds gives a further partial ground. No other grounding relations are assumed.',
     legend: {
       full: 'Solid line: the upper node is fully grounded by the lower',
       partial: 'Dashed: partially grounded',
@@ -45,15 +44,14 @@ export const STRUCTURE_EN: StructureMessages = {
   parthood: {
     figure: (n: number) => `Parthood model, ${n} individuals`,
     selectIndividual: (name: string) => `Select ${name}`,
-    question: (a: string, b: string, same: boolean) => (same ? `Can the parthood proposal account for ${a} being identical to itself?` : `Can the parthood proposal account for ${a} and ${b} being distinct?`),
     verdict: (v: ParthoodVerdict, same: boolean): string => {
       switch (v) {
         case 'explained':
-          return same ? 'Yes: it is part of itself, so the identity clause’s ground holds' : 'Yes: one of them is not part of the other'
+          return same ? 'This individual is part of itself and meets the identity condition.' : 'At least one individual is not part of the other, so the distinctness condition holds.'
         case 'no-ground':
-          return 'No: it is not part of itself, so the identity clause’s ground fails'
+          return 'This individual is not part of itself and does not meet the identity condition.'
         case 'necessitation-conflict':
-          return 'It would count the two as one, but the model has two'
+          return 'The two individuals are parts of each other, so the identity clause counts them as one.'
       }
     },
     relation: (a: string, b: string, aInB: boolean, bInA: boolean) => `${a} is ${aInB ? '' : 'not '}part of ${b}; ${b} is ${bInA ? '' : 'not '}part of ${a}.`,

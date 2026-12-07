@@ -53,7 +53,7 @@
       "show": ["verdicts", "controls"],
       "label": { "zh-TW": "一、找差異", "en": "1. Look for a difference" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "只看質性性質，能找出兩球哪裡不同嗎？", "en": "Does either sphere have a qualitative property the other lacks?" },
+      "explanation": { "zh-TW": "兩球都是銀製，都重五公斤，也都離一顆銀球十公尺。", "en": "Both are silver, weigh five kilograms and lie ten metres from a silver sphere." },
       "expect": { "shared": true, "propertyDiscernible": false, "clauses": { "property": { "distinctness": false } } }
     },
     {
@@ -61,7 +61,7 @@
       "show": ["verdicts", "controls"],
       "label": { "zh-TW": "二、查同一條件", "en": "2. Test the identity condition" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "兩球符合性質方案用來解釋同一的條件嗎？", "en": "Do the spheres meet the property proposal’s condition for identity?" },
+      "explanation": { "zh-TW": "只計質性性質時，兩球符合性質方案的同一條款。", "en": "Counting only qualitative properties satisfies the identity condition here." },
       "expect": { "clauses": { "property": { "identity": true } } }
     },
     {
@@ -70,7 +70,7 @@
       "label": { "zh-TW": "三、要求保證", "en": "3. Require a guarantee" },
       "premises": { "necessitation": "on" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "若完整立基保證結論，性質方案會把兩球判成什麼？", "en": "If full grounds guarantee the conclusion, what does the property proposal imply?" },
+      "explanation": { "zh-TW": "若完整立基保證結論，兩球性質相同就足以推出兩球同一。", "en": "With necessitation, the spheres’ shared properties entail identity." },
       "expect": { "proposals": { "property": "necessitation-conflict" } }
     },
     {
@@ -79,7 +79,7 @@
       "label": { "zh-TW": "不要求保證", "en": "Drop the guarantee" },
       "premises": { "necessitation": "off" },
       "query": { "kind": "pair", "pair": ["castor", "pollux"] },
-      "test": { "zh-TW": "放棄必然性，就能解釋兩球不同嗎？", "en": "Does dropping the guarantee explain their difference?" },
+      "explanation": { "zh-TW": "取消必然性，並不會讓兩球多出一項不同的性質。", "en": "Dropping necessitation does not give either sphere a property the other lacks." },
       "expect": { "proposals": { "property": "no-ground" } }
     },
     {
@@ -87,7 +87,7 @@
       "label": { "zh-TW": "存在靠實例", "en": "Existence by an instance" },
       "premises": { "existence": "quantified" },
       "query": { "kind": "cycle", "target": "castor = castor" },
-      "test": { "zh-TW": "用存在解釋 Castor 與自身同一，會循環嗎？", "en": "Does explaining Castor’s self-identity by existence lead in a circle?" },
+      "explanation": { "zh-TW": "Castor 與自身同一已是其存在的立基，不能再用其存在作非循環的解釋。", "en": "Castor’s self-identity already grounds its existence, so appealing to existence is circular." },
       "expect": { "selfGround": true, "selfGroundFact": "castor = castor", "chainRules": ["existential", "claim:existence-identity"] }
     },
     {
@@ -95,7 +95,7 @@
       "label": { "zh-TW": "存在是獨立性質", "en": "Existence as a primitive property" },
       "premises": { "existence": "predicate" },
       "query": { "kind": "cycle", "target": "castor = castor" },
-      "test": { "zh-TW": "把存在當成性質，還會循環嗎？", "en": "Does the circle survive if existence is a property?" },
+      "explanation": { "zh-TW": "若存在是獨立性質，Castor 的存在就不以它與自身同一為立基。", "en": "If existence is primitive, Castor’s existence does not depend on its self-identity." },
       "expect": { "selfGround": false, "fullGrounds": [["E(castor)"]] }
     },
     {
@@ -103,7 +103,7 @@
       "label": { "zh-TW": "存在仍靠實例", "en": "Existence still needs an instance" },
       "premises": { "existence": "predicate", "claim:existence-partial": "on" },
       "query": { "kind": "cycle", "target": "castor = castor" },
-      "test": { "zh-TW": "若存在性質也依賴同一的實例，還會循環嗎？", "en": "Does the circle return if existence still depends on an instance of identity?" },
+      "explanation": { "zh-TW": "若存在性質也依賴同一的實例，原來的循環就會再出現。", "en": "Grounding existence in an instance of identity restores the circle." },
       "expect": {
         "selfGround": true,
         "selfGroundFact": "castor = castor",

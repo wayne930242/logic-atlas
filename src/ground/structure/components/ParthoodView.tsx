@@ -45,7 +45,7 @@ function Body(props: ParthoodViewProps) {
   return <Loaded {...props} doc={doc} presetList={presets} />
 }
 
-function Loaded({ doc, presetList, pair, initialPreset }: Omit<ParthoodViewProps, 'doc'> & { readonly doc: ParthoodModelDoc; readonly presetList: readonly PairPreset[] }) {
+function Loaded({ doc, presetList, pair, initialPreset, analysis = true }: Omit<ParthoodViewProps, 'doc'> & { readonly doc: ParthoodModelDoc; readonly presetList: readonly PairPreset[] }) {
   const t = useStructureMessages()
   const tp = t.parthood
   const model = useMemo(() => parthoodModel(doc), [doc])
@@ -64,9 +64,10 @@ function Loaded({ doc, presetList, pair, initialPreset }: Omit<ParthoodViewProps
   const same = a === b
   const p = parthoodPair(model, a, b)
   const name = (id: string) => word(id) ?? doc.individuals.find((o) => o.id === id)?.symbol ?? id
-  const mismatches = preset === undefined ? undefined : checkStructureExpectations({ ...doc, presets: [preset], expect: undefined })
+  const mismatches = !analysis || preset === undefined ? undefined : checkStructureExpectations({ ...doc, presets: [preset], expect: undefined })
+  const explanation = mismatches?.length === 0 ? structureText(preset?.explanation, locale) : undefined
   const notes = [
-    same ? tp.self(name(a), p.aInB) : tp.relation(name(a), name(b), p.aInB, p.bInA),
+    explanation ?? (same ? tp.self(name(a), p.aInB) : tp.relation(name(a), name(b), p.aInB, p.bInA)),
     ...(same ? [] : [p.overlap ? `${tp.shared}${t.list(p.shared.map(name))}` : tp.noShared]),
     report.antisymmetry.holds ? tp.antisymmetric : tp.notAntisymmetric(name(report.antisymmetry.witness[0] as string), name(report.antisymmetry.witness[1] as string)),
     report.atoms.length > 0 ? `${tp.atoms}${t.list(report.atoms.map(name))}` : tp.noAtoms,
@@ -126,9 +127,7 @@ function Loaded({ doc, presetList, pair, initialPreset }: Omit<ParthoodViewProps
             {doc.continues.length > 0 && ` ${tp.continues}`}
           </p>
         </div>
-        <Answer question={structureText(preset?.test, t.locale) ?? tp.question(name(a), name(b), same)} notes={notes}>
-          {tp.verdict(p.verdict, same)}
-        </Answer>
+        {analysis && <Answer notes={notes}>{tp.verdict(p.verdict, same)}</Answer>}
       </div>
       {presetList.length > 0 && (
         <div className="ca-gs-presets">
@@ -146,28 +145,30 @@ function Loaded({ doc, presetList, pair, initialPreset }: Omit<ParthoodViewProps
           )}
         </div>
       )}
-      <Drawer>
-        <p>{tp.partsHeading}</p>
-        <ul className="ca-gs-parts">
-          {model.individuals.map((x) => (
-            <li key={x} data-whole={x}>
-              {tp.partsOf(
-                name(x),
-                t.list(report.relation.pairs.filter(([, w]) => w === x).map(([part]) => name(part))) || t.none,
-              )}
-            </li>
-          ))}
-        </ul>
-        <p>{tp.linesHeading}</p>
-        <ul>
-          {report.reduction.covers.map(([part, whole]) => (
-            <li key={`${part}-${whole}`}>{`${name(part)} < ${name(whole)}`}</li>
-          ))}
-          {report.reduction.mutual.map(([x, y]) => (
-            <li key={`${x}-${y}`}>{`${name(x)} ↔ ${name(y)}`}</li>
-          ))}
-        </ul>
-      </Drawer>
+      {analysis && (
+        <Drawer>
+          <p>{tp.partsHeading}</p>
+          <ul className="ca-gs-parts">
+            {model.individuals.map((x) => (
+              <li key={x} data-whole={x}>
+                {tp.partsOf(
+                  name(x),
+                  t.list(report.relation.pairs.filter(([, w]) => w === x).map(([part]) => name(part))) || t.none,
+                )}
+              </li>
+            ))}
+          </ul>
+          <p>{tp.linesHeading}</p>
+          <ul>
+            {report.reduction.covers.map(([part, whole]) => (
+              <li key={`${part}-${whole}`}>{`${name(part)} < ${name(whole)}`}</li>
+            ))}
+            {report.reduction.mutual.map(([x, y]) => (
+              <li key={`${x}-${y}`}>{`${name(x)} ↔ ${name(y)}`}</li>
+            ))}
+          </ul>
+        </Drawer>
+      )}
     </>
   )
 }
