@@ -9,7 +9,7 @@
 
 ## Package
 
-`logic-atlas` (0.29.1) ships ESM with type declarations and CSS files (`./causal/style.css`,
+`logic-atlas` (0.30.0) ships ESM with type declarations and CSS files (`./causal/style.css`,
 `./modal/style.css` for the [modal logic figures](#modal-logic-figures), and, unreleased,
 `./ground/style.css` for the [identity and grounding figures](#identity-and-grounding-figures)):
 [see the package entries](../README.md#entries).
@@ -691,7 +691,7 @@ document. Pass a document of the other kind and the figure reports `wrong-kind`.
 `checkStructureExpectations(doc)` returns the expectations the engine does not meet (empty when all
 hold); a host can fail its build on it. `structureCaseIds` and `listStructureCases()` list the cases:
 `dixon-s1`, `dixon-s2`, `dixon-s3`, `bevan-h`, `bevan-j`, `parthood-spheres`, `parthood-bottle-burger`,
-`parthood-mutual`, `parthood-atoms`.
+`parthood-mutual`, `parthood-atoms`, `bevan-fusion`.
 
 ### Documents
 

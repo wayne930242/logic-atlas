@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.30.0
+A tenth case in `logic-atlas/ground/structure/cases`, `bevan-fusion`, draws Bevan's infinitely descending chain of fusions (2025, §3, pp. 11–12) in his notation: each f(n) is the fusion of x_n and f(n+1), laid out like `parthood-atoms` (Varzi, Fig. 6). The `./ground/structure/cases` budget rises to 15.8 kB raw, 3.65 kB gzip (measured 14.3 kB, 3.3 kB).
+
 ## 0.29.1
 The first published release with the 0.29.0 changes below. The 0.29.0 tag was never published to npm: its release check failed because `CITATION.cff` still named 0.28.0.
 

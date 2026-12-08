@@ -1,0 +1,30 @@
+{
+  "kind": "parthood-model",
+  "id": "bevan-fusion",
+  "title": { "zh-TW": "無窮下降的融合鏈", "en": "An infinitely descending chain of fusions" },
+  "sources": [{ "cite": "bevan2025metaphysical", "pages": "§3, pp. 11–12" }, { "cite": "varzi2026mereology", "pages": "§3.4, Fig. 6 (layout)" }],
+  "individuals": [
+    { "id": "f0", "symbol": "f(0)" },
+    { "id": "f1", "symbol": "f(1)" },
+    { "id": "f2", "symbol": "f(2)" },
+    { "id": "x0", "symbol": "x_0" },
+    { "id": "x1", "symbol": "x_1" },
+    { "id": "x2", "symbol": "x_2" }
+  ],
+  "parts": [["f1", "f0"], ["x0", "f0"], ["f2", "f1"], ["x1", "f1"], ["x2", "f2"]],
+  "continues": ["f2"],
+  "columns": { "f0": 1, "x0": 0, "f1": 2, "x1": 1, "f2": 3, "x2": 2 },
+  "presets": [
+    {
+      "id": "whole-part",
+      "label": { "zh-TW": "相鄰的兩個融合", "en": "Two neighbouring fusions" },
+      "pair": ["f0", "f1"],
+      "explanation": {
+        "zh-TW": "f(1) 比 f(0) 少了 x₀，所以是 f(0) 的真部分；f(0) 卻不是 f(1) 的部分。",
+        "en": "f(1) lacks x₀, so it is a proper part of f(0); f(0) is not part of f(1)."
+      },
+      "expect": { "verdict": "explained", "mutual": false, "overlap": true }
+    }
+  ],
+  "expect": { "antisymmetric": true, "atoms": ["x0", "x1", "x2"] }
+}

@@ -4,8 +4,8 @@ import { checkStructureExpectations, parseStructureJson } from './load.ts'
 import { structureProblemText } from './problems.ts'
 
 describe('the bundled structure cases', () => {
-  it('are Dixon’s and Bevan’s structures and four parthood models', () => {
-    expect(structureCaseIds).toEqual(['bevan-h', 'bevan-j', 'dixon-s1', 'dixon-s2', 'dixon-s3', 'parthood-atoms', 'parthood-bottle-burger', 'parthood-mutual', 'parthood-spheres'])
+  it('are Dixon’s and Bevan’s structures and five parthood models', () => {
+    expect(structureCaseIds).toEqual(['bevan-fusion', 'bevan-h', 'bevan-j', 'dixon-s1', 'dixon-s2', 'dixon-s3', 'parthood-atoms', 'parthood-bottle-burger', 'parthood-mutual', 'parthood-spheres'])
     expect(() => getStructureCase('nope')).toThrow(/no structure case nope/)
   })
 

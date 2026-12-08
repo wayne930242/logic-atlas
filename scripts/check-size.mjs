@@ -37,7 +37,7 @@ export const BUDGETS = {
   // The structure build (vite.lib.ground-structure.config.ts) is not minified: 47.7 kB raw, 14.7 kB gzip; the nine
   // cases 12.7 kB, 2.9 kB, measured on the same tree, plus about 10%.
   './ground/structure': { raw: 52_500, gzip: 16_200 },
-  './ground/structure/cases': { raw: 13_900, gzip: 3_200 },
+  './ground/structure/cases': { raw: 15_800, gzip: 3_650 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
