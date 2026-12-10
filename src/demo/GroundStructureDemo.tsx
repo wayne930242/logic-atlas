@@ -7,8 +7,8 @@ import { GroundStructureView, ParthoodView, TruthmakerView } from '../ground/str
 
 const TEXT = {
   'zh-TW': {
-    heading: '立基結構、部分關係與使真者模型（logic-atlas/ground/structure）',
-    truthmaker: '使真者模型（TruthmakerView）',
+    heading: '立基結構、部分關係與真值製造者模型（logic-atlas/ground/structure）',
+    truthmaker: '真值製造者模型（TruthmakerView）',
     grounding: '立基結構（GroundStructureView）',
     groundingNote: 'Dixon，〈Infinite Descent〉，Raven 編《The Routledge Handbook of Metaphysical Grounding》（2020），圖 16.2；Bevan，〈Metaphysical Foundationalism〉，Philosophical Studies（2025），圖 1–2。',
     parthood: '部分關係模型（ParthoodView）',

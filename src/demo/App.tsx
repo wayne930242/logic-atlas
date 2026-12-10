@@ -100,7 +100,7 @@ const DEMO = {
     editor: '自己建模型',
     modal: '模態邏輯',
     ground: '同一性與立基',
-    groundStructure: '立基、部分關係與使真者',
+    groundStructure: '立基、部分關係與真值製造者',
     editorLink: '自己建一個因果模型',
     explorer: '元件瀏覽器',
     explorerLink: '元件瀏覽器：挑元件、調設定、複製寫法',

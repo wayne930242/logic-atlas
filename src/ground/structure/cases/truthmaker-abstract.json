@@ -1,7 +1,7 @@
 {
   "kind": "truthmaker-model",
   "id": "truthmaker-abstract",
-  "title": { "zh-TW": "Correia–Skiles 立基條件", "en": "Correia–Skiles grounding conditions" },
+  "title": { "zh-TW": "Fine 的真值製造者立基條件", "en": "Fine's truthmaker conditions on ground" },
   "sources": [
     { "cite": "Justin Zylstra, ‘Essence’, in The Routledge Handbook of Metaphysical Grounding (2020)", "pages": "330" },
     { "cite": "Kit Fine, ‘A Theory of Truthmaker Content II: Subject-matter, Common Content, Remainder and Ground’, Journal of Philosophical Logic 46 (2017)", "pages": "675–702" }

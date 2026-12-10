@@ -31,7 +31,7 @@ export const STRUCTURE_ZH = {
   presetMismatch: '結果與這一步的預期不同。',
   list: (xs: readonly string[]) => xs.join('、'),
   none: '沒有',
-  modes: { grounding: '立基結構', parthood: '部分關係模型', truthmaker: '使真者模型' },
+  modes: { grounding: '立基結構', parthood: '部分關係模型', truthmaker: '真值製造者模型' },
   truthmaker: { holds: '立基成立', fails: '立基不成立' },
   grounding: {
     figure: (n: number) => `立基結構，${n} 個節點`,
