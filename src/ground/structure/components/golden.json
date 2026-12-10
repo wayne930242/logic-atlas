@@ -26,5 +26,13 @@
  "ParthoodView/parthood-spheres:distinct/en": "ae089fa51fa927e0",
  "ParthoodView/parthood-spheres:distinct/zh-TW": "91df36063521f0d5",
  "ParthoodView/parthood-spheres:self/en": "fc59fe50debe36d3",
- "ParthoodView/parthood-spheres:self/zh-TW": "a52fab597e4fc148"
+ "ParthoodView/parthood-spheres:self/zh-TW": "a52fab597e4fc148",
+ "TruthmakerView/truthmaker-abstract:excess/en": "b00f8ea40127852d",
+ "TruthmakerView/truthmaker-abstract:excess/zh-TW": "37364c5a22b57eae",
+ "TruthmakerView/truthmaker-abstract:one-ground/en": "8af40f85e1c0e142",
+ "TruthmakerView/truthmaker-abstract:one-ground/zh-TW": "87bcb0db841a86d8",
+ "TruthmakerView/truthmaker-abstract:self/en": "7d6e2534b1faaff2",
+ "TruthmakerView/truthmaker-abstract:self/zh-TW": "dfe6f3aa7bcd172b",
+ "TruthmakerView/truthmaker-abstract:two-grounds/en": "72ff8b1c0422f6ff",
+ "TruthmakerView/truthmaker-abstract:two-grounds/zh-TW": "690a4493917303cb"
 }

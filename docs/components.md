@@ -9,7 +9,7 @@
 
 ## Package
 
-`logic-atlas` (0.30.0) ships ESM with type declarations and CSS files (`./causal/style.css`,
+`logic-atlas` (0.31.0) ships ESM with type declarations and CSS files (`./causal/style.css`,
 `./modal/style.css` for the [modal logic figures](#modal-logic-figures), and, unreleased,
 `./ground/style.css` for the [identity and grounding figures](#identity-and-grounding-figures)):
 [see the package entries](../README.md#entries).
@@ -670,28 +670,29 @@ Demo: `#/ground/lightcone` and `#/ground/identity-element`.
 
 ## Grounding structures and parthood models
 
-`logic-atlas/ground/structure` (unreleased) draws two published kinds of structure picture. It is a
+`logic-atlas/ground/structure` draws grounding structures, parthood models and truthmaker models. It is a
 third build (`vite.lib.ground-structure.config.ts`), apart from `logic-atlas/ground`, so neither entry
 loads the other's code. Its cases are `logic-atlas/ground/structure/cases` (CC BY 4.0), which the
 figures never import. Load the causal stylesheet and its own:
 
 ```mdx
-import { GroundStructureView, ParthoodView } from 'logic-atlas/ground/structure'
+import { GroundStructureView, ParthoodView, TruthmakerView } from 'logic-atlas/ground/structure'
 import { getStructureCase } from 'logic-atlas/ground/structure/cases'
 import 'logic-atlas/causal/style.css'
 import 'logic-atlas/ground/structure/style.css'
 
 <GroundStructureView client:visible doc={getStructureCase('dixon-s2')} />
 <ParthoodView client:visible doc={getStructureCase('parthood-mutual')} />
+<TruthmakerView client:visible doc={getStructureCase('truthmaker-abstract')} initialPreset="two-grounds" />
 ```
 
-Both figures take `doc` (a document value or its JSON text), `locale` and `caption`, render on the
+All three figures take `doc` (a document value or its JSON text), `locale` and `caption`, render on the
 server with the answer in the markup, and show each problem with its code when they cannot draw a
 document. Pass a document of the other kind and the figure reports `wrong-kind`.
 `checkStructureExpectations(doc)` returns the expectations the engine does not meet (empty when all
 hold); a host can fail its build on it. `structureCaseIds` and `listStructureCases()` list the cases:
 `dixon-s1`, `dixon-s2`, `dixon-s3`, `bevan-h`, `bevan-j`, `parthood-spheres`, `parthood-bottle-burger`,
-`parthood-mutual`, `parthood-atoms`, `bevan-fusion`.
+`parthood-mutual`, `parthood-atoms`, `bevan-fusion`, `truthmaker-abstract`.
 
 ### Documents
 
@@ -721,6 +722,12 @@ hold); a host can fail its build on it. `structureCaseIds` and `listStructureCas
 - `columns`; `presets` (`{ id, label, pair, test?, expect: { verdict?, mutual?, overlap? } }`);
   `expect` (`antisymmetric`, `atoms`).
 
+`kind: "truthmaker-model"` takes `id`, `title`, `sources` and these fields:
+
+- `atoms`: one to eight distinct atom IDs. A state is a set of atoms; fusion is union, and parthood is inclusion.
+- `statements`: `{ id, symbol, verifiers }`, where `verifiers` lists the states that exactly verify that statement, e.g. `[["s1"], ["s2"]]` for two verifiers, or `[["s1", "s2"]]` for their fusion alone.
+- `presets`: at least one `{ id, label, grounds, grounded, expect: { c1, c2, ground } }`. `grounds` names one or more statements; `grounded` names the statement they purport to ground.
+
 ### Figures
 
 - `GroundStructureView` (`doc`, `priorities?`): the structure top-down, grounded nodes above their
@@ -742,10 +749,16 @@ hold); a host can fail its build on it. `structureCaseIds` and `listStructureCas
   each other, so the proposal would count them as one). It also states whether P is antisymmetric,
   with the mutual pair when not, and which individuals are atoms (no part but themselves). Clicking
   two individuals picks a pair. The drawer lists each individual's parts and the lines drawn.
+- `TruthmakerView` (`doc`, `presets?`, `initialPreset?`): an Euler diagram compares the exact verifiers of the conjunction of the grounds with those of the grounded statement Ψ.
+  A dot in both regions counts as one verifier, including when the two sets coincide.
+  C1 holds if every fusion obtained by choosing one verifier from each ground verifies Ψ.
+  C2 holds if the fusion of all verifiers of each ground is a proper part of the fusion of all verifiers of Ψ.
+  Both are required for ground (Zylstra 2020, p. 330; Fine 2017, “A Theory of Truthmaker Content II”).
+  Pass `presets={false}` to hide the buttons, or an array of preset IDs to choose their order.
 
 ### Engine
 
 `analyzeGrounding` (fundamental nodes, Full Cut foundations, descent), `groundingIssues`,
-`partialGroundRelation`; `analyzeParthood`, `parthoodPair`, `parthoodRelation`; the shared relation
+`partialGroundRelation`; `analyzeTruthmaker(doc, { grounds, grounded })` (exact verifiers, fusions and the two checks); `analyzeParthood`, `parthoodPair`, `parthoodRelation`; the shared relation
 functions `checkRelation`, `checkAntisymmetry`, `transitiveClosure` and `transitiveReduction` (from
 `src/logic/relations.ts`); and `parseStructureJson`, `checkStructureDoc`, `checkStructureExpectations`.

@@ -58,7 +58,7 @@ export function StructureProblems({ problems }: { readonly problems: readonly St
 }
 
 /** The figure's kind and title, and the button that exports the drawn diagram as SVG. */
-export function StructureHead({ mode, title }: { readonly mode: 'grounding' | 'parthood'; readonly title?: string }) {
+export function StructureHead({ mode, title }: { readonly mode: 'grounding' | 'parthood' | 'truthmaker'; readonly title?: string }) {
   const t = useStructureMessages()
   return (
     <div className="ca-box-head">

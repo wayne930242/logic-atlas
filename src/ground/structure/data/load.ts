@@ -5,6 +5,7 @@ import type { GroundingReport, GroundingSpec } from '../engine/grounding.ts'
 import { analyzeGrounding, groundingIssues } from '../engine/grounding.ts'
 import type { ParthoodModel } from '../engine/parthood.ts'
 import { analyzeParthood, parthoodPair } from '../engine/parthood.ts'
+import { analyzeTruthmaker } from '../engine/truthmaker.ts'
 import type { StructureProblem } from './problems.ts'
 import { structureProblem } from './problems.ts'
 import type { GroundingStructureDoc, ParthoodModelDoc, StructureCaseDoc, StructureText } from './schema.ts'
@@ -41,14 +42,33 @@ export function parthoodModel(doc: ParthoodModelDoc): ParthoodModel {
 export function checkStructureDoc(doc: StructureCaseDoc): StructureProblem[] {
   const problems: StructureProblem[] = []
   const names = new Set<string>()
-  const add = (name: string, where: string) => {
-    if (names.has(name)) problems.push(structureProblem('duplicate-id', { id: name }, where))
-    names.add(name)
+  const add = (name: string, where: string, ids = names) => {
+    if (ids.has(name)) problems.push(structureProblem('duplicate-id', { id: name }, where))
+    ids.add(name)
   }
   const known = (name: string, where: string) => {
     if (!names.has(name)) problems.push(structureProblem('unknown-node', { id: name }, where))
   }
   const presetIds = new Set<string>()
+  if (doc.kind === 'truthmaker-model') {
+    const atoms = new Set<string>()
+    doc.atoms.forEach((id, k) => add(id, `atoms.${k}`, atoms))
+    doc.statements.forEach((s, k) => {
+      add(s.id, `statements.${k}.id`)
+      s.verifiers.forEach((state, i) => state.forEach((id, j) => {
+        if (!atoms.has(id)) problems.push(structureProblem('unknown-atom', { id }, `statements.${k}.verifiers.${i}.${j}`))
+      }))
+    })
+    const statement = (id: string, where: string) => {
+      if (!names.has(id)) problems.push(structureProblem('unknown-statement', { id }, where))
+    }
+    doc.presets.forEach((p, k) => {
+      add(p.id, `presets.${k}.id`, presetIds)
+      p.grounds.forEach((id, j) => statement(id, `presets.${k}.grounds.${j}`))
+      statement(p.grounded, `presets.${k}.grounded`)
+    })
+    return problems
+  }
   if (doc.kind === 'grounding-structure') {
     doc.nodes.forEach((n, k) => add(n.id, `nodes.${k}.id`))
     doc.tails.forEach((t, k) => add(t, `tails.${k}`))
@@ -68,8 +88,7 @@ export function checkStructureDoc(doc: StructureCaseDoc): StructureProblem[] {
     doc.continues.forEach((name, k) => known(name, `continues.${k}`))
     ;(doc.expect?.atoms ?? []).forEach((name, k) => known(name, `expect.atoms.${k}`))
     doc.presets.forEach((p, k) => {
-      if (presetIds.has(p.id)) problems.push(structureProblem('duplicate-id', { id: p.id }, `presets.${k}.id`))
-      presetIds.add(p.id)
+      add(p.id, `presets.${k}.id`, presetIds)
       p.pair.forEach((name, j) => known(name, `presets.${k}.pair.${j}`))
     })
   }
@@ -127,6 +146,13 @@ export function checkStructureExpectations(doc: StructureCaseDoc): StructureMism
     if (e.fullFoundations !== undefined && e.fullFoundations !== r.fullFoundations) miss('expect', 'fullFoundations', e.fullFoundations, r.fullFoundations)
     if (e.descent !== undefined && e.descent !== (r.descent !== undefined)) miss('expect', 'descent', e.descent, r.descent !== undefined)
     if (e.fundamental !== undefined && e.fundamental.join(',') !== r.fundamental.join(',')) miss('expect', 'fundamental', e.fundamental, r.fundamental)
+    return out
+  }
+  if (doc.kind === 'truthmaker-model') {
+    for (const p of doc.presets) {
+      const r = analyzeTruthmaker(doc, p)
+      for (const key of ['c1', 'c2', 'ground'] as const) if (p.expect[key] !== r[key]) miss(p.id, key, p.expect[key], r[key])
+    }
     return out
   }
   const m = parthoodModel(doc)

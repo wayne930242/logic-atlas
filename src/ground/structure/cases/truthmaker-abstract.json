@@ -1,0 +1,25 @@
+{
+  "kind": "truthmaker-model",
+  "id": "truthmaker-abstract",
+  "title": { "zh-TW": "Correia–Skiles 立基條件", "en": "Correia–Skiles grounding conditions" },
+  "sources": [
+    { "cite": "Justin Zylstra, ‘Essence’, in The Routledge Handbook of Metaphysical Grounding (2020)", "pages": "330" },
+    { "cite": "Kit Fine, ‘A Theory of Truthmaker Content II: Subject-matter, Common Content, Remainder and Ground’, Journal of Philosophical Logic 46 (2017)", "pages": "675–702" }
+  ],
+  "atoms": ["s1", "s2", "s3"],
+  "statements": [
+    { "id": "one", "symbol": "Φ", "verifiers": [["s1"]] },
+    { "id": "first", "symbol": "Φ₁", "verifiers": [["s1"]] },
+    { "id": "second", "symbol": "Φ₂", "verifiers": [["s3"]] },
+    { "id": "alternatives", "symbol": "Ψ", "verifiers": [["s1"], ["s2"]] },
+    { "id": "joint", "symbol": "Ψ", "verifiers": [["s1", "s3"]] },
+    { "id": "excess", "symbol": "Φ", "verifiers": [["s1", "s3"]] },
+    { "id": "single", "symbol": "Ψ", "verifiers": [["s1"]] }
+  ],
+  "presets": [
+    { "id": "one-ground", "label": { "zh-TW": "單一理由", "en": "One ground" }, "grounds": ["one"], "grounded": "alternatives", "expect": { "c1": true, "c2": true, "ground": true } },
+    { "id": "two-grounds", "label": { "zh-TW": "兩項理由", "en": "Two grounds" }, "grounds": ["first", "second"], "grounded": "joint", "expect": { "c1": true, "c2": true, "ground": true } },
+    { "id": "self", "label": { "zh-TW": "立基自己", "en": "Self-grounding" }, "grounds": ["alternatives"], "grounded": "alternatives", "expect": { "c1": true, "c2": false, "ground": false } },
+    { "id": "excess", "label": { "zh-TW": "理由多出內容", "en": "Excess content" }, "grounds": ["excess"], "grounded": "single", "expect": { "c1": false, "c2": false, "ground": false } }
+  ]
+}

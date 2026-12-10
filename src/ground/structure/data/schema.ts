@@ -98,7 +98,22 @@ export const parthoodModelSchema = z
   })
   .strict()
 
-export const structureCaseSchema = z.discriminatedUnion('kind', [groundingStructureSchema, parthoodModelSchema])
+export const truthmakerModelSchema = z.object({
+  kind: z.literal('truthmaker-model'), id: caseId, title: structureTextSchema, sources: sourcesSchema,
+  // At most 256 distinct unions in each intermediate conjunction.
+  atoms: z.array(id).min(1).max(8),
+  statements: z.array(z.object({ id, symbol: z.string().min(1), verifiers: z.array(z.array(id)) }).strict()).min(1),
+  presets: z.array(z.object({
+    id: caseId, label: structureTextSchema, grounds: z.array(id).min(1), grounded: id,
+    expect: z.object({ c1: z.boolean(), c2: z.boolean(), ground: z.boolean() }).strict(),
+  }).strict()).min(1),
+}).strict()
+
+export type TruthmakerModelDoc = z.infer<typeof truthmakerModelSchema>
+export type TruthmakerModelInput = z.input<typeof truthmakerModelSchema>
+export type TruthmakerPreset = TruthmakerModelDoc['presets'][number]
+
+export const structureCaseSchema = z.discriminatedUnion('kind', [groundingStructureSchema, parthoodModelSchema, truthmakerModelSchema])
 
 export type StructureText = z.infer<typeof structureTextSchema>
 export type GroundingStructureDoc = z.infer<typeof groundingStructureSchema>

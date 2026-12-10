@@ -12,6 +12,8 @@ const ZH_PROBLEMS: StructureProblemWording = {
     schema: (p) => p.message['zh-TW'],
     'wrong-kind': (p) => `這個圖畫的是 ${p.expected} 文件，不是 ${p.got}`,
     'duplicate-id': (p) => `${p.id} 用了兩次`,
+    'unknown-atom': (p) => `沒有原子狀態 ${p.id}`,
+    'unknown-statement': (p) => `沒有語句 ${p.id}`,
     'unknown-node': (p) => `沒有節點或個體 ${p.id}`,
     'unknown-preset': (p) => `沒有預設 ${p.id}`,
     'ground-cycle': (p) => `${p.node} 部分立基自身，但立基是非自反的（只有省略號可以列自己）`,
@@ -29,7 +31,8 @@ export const STRUCTURE_ZH = {
   presetMismatch: '結果與這一步的預期不同。',
   list: (xs: readonly string[]) => xs.join('、'),
   none: '沒有',
-  modes: { grounding: '立基結構', parthood: '部分關係模型' },
+  modes: { grounding: '立基結構', parthood: '部分關係模型', truthmaker: '使真者模型' },
+  truthmaker: { holds: '立基成立', fails: '立基不成立' },
   grounding: {
     figure: (n: number) => `立基結構，${n} 個節點`,
     holds: '每個非基礎節點都有一組只含基礎節點的完整立基。',

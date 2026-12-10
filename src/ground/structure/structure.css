@@ -77,6 +77,28 @@
 
 /* ---- diagrams ---- */
 
+.ca-gs-region rect {
+  fill: var(--ca-amber-fill);
+  stroke: var(--ca-amber);
+  stroke-width: 1.5;
+}
+.ca-gs-region[data-region='right'] rect {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-dasharray: 5 3;
+}
+.ca-gs-region[data-region='both'] rect {
+  stroke: var(--foreground);
+}
+.ca-gs-truthmaker .ca-gs-answer p {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.ca-gs-truthmaker .ca-gs-answer p:nth-of-type(2),
+.ca-gs-truthmaker .ca-gs-answer p:nth-last-of-type(2) {
+  margin-top: 10px;
+}
+
 svg.ca-gs-svg {
   max-width: 100%;
   height: auto;

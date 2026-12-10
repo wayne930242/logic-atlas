@@ -55,9 +55,11 @@ describe('logic-atlas/ground/structure', () => {
         "PARTHOOD_VERDICTS",
         "ParthoodView",
         "STRUCTURE_PROBLEMS_EN",
+        "TruthmakerView",
         "analyzeGrounding",
         "analyzeParthood",
         "analyzeStructureGrounding",
+        "analyzeTruthmaker",
         "checkAntisymmetry",
         "checkRelation",
         "checkStructureDoc",
@@ -76,6 +78,7 @@ describe('logic-atlas/ground/structure', () => {
         "structureText",
         "transitiveClosure",
         "transitiveReduction",
+        "truthmakerModelSchema",
       ]
     `)
   })

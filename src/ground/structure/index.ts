@@ -8,6 +8,11 @@ export type { GroundStructureViewProps } from './components/GroundStructureView.
 export { GroundStructureView } from './components/GroundStructureView.tsx'
 export type { ParthoodViewProps } from './components/ParthoodView.tsx'
 export { ParthoodView } from './components/ParthoodView.tsx'
+export { TruthmakerView } from './components/TruthmakerView.tsx'
+export type { TruthmakerViewProps } from './components/TruthmakerView.tsx'
+export { analyzeTruthmaker } from './engine/truthmaker.ts'
+export type { TruthmakerReport } from './engine/truthmaker.ts'
+export type { TruthmakerModelDoc, TruthmakerModelInput, TruthmakerPreset } from './data/schema.ts'
 export type { StructureCommonProps, StructureDocInput } from './components/frame.tsx'
 
 export type { Locale } from '../../components/i18n/messages.ts'
@@ -18,7 +23,7 @@ export { MAX_STRUCTURE_DOC_CHARS, analyzeStructureGrounding, checkStructureDoc, 
 export type { StructureProblem, StructureProblemCode, StructureProblemParams } from './data/problems.ts'
 export { STRUCTURE_PROBLEMS_EN, structureProblemText } from './data/problems.ts'
 export type { GroundingStructureDoc, GroundingStructureInput, PairPreset, ParthoodModelDoc, ParthoodModelInput, StructureCaseDoc, StructureCaseInput, StructureText } from './data/schema.ts'
-export { groundingStructureSchema, parthoodModelSchema, structureCaseSchema } from './data/schema.ts'
+export { groundingStructureSchema, parthoodModelSchema, structureCaseSchema, truthmakerModelSchema } from './data/schema.ts'
 
 export type { GroundingIssue, GroundingReport, GroundingSpec } from './engine/grounding.ts'
 export { analyzeGrounding, groundingIssues, partialGroundRelation } from './engine/grounding.ts'

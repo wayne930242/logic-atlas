@@ -34,10 +34,9 @@ export const BUDGETS = {
   './ground/spacetime/cases': { raw: 1_600, gzip: 920 },
   // Section IV, fetched on demand apart from the synchronous cases registry (minified): 3.1 kB raw, 1.6 kB gzip.
   './ground/cases (identity comparison)': { raw: 3_400, gzip: 1_800 },
-  // The structure build (vite.lib.ground-structure.config.ts) is not minified: 47.7 kB raw, 14.7 kB gzip; the nine
-  // cases 12.7 kB, 2.9 kB, measured on the same tree, plus about 10%.
-  './ground/structure': { raw: 52_500, gzip: 16_200 },
-  './ground/structure/cases': { raw: 15_800, gzip: 3_650 },
+  // With TruthmakerView: 55.7 kB raw, 16.8 kB gzip; eleven cases: 16.4 kB, 3.9 kB. Allow about 10%.
+  './ground/structure': { raw: 61_300, gzip: 18_500 },
+  './ground/structure/cases': { raw: 18_000, gzip: 4_250 },
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')

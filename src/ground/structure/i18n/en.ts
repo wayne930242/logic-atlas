@@ -15,7 +15,8 @@ export const STRUCTURE_EN: StructureMessages = {
   presetMismatch: 'The result differs from what this step expects.',
   list: (xs: readonly string[]) => xs.join(', '),
   none: 'none',
-  modes: { grounding: 'Grounding structure', parthood: 'Parthood model' },
+  modes: { grounding: 'Grounding structure', parthood: 'Parthood model', truthmaker: 'Truthmaker model' },
+  truthmaker: { holds: 'Ground', fails: 'Not ground' },
   grounding: {
     figure: (n: number) => `Grounding structure, ${n} nodes`,
     holds: 'Fundamental nodes alone fully ground every non-fundamental node.',

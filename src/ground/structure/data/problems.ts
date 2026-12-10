@@ -12,6 +12,8 @@ export interface StructureProblemParams {
   readonly 'wrong-kind': { readonly expected: string; readonly got: string }
   readonly 'duplicate-id': { readonly id: string }
   readonly 'unknown-node': { readonly id: string }
+  readonly 'unknown-atom': { readonly id: string }
+  readonly 'unknown-statement': { readonly id: string }
   readonly 'unknown-preset': { readonly id: string }
   /** A node partially grounds itself (only a tail may list itself among its grounds). */
   readonly 'ground-cycle': { readonly node: string }
@@ -42,6 +44,8 @@ export const STRUCTURE_PROBLEMS_EN: StructureProblemWording = {
     schema: (p) => p.message.en,
     'wrong-kind': (p) => `this figure draws a ${p.expected} document, not a ${p.got}`,
     'duplicate-id': (p) => `${p.id} is used twice`,
+    'unknown-atom': (p) => `no atom ${p.id}`,
+    'unknown-statement': (p) => `no statement ${p.id}`,
     'unknown-node': (p) => `no node or individual ${p.id}`,
     'unknown-preset': (p) => `no preset ${p.id}`,
     'ground-cycle': (p) => `${p.node} partially grounds itself; ground is irreflexive (only a tail may list itself)`,

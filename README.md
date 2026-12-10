@@ -52,7 +52,7 @@ There is no root export: choose `logic-atlas/causal`, `logic-atlas/modal` or `lo
 | `logic-atlas/modal` | Modal-logic figures: `IntensionTable`, `KripkeView`, `FrameConditions`, `StrictImplication`, `TcsCheck`, `SphereView`, `SurgeryVsSimilarity`; `parseModalJson`; the modal engine (see [Modal logic figures](docs/components.md#modal-logic-figures)) |
 | `logic-atlas/ground` | Identity and grounding figures: `StructureView`, `DiscernibilityPanel`, `ProposalTable`, `GroundChecker`; `parseGroundJson`, `checkPresets`; the ground engine (see [Identity and grounding figures](docs/components.md#identity-and-grounding-figures)) |
 | `logic-atlas/ground/cases` | The bundled ground cases: `getGroundCase`, `groundCaseIds`, `listGroundCases` |
-| `logic-atlas/ground/structure` | Grounding-structure pictures and parthood Hasse diagrams: `GroundStructureView`, `ParthoodView`; `parseStructureJson`, `checkStructureExpectations`; their engine (see [Grounding structures and parthood models](docs/components.md#grounding-structures-and-parthood-models)) |
+| `logic-atlas/ground/structure` | Grounding structures, parthood Hasse diagrams and truthmaker sets: `GroundStructureView`, `ParthoodView`, `TruthmakerView`; `parseStructureJson`, `checkStructureExpectations`; their engine (see [Grounding structures and parthood models](docs/components.md#grounding-structures-and-parthood-models)) |
 | `logic-atlas/ground/structure/cases` | The bundled structure cases: `getStructureCase`, `structureCaseIds`, `listStructureCases` |
 | `logic-atlas/ground/pairing` | Finite diagrams: `IdentityHypotheses`, `CorrespondenceView`, `ParticleArrangements`; `classifications`, `checkCorrespondence`, `removeCorrespondents`, `particleOrbits` (see [Identity and grounding figures](docs/components.md#identity-and-grounding-figures)) |
 | `logic-atlas/ground/pairing/cases` | The bundled pairing cases: `matchingCases`, `correspondenceCases`, `particleCase` |
@@ -81,16 +81,16 @@ There is no root export: choose `logic-atlas/causal`, `logic-atlas/modal` or `lo
 Please cite logic-atlas when using it for research or teaching.
 The citation is also available in [CITATION.cff](CITATION.cff) and the `CiteBlock` component.
 
-> 洪偉（Wei Hung）（2026）。logic-atlas（0.30.0 版）。https://github.com/wayne930242/logic-atlas
+> 洪偉（Wei Hung）（2026）。logic-atlas（0.31.0 版）。https://github.com/wayne930242/logic-atlas
 
-> Hung, W. (2026). logic-atlas (Version 0.30.0) [Software and dataset]. https://github.com/wayne930242/logic-atlas
+> Hung, W. (2026). logic-atlas (Version 0.31.0) [Software and dataset]. https://github.com/wayne930242/logic-atlas
 
 ```bibtex
 @software{hung_causal_atlas_2026,
   author  = {Hung, Wei},
   title   = {logic-atlas},
   year    = {2026},
-  version = {0.30.0},
+  version = {0.31.0},
   url     = {https://github.com/wayne930242/logic-atlas},
   note    = {Code: MIT; data and teaching text: CC BY 4.0}
 }

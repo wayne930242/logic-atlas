@@ -7,10 +7,16 @@ import { goldenSuite } from '../../../components/golden/harness.ts'
 import { GroundStructureView } from './GroundStructureView.tsx'
 import { ParthoodView } from './ParthoodView.tsx'
 
-const subjects: Record<string, Record<string, () => ReactNode>> = { GroundStructureView: {}, ParthoodView: {} }
+import { TruthmakerView } from './TruthmakerView.tsx'
+
+const subjects: Record<string, Record<string, () => ReactNode>> = { GroundStructureView: {}, ParthoodView: {}, TruthmakerView: {} }
 for (const doc of listStructureCases()) {
   if (doc.kind === 'grounding-structure') {
     ;(subjects.GroundStructureView as Record<string, () => ReactNode>)[doc.id] = () => <GroundStructureView doc={doc} />
+    continue
+  }
+  if (doc.kind === 'truthmaker-model') {
+    for (const p of doc.presets) subjects.TruthmakerView![`${doc.id}:${p.id}`] = () => <TruthmakerView doc={doc} initialPreset={p.id} />
     continue
   }
   for (const p of doc.presets ?? []) (subjects.ParthoodView as Record<string, () => ReactNode>)[`${doc.id}:${p.id}`] = () => <ParthoodView doc={doc} initialPreset={p.id} />

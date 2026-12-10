@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.0
+`TruthmakerView` draws exact verifier sets for a `truthmaker-model` in `logic-atlas/ground/structure`.
+The `truthmaker-abstract` case compares one ground, joint grounds, self-grounding and excess content; each preset checks verifier inclusion and proper parthood of the fusions separately.
+The structure and case entry budgets now allow 61.3/18.5 kB and 18.0/4.25 kB (raw/gzip), respectively, for the third figure and eleventh case.
+
 ## 0.30.0
 A tenth case in `logic-atlas/ground/structure/cases`, `bevan-fusion`, draws Bevan's infinitely descending chain of fusions (2025, §3, pp. 11–12) in his notation: each f(n) is the fusion of x_n and f(n+1), laid out like `parthood-atoms` (Varzi, Fig. 6). The `./ground/structure/cases` budget rises to 15.8 kB raw, 3.65 kB gzip (measured 14.3 kB, 3.3 kB).
 
