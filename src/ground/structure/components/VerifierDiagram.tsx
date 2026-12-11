@@ -22,7 +22,8 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
   const loops = [...(grounds.length > 1 ? grounds : []), conjunction, target]
   const fusions = [...grounds.map((g, i) => ({ ...g, state: r.comparisons[i]!.fusion })), { ...target, state: r.groundedFusion }]
   // Atoms keep their document-wide places, but a claim shows only the atoms its verifiers use.
-  const shown = new Set([...loops.flatMap(l => l.states.flat()), ...fusions.flatMap(f => f.state)])
+  // Every verifier lies inside some fusion, so the fusions name all used atoms.
+  const shown = new Set(fusions.flatMap(f => f.state))
   const emptyRow = loops.some(l => l.states.some(s => !s.length)) || fusions.some(f => !f.state.length)
   const emptyPoint = { x: (bounds.left + bounds.right) / 2, y: bounds.bottom + fusionRadius(1) }
   const bottom = emptyRow ? emptyPoint.y + fusionRadius(1) + 12 : bounds.bottom
