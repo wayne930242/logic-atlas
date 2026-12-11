@@ -21,6 +21,8 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
   const conjunction: Layer = { role: 'conjunction', label: left, ink: 'var(--foreground)', states: r.conjunction }
   const loops = [...(grounds.length > 1 ? grounds : []), conjunction, target]
   const fusions = [...grounds.map((g, i) => ({ ...g, state: r.comparisons[i]!.fusion })), { ...target, state: r.groundedFusion }]
+  // Atoms keep their document-wide places, but a claim shows only the atoms its verifiers use.
+  const shown = new Set([...loops.flatMap(l => l.states.flat()), ...fusions.flatMap(f => f.state)])
   const emptyRow = loops.some(l => l.states.some(s => !s.length)) || fusions.some(f => !f.state.length)
   const emptyPoint = { x: (bounds.left + bounds.right) / 2, y: bounds.bottom + fusionRadius(1) }
   const bottom = emptyRow ? emptyPoint.y + fusionRadius(1) + 12 : bounds.bottom
@@ -72,7 +74,7 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
         <path data-verifier={l.role} className="ca-gs-verifier" style={inkStyle(l.ink)} d={d} strokeWidth="1.8" />
       </Inspectable>
     }))}
-    {[...points].map(([atom, p]) => <g key={atom} className="ca-gs-plane-atom">
+    {[...points].filter(([atom]) => shown.has(atom)).map(([atom, p]) => <g key={atom} className="ca-gs-plane-atom">
       <circle cx={p.x} cy={p.y} r="3.4" className="ca-gs-dot" />
     </g>)}
     {emptyRow && <text x={emptyPoint.x} y={emptyPoint.y+5} textAnchor="middle" className="ca-gs-name">∅</text>}

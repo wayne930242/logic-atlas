@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.31.1
+`TruthmakerView` shows only the atoms the selected claim's verifiers use; unused atoms of the case no longer appear as isolated dots.
+
 ## 0.31.0
 `TruthmakerView` draws exact verifiers as loops around shared atoms and each statement’s fusion as a region in `logic-atlas/ground/structure`.
 The `truthmaker-abstract` case compares two grounds with Ψ in three selectable claims. It shows the conjunction’s verifier loop and checks proper parthood for each ground separately: in the third claim only the second ground fails that check.

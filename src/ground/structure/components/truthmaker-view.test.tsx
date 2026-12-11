@@ -10,15 +10,15 @@ afterEach(cleanup)
 describe('two grounds in the truthmaker figure', () => {
   it('switches between the three claims and shows the condition on each ground separately', () => {
     const { container, getByRole } = render(<TruthmakerView doc={doc} />)
-    for (const [name, targetLoops, c1, proper, ground] of [
-      ['Fine 的理論', 2, true, [true, true], true],
-      ['條件一不滿足', 1, false, [true, true], false],
-      ['條件二不滿足', 2, true, [true, false], false],
+    for (const [name, targetLoops, c1, proper, ground, dots] of [
+      ['Fine 的理論', 2, true, [true, true], true, 3],
+      ['條件一不滿足', 1, false, [true, true], false, 3],
+      ['條件二不滿足', 2, true, [true, false], false, 2],
     ] as const) {
       const button = getByRole('button', { name })
       fireEvent.click(button)
       expect(button.getAttribute('aria-pressed')).toBe('true')
-      expect(container.querySelectorAll('.ca-gs-plane-atom circle')).toHaveLength(3)
+      expect(container.querySelectorAll('.ca-gs-plane-atom circle')).toHaveLength(dots)
       expect(container.querySelectorAll('[data-verifier="conjunction"]')).toHaveLength(1)
       expect(container.querySelectorAll('[data-verifier="target"]')).toHaveLength(targetLoops)
       expect(container.querySelectorAll('[data-fusion="ground"]')).toHaveLength(2)
