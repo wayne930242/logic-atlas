@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render } from '@testing-library/react'
+import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { getStructureCase } from '../cases/index.ts'
 import { TruthmakerView } from './TruthmakerView.tsx'
@@ -7,30 +7,29 @@ import { TruthmakerView } from './TruthmakerView.tsx'
 const doc = getStructureCase('truthmaker-abstract')
 afterEach(cleanup)
 
-describe('truthmaker contours on a common atom plane', () => {
-  it('keeps all atoms in place while switching between containment, coincidence and excess', () => {
-    const { container } = render(<TruthmakerView doc={doc} />)
-    const dots = () => [...container.querySelectorAll('[data-atom]')].map(n => [n.getAttribute('data-atom'), n.querySelector('circle')?.getAttribute('cx'), n.querySelector('circle')?.getAttribute('cy')])
-    const original = dots()
-    expect(original.map(p => p[0])).toEqual(['s1', 's2', 's3'])
-    for (const [id, grounded, grounds, conjunction, target, answer] of [
-      ['one-ground', 's1,s2', ['s1'], ['s1'], ['s1', 's2'], 'true'],
-      ['two-grounds', 's1,s3', ['s1', 's3'], ['s1,s3'], ['s1,s3'], 'true'],
-      ['self', 's1,s2', ['s1,s2'], ['s1', 's2'], ['s1', 's2'], 'false'],
-      ['excess', 's1', ['s1,s3'], ['s1,s3'], ['s1'], 'false'],
-    ] as const) {
-      fireEvent.click(container.querySelector(`[data-preset="${id}"]`)!)
-      expect(dots()).toEqual(original)
-      expect(container.querySelector('[data-fusion="target"]')?.getAttribute('data-members')).toBe(grounded)
-      const groundCurves = [...container.querySelectorAll('[data-fusion="ground"]')]
-      expect(groundCurves.map(n => n.getAttribute('data-members'))).toEqual(grounds)
-      const curves = (role: string) => [...container.querySelectorAll(`[data-verifier="${role}"]`)]
-      expect(curves('conjunction').map(n => n.getAttribute('data-members'))).toEqual(conjunction)
-      expect(curves('target').map(n => n.getAttribute('data-members'))).toEqual(target)
-      expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-ground')).toBe(answer)
-      // Coincident fusions have the same members but two separately visible ink tracks.
-      if (id === 'self') expect(groundCurves[0]?.getAttribute('d')).not.toBe(container.querySelector('[data-fusion="target"]')?.getAttribute('d'))
-    }
-    expect(container.querySelector('.ca-gs-answer')?.textContent).toContain('條件一: {s₁⊔s₃} ⊆ {s₁}  ✗')
+describe('fixed truthmaker figures', () => {
+  it.each([
+    ['both', 1, 2, true, true], ['fails-c1', 1, 1, false, true], ['fails-c2', 2, 2, true, false],
+  ] as const)('%s: unnamed atoms, separate verifier loops and fusion contours', (id, phi, psi, c1, c2) => {
+    const { container } = render(<TruthmakerView doc={doc} initialPreset={id} presets={false} />)
+    expect(container.querySelector('[data-preset], [role="alert"]')).toBeNull()
+    expect(container.querySelectorAll('.ca-gs-plane-atom circle')).toHaveLength(2)
+    expect(container.querySelectorAll('.ca-gs-plane-atom text')).toHaveLength(0)
+    expect(container.querySelectorAll('[data-verifier="conjunction"]')).toHaveLength(phi)
+    expect(container.querySelectorAll('[data-verifier="target"]')).toHaveLength(psi)
+    expect(container.querySelectorAll('[data-fusion]')).toHaveLength(2)
+    expect(container.textContent).toContain(`第一個條件：|Φ| ⊆ |Ψ|  ${c1 ? '✓' : '✗'}`)
+    expect(container.textContent).toContain(`第二個條件：⊔|Ψ| ⊐ ⊔|Φ|  ${c2 ? '✓' : '✗'}`)
+    expect(container.textContent).toContain('Φ 的驗證者')
+    expect(container.textContent).toContain('Ψ 的驗證者')
+    expect(container.textContent).not.toContain('Fine')
+  })
+  it.each(['en', 'zh-TW'] as const)('never prints internal atom ids, even in %s SVG attributes and accessible names', locale => {
+    if (doc.kind !== 'truthmaker-model') throw new Error(doc.kind)
+    const renamed = { ...doc, atoms: doc.atoms.map(a => `hidden_${a}`), statements: doc.statements.map(s => ({ ...s, verifiers: s.verifiers.map(v => v.map(a => `hidden_${a}`)) })) }
+    const { container } = render(<TruthmakerView doc={renamed} presets={false} locale={locale} />)
+    expect(container.innerHTML).not.toMatch(/hidden_|s[₁₂₃]/)
+    expect(container.querySelector('[role="alert"]')).toBeNull()
+    if (locale === 'en') expect(container.textContent).toContain('verifier of Φ')
   })
 })

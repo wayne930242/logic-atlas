@@ -27,12 +27,10 @@
  "ParthoodView/parthood-spheres:distinct/zh-TW": "91df36063521f0d5",
  "ParthoodView/parthood-spheres:self/en": "fc59fe50debe36d3",
  "ParthoodView/parthood-spheres:self/zh-TW": "a52fab597e4fc148",
- "TruthmakerView/truthmaker-abstract:excess/en": "d2fd79a284553955",
- "TruthmakerView/truthmaker-abstract:excess/zh-TW": "52334b3962dc7996",
- "TruthmakerView/truthmaker-abstract:one-ground/en": "a7e784322113f204",
- "TruthmakerView/truthmaker-abstract:one-ground/zh-TW": "0be6cdce61b81978",
- "TruthmakerView/truthmaker-abstract:self/en": "ca93e9428bf5f3b5",
- "TruthmakerView/truthmaker-abstract:self/zh-TW": "85420ecc0ca0b53b",
- "TruthmakerView/truthmaker-abstract:two-grounds/en": "6d89d0e067ff735a",
- "TruthmakerView/truthmaker-abstract:two-grounds/zh-TW": "901b12b03b214700"
+ "TruthmakerView/truthmaker-abstract:both/en": "e7cfa001b090e96d",
+ "TruthmakerView/truthmaker-abstract:both/zh-TW": "cb8b806dffe1bf37",
+ "TruthmakerView/truthmaker-abstract:fails-c1/en": "480068124e214c46",
+ "TruthmakerView/truthmaker-abstract:fails-c1/zh-TW": "7371c44e18770e3c",
+ "TruthmakerView/truthmaker-abstract:fails-c2/en": "d3895521c4b81d49",
+ "TruthmakerView/truthmaker-abstract:fails-c2/zh-TW": "977b51a66d11c259"
 }

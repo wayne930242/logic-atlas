@@ -6,20 +6,16 @@
     { "cite": "Justin Zylstra, ‘Essence’, in The Routledge Handbook of Metaphysical Grounding (2020)", "pages": "330" },
     { "cite": "Kit Fine, ‘A Theory of Truthmaker Content II: Subject-matter, Common Content, Remainder and Ground’, Journal of Philosophical Logic 46 (2017)", "pages": "675–702" }
   ],
-  "atoms": ["s1", "s2", "s3"],
+  "atoms": ["a", "b"],
   "statements": [
-    { "id": "one", "symbol": "Φ", "verifiers": [["s1"]] },
-    { "id": "first", "symbol": "Φ₁", "verifiers": [["s1"]] },
-    { "id": "second", "symbol": "Φ₂", "verifiers": [["s3"]] },
-    { "id": "alternatives", "symbol": "Ψ", "verifiers": [["s1"], ["s2"]] },
-    { "id": "joint", "symbol": "Ψ", "verifiers": [["s1", "s3"]] },
-    { "id": "excess", "symbol": "Φ", "verifiers": [["s1", "s3"]] },
-    { "id": "single", "symbol": "Ψ", "verifiers": [["s1"]] }
+    { "id": "one", "symbol": "Φ", "verifiers": [["a"]] },
+    { "id": "either", "symbol": "Φ", "verifiers": [["a"], ["b"]] },
+    { "id": "alternatives", "symbol": "Ψ", "verifiers": [["a"], ["b"]] },
+    { "id": "joint", "symbol": "Ψ", "verifiers": [["a", "b"]] }
   ],
   "presets": [
-    { "id": "one-ground", "label": { "zh-TW": "單一理由", "en": "One ground" }, "grounds": ["one"], "grounded": "alternatives", "expect": { "c1": true, "c2": true, "ground": true } },
-    { "id": "two-grounds", "label": { "zh-TW": "兩項理由", "en": "Two grounds" }, "grounds": ["first", "second"], "grounded": "joint", "expect": { "c1": true, "c2": true, "ground": true } },
-    { "id": "self", "label": { "zh-TW": "立基自己", "en": "Self-grounding" }, "grounds": ["alternatives"], "grounded": "alternatives", "expect": { "c1": true, "c2": false, "ground": false } },
-    { "id": "excess", "label": { "zh-TW": "理由多出內容", "en": "Excess content" }, "grounds": ["excess"], "grounded": "single", "expect": { "c1": false, "c2": false, "ground": false } }
+    { "id": "both", "label": { "zh-TW": "兩個條件都成立", "en": "Both conditions hold" }, "grounds": ["one"], "grounded": "alternatives", "expect": { "c1": true, "c2": true, "ground": true } },
+    { "id": "fails-c1", "label": { "zh-TW": "第一個條件不成立", "en": "The first condition fails" }, "grounds": ["one"], "grounded": "joint", "expect": { "c1": false, "c2": true, "ground": false } },
+    { "id": "fails-c2", "label": { "zh-TW": "第二個條件不成立", "en": "The second condition fails" }, "grounds": ["either"], "grounded": "alternatives", "expect": { "c1": true, "c2": false, "ground": false } }
   ]
 }

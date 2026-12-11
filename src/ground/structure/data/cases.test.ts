@@ -14,7 +14,7 @@ describe('the bundled structure cases', () => {
     const r = parseStructureJson(doc)
     expect(r.ok ? [] : r.errors).toEqual([])
     if (!r.ok) return
-    if (r.doc.kind === 'truthmaker-model') expect(r.doc.presets).toHaveLength(4)
+    if (r.doc.kind === 'truthmaker-model') expect(r.doc.presets.map(p => p.id)).toEqual(['both', 'fails-c1', 'fails-c2'])
     else expect(r.doc.expect).toBeDefined()
     expect(r.doc.sources.length).toBeGreaterThan(0)
     expect(r.doc.sources.every((s) => s.pages !== undefined)).toBe(true)
@@ -39,7 +39,7 @@ describe('structure document problems', () => {
     const result = parseStructureJson(getStructureCase('truthmaker-abstract'), 'truthmaker-model')
     if (!result.ok) throw new Error('case did not load')
     result.doc.presets[0]!.expect = { c1: false, c2: false, ground: false }
-    expect(checkStructureExpectations(result.doc)).toEqual(['c1', 'c2', 'ground'].map(key => ({ preset: 'one-ground', key, expected: false, actual: true })))
+    expect(checkStructureExpectations(result.doc)).toEqual(['c1', 'c2', 'ground'].map(key => ({ preset: 'both', key, expected: false, actual: true })))
   })
 
   it('reports ambiguous definitions and unresolved truthmaker references at their paths', () => {

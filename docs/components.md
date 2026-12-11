@@ -683,7 +683,7 @@ import 'logic-atlas/ground/structure/style.css'
 
 <GroundStructureView client:visible doc={getStructureCase('dixon-s2')} />
 <ParthoodView client:visible doc={getStructureCase('parthood-mutual')} />
-<TruthmakerView client:visible doc={getStructureCase('truthmaker-abstract')} initialPreset="two-grounds" />
+<TruthmakerView client:visible doc={getStructureCase('truthmaker-abstract')} presets={false} initialPreset="fails-c1" />
 ```
 
 All three figures take `doc` (a document value or its JSON text), `locale` and `caption`, render on the
@@ -749,12 +749,12 @@ hold); a host can fail its build on it. `structureCaseIds` and `listStructureCas
   each other, so the proposal would count them as one). It also states whether P is antisymmetric,
   with the mutual pair when not, and which individuals are atoms (no part but themselves). Clicking
   two individuals picks a pair. The drawer lists each individual's parts and the lines drawn.
-- `TruthmakerView` (`doc`, `presets?`, `initialPreset?`): each atom has one dot, shared by all statements. A verifier is a loop around its atoms, so a fusion such as s₁⊔s₃ has one loop around two dots.
+- `TruthmakerView` (`doc`, `presets?`, `initialPreset?`): each atom has one unlabelled dot, shared by all statements. A verifier that fuses two atoms has one loop around both dots; two alternative verifiers have separate loops.
   The larger contours show the fusion of each statement’s verifiers: a tinted region for each ground and a dashed outline for Ψ. Equal fusions share a boundary, with both strokes visible.
   C1 holds if every fusion obtained by choosing one verifier from each ground verifies Ψ.
   C2 holds if the fusion of all verifiers of each ground is a proper part of the fusion of all verifiers of Ψ.
   Both are required for ground (Zylstra 2020, p. 330; Fine 2017, “A Theory of Truthmaker Content II”).
-  Pass `presets={false}` to hide the buttons, or an array of preset IDs to choose their order.
+  The three fixed claims in `truthmaker-abstract` are `both`, `fails-c1` and `fails-c2`. Use `presets={false}` with `initialPreset` to render one without a selector, or pass an array of preset IDs to offer a choice.
 
 ### Engine
 

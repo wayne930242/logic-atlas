@@ -2,7 +2,7 @@
 
 ## 0.31.0
 `TruthmakerView` draws exact verifiers as loops around shared atoms and each statement’s fusion as a region in `logic-atlas/ground/structure`.
-The `truthmaker-abstract` case compares one ground, joint grounds, self-grounding and excess content; each preset checks verifier inclusion and proper parthood of the fusions separately.
+The `truthmaker-abstract` case has three claims: both conditions hold, only verifier inclusion fails, or only proper parthood of the fusions fails. Each can be embedded as a fixed figure with unnamed atoms.
 The structure and case entry budgets now allow 61.3/18.5 kB and 18.0/4.25 kB (raw/gzip), respectively, for the third figure and eleventh case.
 
 ## 0.30.0

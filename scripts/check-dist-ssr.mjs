@@ -52,7 +52,7 @@ checks.push(
 const { getStructureCase } = await import('logic-atlas/ground/structure/cases')
 checks.push(
   ['logic-atlas/ground/structure', 'GroundStructureView', { doc: getStructureCase('dixon-s2') }, 'data-full-foundations="false"'],
-  ['logic-atlas/ground/structure', 'TruthmakerView', { doc: getStructureCase('truthmaker-abstract'), initialPreset: 'self' }, 'data-ground="false"'],
+  ['logic-atlas/ground/structure', 'TruthmakerView', { doc: getStructureCase('truthmaker-abstract'), presets: false, initialPreset: 'fails-c2' }, 'data-ground="false"'],
   ['logic-atlas/ground/structure', 'ParthoodView', { doc: getStructureCase('parthood-mutual') }, 'data-verdict="necessitation-conflict"'],
 )
 

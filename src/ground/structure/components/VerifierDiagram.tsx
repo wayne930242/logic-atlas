@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { TruthmakerReport } from '../engine/truthmaker.ts'
 import { atomPlane, contour } from './atom-plane.ts'
-import { extentText, stateText } from './verifier-text.ts'
+import { useStructureMessages } from '../i18n/messages.ts'
 
 type State = TruthmakerReport['groundedFusion']
 interface Layer { label: string; role: 'target' | 'ground' | 'conjunction'; ink: string; states: readonly State[] }
@@ -9,7 +9,8 @@ const palette = ['var(--ca-amber-text)', 'var(--ca-green)', 'var(--ca-slate-text
 const inkStyle = (ink: string): CSSProperties => ({ color: ink })
 
 export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: readonly string[]; report: TruthmakerReport; left: string; right: string }) {
-  const loopRadius = Math.max(22, ...atoms.map(a => stateText([a]).length * 4.8 + 5))
+  const t = useStructureMessages()
+  const loopRadius = 18
   const { points, fusionRadius, bounds } = atomPlane(atoms, loopRadius)
   const vertices = (s: State) => s.map(id => points.get(id)!)
   const target: Layer = { label: right, role: 'target', ink: 'var(--ca-slate-text)', states: r.groundedVerifiers }
@@ -22,11 +23,12 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
   const bottom = emptyRow ? emptyPoint.y + fusionRadius(1) + 12 : bounds.bottom
   const leftEdge = Math.min(bounds.left, ...fusions.map(f => (points.get(f.state[0] ?? '')?.x ?? 0) - (f.label.length + 4) * 9))
   const rightEdge = Math.max(bounds.right, ...fusions.map(f => (points.get(f.state.at(-1) ?? '')?.x ?? 0) + (f.label.length + 4) * 9))
-  const width = Math.max(280, rightEdge - leftEdge)
+  const verifierName = (layer: Layer) => t.truthmaker.verifier(layer.label.slice(1, -1))
+  const keyWidths = loops.map(l => 40 + [...verifierName(l)].reduce((w, c) => w + (c.charCodeAt(0) > 0x2fff ? 15 : 8), 0))
+  const width = Math.max(310, rightEdge - leftEdge, ...keyWidths.map(w => w + 16))
   // The key uses the same strokes as the verifier loops, including the dual reading of a shared loop.
   let keyX = 8, keyY = bottom + 8
-  const keys = loops.map(l => {
-    const w = 42 + l.label.length * 8
+  const keys = keyWidths.map(w => {
     if (keyX + w > width && keyX > 8) { keyX = 8; keyY += 24 }
     const p = { x: leftEdge + keyX, y: keyY }; keyX += w
     return p
@@ -36,20 +38,19 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
   const groundFusions = new Set(r.comparisons.map(c => c.fusion.join(',')))
   const fusionTrack = (s: State, role: Layer['role']) => fusionRadius(s.length) + (role === 'target' && groundFusions.has(s.join(',')) ? 5 : 0)
   return <svg className="ca-ground-structure ca-gs-svg ca-gs-atom-plane" role="img"
-    aria-label={[...loops.map(l => `${l.label} = ${extentText(l.states)}`), ...fusions.map(f => `⊔${f.label} = ${stateText(f.state)}`)].join('; ')}
+    aria-label={[...loops.map(verifierName), ...fusions.map(f => `⊔${f.label}`)].join('; ')}
     viewBox={`${leftEdge} ${bounds.top} ${width} ${keyY + 17 - bounds.top}`} width={width}>
-    {fusions.map((f, i) => f.state.length > 0 && <path key={i} className="ca-gs-fusion" data-fusion={f.role} data-members={f.state.join(',')}
+    {fusions.map((f, i) => f.state.length > 0 && <path key={i} className="ca-gs-fusion" data-fusion={f.role}
       style={inkStyle(f.ink)} d={contour(vertices(f.state), fusionTrack(f.state, f.role))}>
-      <title>{`⊔${f.label} = ${stateText(f.state)}`}</title>
+      <title>{`⊔${f.label}`}</title>
     </path>)}
-    {loops.map((l, i) => l.states.map(s => <path key={`${i}:${s}`} data-verifier={l.role} data-members={s.join(',')} className="ca-gs-verifier" style={inkStyle(l.ink)}
+    {loops.map((l, i) => l.states.map(s => <path key={`${i}:${s}`} data-verifier={l.role} className="ca-gs-verifier" style={inkStyle(l.ink)}
       d={contour(s.length ? vertices(s) : [emptyPoint], loopRadius + (l.role === 'ground' ? 7 : l.role === 'target' && conjunctionKeys.has(s.join(',')) ? 3.5 : 0))}
       strokeWidth="1.8">
-      <title>{`${stateText(s)} ∈ ${l.label}`}</title>
+      <title>{verifierName(l)}</title>
     </path>))}
-    {[...points].map(([atom, p]) => <g key={atom} data-atom={atom} className="ca-gs-plane-atom">
+    {[...points].map(([atom, p]) => <g key={atom} className="ca-gs-plane-atom">
       <circle cx={p.x} cy={p.y} r="3.4" className="ca-gs-dot" />
-      <text x={p.x} y={p.y+16} textAnchor="middle" className="ca-gs-name">{stateText([atom])}</text>
     </g>)}
     {emptyRow && <text x={emptyPoint.x} y={emptyPoint.y+5} textAnchor="middle" className="ca-gs-name">∅</text>}
     {fusions.map((f, i) => {
@@ -60,8 +61,8 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
         className="ca-gs-fusion-label" style={inkStyle(f.ink)}>{`⊔${f.label}${ps.length ? '' : ' = ∅'}`}</text>
     })}
     {loops.map((l, i) => <g key={i} transform={`translate(${keys[i]!.x} ${keys[i]!.y})`} style={inkStyle(l.ink)}>
-      <path className="ca-gs-verifier" data-key={l.role} d="M0,0h22" strokeWidth="2" />
-      <text className="ca-gs-name" x="27" y="5">{l.label}</text>
+      <path className="ca-gs-verifier" data-key={l.role} d="M6,-5h9a5,5 0 0 1 0,10H6a5,5 0 0 1 0,-10Z" strokeWidth="2" />
+      <text className="ca-gs-name" x="27" y="5">{verifierName(l)}</text>
     </g>)}
   </svg>
 }
