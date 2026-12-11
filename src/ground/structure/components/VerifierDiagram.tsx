@@ -75,9 +75,13 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
         <path data-verifier={l.role} className="ca-gs-verifier" style={inkStyle(l.ink)} d={d} strokeWidth="1.8" />
       </Inspectable>
     }))}
-    {[...points].filter(([atom]) => shown.has(atom)).map(([atom, p]) => <g key={atom} className="ca-gs-plane-atom">
-      <circle cx={p.x} cy={p.y} r="3.4" className="ca-gs-dot" />
-    </g>)}
+    {[...points].filter(([atom]) => shown.has(atom)).map(([atom, p]) => {
+      const owners = (whole: boolean) => loops.filter(l => l.states.some(v => v.includes(atom) && (v.length === 1) === whole)).map(l => l.label.slice(1, -1))
+      return <Inspectable key={atom} inspection={inspection} item={itemAt(`atom-${atom}`, t.truthmaker.atom(owners(true), owners(false)), [atom], 9)}>
+        <circle className="ca-gs-atom-hit" cx={p.x} cy={p.y} r="9" />
+        <g className="ca-gs-plane-atom"><circle cx={p.x} cy={p.y} r="3.4" className="ca-gs-dot" /></g>
+      </Inspectable>
+    })}
     {emptyRow && <text x={emptyPoint.x} y={emptyPoint.y+5} textAnchor="middle" className="ca-gs-name">∅</text>}
     {fusions.map((f, i) => {
       const isTarget = f.role === 'target'

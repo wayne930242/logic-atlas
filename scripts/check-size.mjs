@@ -34,8 +34,8 @@ export const BUDGETS = {
   './ground/spacetime/cases': { raw: 1_600, gzip: 920 },
   // Section IV, fetched on demand apart from the synchronous cases registry (minified): 3.1 kB raw, 1.6 kB gzip.
   './ground/cases (identity comparison)': { raw: 3_400, gzip: 1_800 },
-  // Inspectable truthmaker contours: 61,878 B raw and 18,667 B gzip. Eleven cases remain within their original budget.
-  './ground/structure': { raw: 62_000, gzip: 18_800 },
+  // Inspectable truthmaker contours and atoms: 62,673 B raw and 18,847 B gzip. Eleven cases remain within their original budget.
+  './ground/structure': { raw: 62_800, gzip: 18_900 },
   './ground/structure/cases': { raw: 18_000, gzip: 4_250 },
 }
 

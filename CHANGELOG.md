@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.31.2
+Each atom in `TruthmakerView` is inspectable like the contours: hover, focus or tap names the verifiers it is, and those it is part of (for example 「Φ₁ 的驗證者；Φ₁∧Φ₂、Ψ 的驗證者的一部分」). The structure entry budget is 62.8/18.9 kB.
+
 ## 0.31.1
 `TruthmakerView` shows only the atoms the selected claim's verifiers use; unused atoms of the case no longer appear as isolated dots.
 

@@ -110,6 +110,7 @@
 .ca-gs-inspectable[data-emphasis='active'] .ca-gs-fusion { stroke-width: 4.5; }
 .ca-gs-inspectable[data-emphasis='active'] .ca-gs-verifier { stroke-width: 3; }
 .ca-gs-loop-hit { fill: none; stroke: transparent; stroke-width: 6; }
+.ca-gs-atom-hit { fill: transparent; }
 .ca-gs-contour-tip, .ca-gs-plane-atom, .ca-gs-fusion-label { pointer-events: none; }
 .ca-gs-contour-tip rect { fill: var(--foreground); }
 .ca-gs-contour-tip text { fill: var(--background); font-size: 13px; }

@@ -35,7 +35,7 @@ describe('two grounds in the truthmaker figure', () => {
   it('names every contour on hover, focus and tap, and dims only its neighbours', () => {
     const { container, getByRole, queryByRole } = render(<TruthmakerView doc={doc} />)
     const contours = [...container.querySelectorAll('.ca-gs-inspectable')]
-    expect(contours).toHaveLength(8)
+    expect(contours).toHaveLength(11)
     for (const el of contours) {
       const name = el.getAttribute('aria-label')
       expect(el.querySelector('title')?.textContent).toBe(name)
@@ -60,6 +60,19 @@ describe('two grounds in the truthmaker figure', () => {
     fireEvent.click(getByRole('button', { name: '⊔|Ψ|：Ψ 所有驗證者的融合' }))
     fireEvent.click(getByRole('button', { name: '條件一不滿足' }))
     expect(queryByRole('tooltip')).toBeNull()
+  })
+  it('names each atom by the verifiers it is or belongs to', () => {
+    const names = (preset: string) => {
+      const { container } = render(<TruthmakerView doc={doc} presets={false} initialPreset={preset} />)
+      const atoms = [...container.querySelectorAll('.ca-gs-inspectable')].filter(el => el.querySelector('.ca-gs-atom-hit')).map(el => el.getAttribute('aria-label'))
+      cleanup()
+      return atoms
+    }
+    expect(new Set(names('fails-c1'))).toEqual(new Set([
+      'Φ₁ 的驗證者；Φ₁∧Φ₂、Ψ 的驗證者的一部分',
+      'Φ₂ 的驗證者；Φ₁∧Φ₂、Ψ 的驗證者的一部分',
+      'Ψ 的驗證者的一部分',
+    ]))
   })
   it.each(['en', 'zh-TW'] as const)('keeps a fixed embedding available, with no internal atom names even in %s SVG attributes', locale => {
     if (doc.kind !== 'truthmaker-model') throw new Error(doc.kind)
