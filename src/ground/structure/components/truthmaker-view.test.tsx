@@ -5,38 +5,32 @@ import { getStructureCase } from '../cases/index.ts'
 import { TruthmakerView } from './TruthmakerView.tsx'
 
 const doc = getStructureCase('truthmaker-abstract')
-if (doc.kind !== 'truthmaker-model') throw new Error(doc.kind)
 afterEach(cleanup)
 
-describe('verifier regions', () => {
-  it('switches claims without duplicating a shared dot or drawing extra states', () => {
+describe('truthmaker contours on a common atom plane', () => {
+  it('keeps all atoms in place while switching between containment, coincidence and excess', () => {
     const { container } = render(<TruthmakerView doc={doc} />)
-    for (const [id, relation, zones, answer] of [
-      ['one-ground', 'subset', ['both', 'right'], 'true'], ['two-grounds', 'equal', ['both'], 'true'],
-      ['self', 'equal', ['both', 'both'], 'false'], ['excess', 'disjoint', ['left', 'right'], 'false'],
+    const dots = () => [...container.querySelectorAll('[data-atom]')].map(n => [n.getAttribute('data-atom'), n.querySelector('circle')?.getAttribute('cx'), n.querySelector('circle')?.getAttribute('cy')])
+    const original = dots()
+    expect(original.map(p => p[0])).toEqual(['s1', 's2', 's3'])
+    for (const [id, grounded, grounds, conjunction, target, answer] of [
+      ['one-ground', 's1,s2', ['s1'], ['s1'], ['s1', 's2'], 'true'],
+      ['two-grounds', 's1,s3', ['s1', 's3'], ['s1,s3'], ['s1,s3'], 'true'],
+      ['self', 's1,s2', ['s1,s2'], ['s1', 's2'], ['s1', 's2'], 'false'],
+      ['excess', 's1', ['s1,s3'], ['s1,s3'], ['s1'], 'false'],
     ] as const) {
       fireEvent.click(container.querySelector(`[data-preset="${id}"]`)!)
-      expect(container.querySelector('svg')?.dataset.relation).toBe(relation)
-      expect([...container.querySelectorAll('[data-state]')].map(n => n.getAttribute('data-zone'))).toEqual(zones)
+      expect(dots()).toEqual(original)
+      expect(container.querySelector('[data-fusion="target"]')?.getAttribute('data-members')).toBe(grounded)
+      const groundCurves = [...container.querySelectorAll('[data-fusion="ground"]')]
+      expect(groundCurves.map(n => n.getAttribute('data-members'))).toEqual(grounds)
+      const curves = (role: string) => [...container.querySelectorAll(`[data-verifier="${role}"]`)]
+      expect(curves('conjunction').map(n => n.getAttribute('data-members'))).toEqual(conjunction)
+      expect(curves('target').map(n => n.getAttribute('data-members'))).toEqual(target)
       expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-ground')).toBe(answer)
+      // Coincident fusions have the same members but two separately visible ink tracks.
+      if (id === 'self') expect(groundCurves[0]?.getAttribute('d')).not.toBe(container.querySelector('[data-fusion="target"]')?.getAttribute('d'))
     }
-    expect(container.querySelector('.ca-gs-answer')?.textContent).toContain('C1: {s₁⊔s₃} ⊆ {s₁}  ✗')
-  })
-  it.each([
-    [[['s2'], ['s3']], 'overlap'], [[['s1']], 'superset'],
-  ] as const)('places dots in exactly the regions that contain them: %j', (verifiers, relation) => {
-    const local = { ...doc, statements: [{ id: 'p', symbol: 'Φ', verifiers: [['s1'], ['s2']] }, { id: 'q', symbol: 'Ψ', verifiers }],
-      presets: [{ id: 'test', label: 'test', grounds: ['p'], grounded: 'q', expect: { c1: false, c2: false, ground: false } }] }
-    const { container } = render(<TruthmakerView doc={JSON.stringify(local)} />)
-    expect(container.querySelector('svg')?.dataset.relation).toBe(relation)
-    for (const dot of container.querySelectorAll('circle')) {
-      const atom = dot.parentElement!.getAttribute('data-state')!
-      for (const [i, side] of ['left', 'right'].entries()) {
-        const rect = container.querySelector(`[data-region="${side}"] rect`)!
-        const x = Number(dot.getAttribute('cx')), y = Number(dot.getAttribute('cy'))
-        const rx = Number(rect.getAttribute('x')), ry = Number(rect.getAttribute('y'))
-        expect(x > rx && x < rx + Number(rect.getAttribute('width')) && y > ry && y < ry + Number(rect.getAttribute('height'))).toBe(local.statements[i]!.verifiers.some(s => s[0] === atom))
-      }
-    }
+    expect(container.querySelector('.ca-gs-answer')?.textContent).toContain('條件一: {s₁⊔s₃} ⊆ {s₁}  ✗')
   })
 })

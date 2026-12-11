@@ -749,8 +749,8 @@ hold); a host can fail its build on it. `structureCaseIds` and `listStructureCas
   each other, so the proposal would count them as one). It also states whether P is antisymmetric,
   with the mutual pair when not, and which individuals are atoms (no part but themselves). Clicking
   two individuals picks a pair. The drawer lists each individual's parts and the lines drawn.
-- `TruthmakerView` (`doc`, `presets?`, `initialPreset?`): an Euler diagram compares the exact verifiers of the conjunction of the grounds with those of the grounded statement Ψ.
-  A dot in both regions counts as one verifier, including when the two sets coincide.
+- `TruthmakerView` (`doc`, `presets?`, `initialPreset?`): each atom has one dot, shared by all statements. A verifier is a loop around its atoms, so a fusion such as s₁⊔s₃ has one loop around two dots.
+  The larger contours show the fusion of each statement’s verifiers: a tinted region for each ground and a dashed outline for Ψ. Equal fusions share a boundary, with both strokes visible.
   C1 holds if every fusion obtained by choosing one verifier from each ground verifies Ψ.
   C2 holds if the fusion of all verifiers of each ground is a proper part of the fusion of all verifiers of Ψ.
   Both are required for ground (Zylstra 2020, p. 330; Fine 2017, “A Theory of Truthmaker Content II”).

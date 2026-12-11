@@ -1,48 +1,67 @@
+import type { CSSProperties } from 'react'
 import type { TruthmakerReport } from '../engine/truthmaker.ts'
+import { atomPlane, contour } from './atom-plane.ts'
 import { extentText, stateText } from './verifier-text.ts'
 
-type States = TruthmakerReport['conjunction']
+type State = TruthmakerReport['groundedFusion']
+interface Layer { label: string; role: 'target' | 'ground' | 'conjunction'; ink: string; states: readonly State[] }
+const palette = ['var(--ca-amber-text)', 'var(--ca-green)', 'var(--ca-slate-text)']
+const inkStyle = (ink: string): CSSProperties => ({ color: ink })
 
-type Zone = 'left' | 'both' | 'right'
-
-/** Rounded regions span columns of verifier states. Coincident sets share one outline, not a fictitious gap. */
-export function VerifierDiagram({ report, left, right }: { report: TruthmakerReport; left: string; right: string }) {
-  const l = report.conjunction
-  const r = report.groundedVerifiers
-  // Canonical states contain only identifiers; commas cannot occur inside an identifier.
-  const keys = (xs: States) => new Set(xs.map(x => x.join(',')))
-  const lk = keys(l), rk = keys(r)
-  const groups = { left: l.filter(x => !rk.has(x.join(','))), both: l.filter(x => rk.has(x.join(','))), right: r.filter(x => !lk.has(x.join(','))) }
-  const relation = !groups.left.length ? (!groups.right.length ? 'equal' : 'subset') : !groups.right.length ? 'superset' : groups.both.length ? 'overlap' : 'disjoint'
-  const zones: Zone[] = relation === 'equal' ? ['both'] : relation === 'subset' ? ['both', 'right'] : relation === 'superset' ? ['left', 'both'] : relation === 'overlap' ? ['left', 'both', 'right'] : ['left', 'right']
-  const equalLabel = `${left} = ${right}`
-  const words = [left, right, ...(relation === 'equal' ? [equalLabel] : []), ...l.map(stateText), ...r.map(stateText)]
-  const cell = Math.max(108, ...words.map(s => 46 + s.length * 11))
-  const w = cell * zones.length + 20
-  const h = 110 + Math.max(1, ...zones.map(zone => groups[zone].length)) * 26
-  // x range is expressed in columns. The inner box is inset on all four sides.
-  const region = (from: number, to: number, labelCol: number, label: string, kind: string, inset = 0, shift = 0) => (
-    <g className="ca-gs-region" data-region={kind}>
-      <rect x={12 + from * cell + inset} y={10 + inset + shift} width={(to - from) * cell - 4 - 2 * inset} height={h - 20 - 2 * inset - shift} rx="17" />
-      <text x={10 + (labelCol + 0.5) * cell} y={34 + inset + shift} textAnchor="middle" className="ca-gs-name">{label}</text>
-    </g>
-  )
-  return (
-    <svg className="ca-ground-structure ca-gs-svg" role="img" aria-label={`${left} = ${extentText(l)}; ${right} = ${extentText(r)}`} data-relation={relation} viewBox={`0 0 ${w} ${h}`} width={w}>
-      {relation === 'equal' ? region(0, 1, 0, equalLabel, 'both') :
-        relation === 'subset' ? <>{region(0, 2, 1, right, 'right')}{region(0, 1, 0, left, 'left', 10)}</> :
-        relation === 'superset' ? <>{region(0, 2, 0, left, 'left')}{region(1, 2, 1, right, 'right', 10)}</> :
-        relation === 'overlap' ? <>{region(0, 2, 0, left, 'left')}{region(1, 3, 2, right, 'right', 0, 8)}</> :
-        <>{region(0, 1, 0, left, 'left')}{region(1, 2, 1, right, 'right')}</>}
-      {zones.map((zone, i) => groups[zone].map((s, j) => {
-        const text = stateText(s)
-        const x = 10 + (i + 0.5) * cell - text.length * 4.5
-        const y = 73 + j * 26
-        return <g key={s.join(',')} data-state={s.join(',')} data-zone={zone}>
-          <circle cx={x - 6} cy={y} r="3.6" className="ca-gs-dot" />
-          <text x={x + 3} y={y + 5} className="ca-gs-name">{text}</text>
-        </g>
-      }))}
-    </svg>
-  )
+export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: readonly string[]; report: TruthmakerReport; left: string; right: string }) {
+  const loopRadius = Math.max(22, ...atoms.map(a => stateText([a]).length * 4.8 + 5))
+  const { points, fusionRadius, bounds } = atomPlane(atoms, loopRadius)
+  const vertices = (s: State) => s.map(id => points.get(id)!)
+  const target: Layer = { label: right, role: 'target', ink: 'var(--ca-slate-text)', states: r.groundedVerifiers }
+  const grounds: Layer[] = r.comparisons.map((g, i) => ({ label: `|${g.symbol}|`, role: 'ground', ink: palette[i % palette.length]!, states: g.verifiers }))
+  const conjunction: Layer = { role: 'conjunction', label: left, ink: 'var(--foreground)', states: r.conjunction }
+  const loops = [...(grounds.length > 1 ? grounds : []), conjunction, target]
+  const fusions = [...grounds.map((g, i) => ({ ...g, state: r.comparisons[i]!.fusion })), { ...target, state: r.groundedFusion }]
+  const emptyRow = loops.some(l => l.states.some(s => !s.length)) || fusions.some(f => !f.state.length)
+  const emptyPoint = { x: (bounds.left + bounds.right) / 2, y: bounds.bottom + fusionRadius(1) }
+  const bottom = emptyRow ? emptyPoint.y + fusionRadius(1) + 12 : bounds.bottom
+  const leftEdge = Math.min(bounds.left, ...fusions.map(f => (points.get(f.state[0] ?? '')?.x ?? 0) - (f.label.length + 4) * 9))
+  const rightEdge = Math.max(bounds.right, ...fusions.map(f => (points.get(f.state.at(-1) ?? '')?.x ?? 0) + (f.label.length + 4) * 9))
+  const width = Math.max(280, rightEdge - leftEdge)
+  // The key uses the same strokes as the verifier loops, including the dual reading of a shared loop.
+  let keyX = 8, keyY = bottom + 8
+  const keys = loops.map(l => {
+    const w = 42 + l.label.length * 8
+    if (keyX + w > width && keyX > 8) { keyX = 8; keyY += 24 }
+    const p = { x: leftEdge + keyX, y: keyY }; keyX += w
+    return p
+  })
+  // Keep coincident outlines legible as parallel ink tracks on the same mathematical boundary.
+  const conjunctionKeys = new Set(r.conjunction.map(s => s.join(',')))
+  const groundFusions = new Set(r.comparisons.map(c => c.fusion.join(',')))
+  const fusionTrack = (s: State, role: Layer['role']) => fusionRadius(s.length) + (role === 'target' && groundFusions.has(s.join(',')) ? 5 : 0)
+  return <svg className="ca-ground-structure ca-gs-svg ca-gs-atom-plane" role="img"
+    aria-label={[...loops.map(l => `${l.label} = ${extentText(l.states)}`), ...fusions.map(f => `⊔${f.label} = ${stateText(f.state)}`)].join('; ')}
+    viewBox={`${leftEdge} ${bounds.top} ${width} ${keyY + 17 - bounds.top}`} width={width}>
+    {fusions.map((f, i) => f.state.length > 0 && <path key={i} className="ca-gs-fusion" data-fusion={f.role} data-members={f.state.join(',')}
+      style={inkStyle(f.ink)} d={contour(vertices(f.state), fusionTrack(f.state, f.role))}>
+      <title>{`⊔${f.label} = ${stateText(f.state)}`}</title>
+    </path>)}
+    {loops.map((l, i) => l.states.map(s => <path key={`${i}:${s}`} data-verifier={l.role} data-members={s.join(',')} className="ca-gs-verifier" style={inkStyle(l.ink)}
+      d={contour(s.length ? vertices(s) : [emptyPoint], loopRadius + (l.role === 'ground' ? 7 : l.role === 'target' && conjunctionKeys.has(s.join(',')) ? 3.5 : 0))}
+      strokeWidth="1.8">
+      <title>{`${stateText(s)} ∈ ${l.label}`}</title>
+    </path>))}
+    {[...points].map(([atom, p]) => <g key={atom} data-atom={atom} className="ca-gs-plane-atom">
+      <circle cx={p.x} cy={p.y} r="3.4" className="ca-gs-dot" />
+      <text x={p.x} y={p.y+16} textAnchor="middle" className="ca-gs-name">{stateText([atom])}</text>
+    </g>)}
+    {emptyRow && <text x={emptyPoint.x} y={emptyPoint.y+5} textAnchor="middle" className="ca-gs-name">∅</text>}
+    {fusions.map((f, i) => {
+      const isTarget = f.role === 'target'
+      const ps = vertices(f.state)
+      const p = ps.length ? ps.reduce((a, b) => (isTarget ? b.y < a.y : b.y > a.y) ? b : a) : emptyPoint
+      return <text key={i} x={p.x} y={p.y + (isTarget ? -1 : 1) * fusionTrack(f.state, f.role) + 5} textAnchor="middle" paintOrder="stroke fill"
+        className="ca-gs-fusion-label" style={inkStyle(f.ink)}>{`⊔${f.label}${ps.length ? '' : ' = ∅'}`}</text>
+    })}
+    {loops.map((l, i) => <g key={i} transform={`translate(${keys[i]!.x} ${keys[i]!.y})`} style={inkStyle(l.ink)}>
+      <path className="ca-gs-verifier" data-key={l.role} d="M0,0h22" strokeWidth="2" />
+      <text className="ca-gs-name" x="27" y="5">{l.label}</text>
+    </g>)}
+  </svg>
 }

@@ -77,18 +77,32 @@
 
 /* ---- diagrams ---- */
 
-.ca-gs-region rect {
-  fill: var(--ca-amber-fill);
-  stroke: var(--ca-amber);
-  stroke-width: 1.5;
+.ca-gs-fusion {
+  fill: color-mix(in srgb, currentColor 12%, transparent);
+  stroke: currentColor;
+  stroke-width: 3.5;
 }
-.ca-gs-region[data-region='right'] rect {
+.ca-gs-fusion[data-fusion='target'] {
   fill: none;
-  stroke: var(--foreground);
-  stroke-dasharray: 5 3;
+  stroke-width: 2;
+  stroke-dasharray: 8 5;
 }
-.ca-gs-region[data-region='both'] rect {
-  stroke: var(--foreground);
+.ca-gs-verifier {
+  fill: none;
+  stroke: currentColor;
+}
+.ca-gs-verifier:is([data-verifier='target'], [data-key='target']) {
+  stroke-dasharray: 3 3;
+  stroke-linecap: round;
+}
+.ca-gs-fusion-label {
+  font-size: 15px;
+  font-weight: 650;
+  fill: currentColor;
+  stroke: var(--background);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
 }
 .ca-gs-truthmaker .ca-gs-answer p {
   color: var(--foreground);

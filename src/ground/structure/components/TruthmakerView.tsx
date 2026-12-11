@@ -41,14 +41,14 @@ function Loaded({ doc, presets, initialPreset, analysis = true }: Omit<Truthmake
   const notes = [
     `⊔${right} = ${stateText(r.groundedFusion)}`,
     ...r.comparisons.map(c => `⊔|${c.symbol}| = ${stateText(c.fusion)}`),
-    `C1: ${extentText(r.conjunction)} ⊆ ${extentText(r.groundedVerifiers)}  ${mark(r.c1)}`,
-    `C2: ${r.comparisons.map(c => `${stateText(r.groundedFusion)} ⊐ ${stateText(c.fusion)}`).join(' ∧ ')}  ${mark(r.c2)}`,
+    `${t.truthmaker.first}: ${extentText(r.conjunction)} ⊆ ${extentText(r.groundedVerifiers)}  ${mark(r.c1)}`,
+    `${t.truthmaker.second}: ${r.comparisons.map(c => `${stateText(r.groundedFusion)} ⊐ ${stateText(c.fusion)}`).join(' ∧ ')}  ${mark(r.c2)}`,
   ]
   const mismatch = (['c1', 'c2', 'ground'] as const).some(k => preset.expect[k] !== r[k])
   return <>
     <StructureHead mode="truthmaker" title={structureText(doc.title, t.locale)} />
     <div className="ca-gs-stage" data-ground={String(r.ground)} data-c1={String(r.c1)} data-c2={String(r.c2)}>
-      <div className="ca-gs-evidence"><VerifierDiagram left={left} right={right} report={r} /></div>
+      <div className="ca-gs-evidence"><VerifierDiagram atoms={doc.atoms} left={left} right={right} report={r} /></div>
       {analysis && <Answer notes={notes}>{r.ground ? t.truthmaker.holds : t.truthmaker.fails}</Answer>}
     </div>
     {ids.length > 0 && <div className="ca-gs-toggles" role="group" aria-label={t.presetsHeading}>

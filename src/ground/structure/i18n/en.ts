@@ -16,7 +16,7 @@ export const STRUCTURE_EN: StructureMessages = {
   list: (xs: readonly string[]) => xs.join(', '),
   none: 'none',
   modes: { grounding: 'Grounding structure', parthood: 'Parthood model', truthmaker: 'Truthmaker model' },
-  truthmaker: { holds: 'Ground', fails: 'Not ground' },
+  truthmaker: { first: 'Condition 1', second: 'Condition 2', holds: 'Ground', fails: 'Not ground' },
   grounding: {
     figure: (n: number) => `Grounding structure, ${n} nodes`,
     holds: 'Fundamental nodes alone fully ground every non-fundamental node.',
