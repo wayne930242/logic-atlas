@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { getStructureCase } from '../cases/index.ts'
 import { TruthmakerView } from './TruthmakerView.tsx'
@@ -7,29 +7,67 @@ import { TruthmakerView } from './TruthmakerView.tsx'
 const doc = getStructureCase('truthmaker-abstract')
 afterEach(cleanup)
 
-describe('fixed truthmaker figures', () => {
-  it.each([
-    ['both', 1, 2, true, true], ['fails-c1', 1, 1, false, true], ['fails-c2', 2, 2, true, false],
-  ] as const)('%s: unnamed atoms, separate verifier loops and fusion contours', (id, phi, psi, c1, c2) => {
-    const { container } = render(<TruthmakerView doc={doc} initialPreset={id} presets={false} />)
-    expect(container.querySelector('[data-preset], [role="alert"]')).toBeNull()
-    expect(container.querySelectorAll('.ca-gs-plane-atom circle')).toHaveLength(2)
-    expect(container.querySelectorAll('.ca-gs-plane-atom text')).toHaveLength(0)
-    expect(container.querySelectorAll('[data-verifier="conjunction"]')).toHaveLength(phi)
-    expect(container.querySelectorAll('[data-verifier="target"]')).toHaveLength(psi)
-    expect(container.querySelectorAll('[data-fusion]')).toHaveLength(2)
-    expect(container.textContent).toContain(`第一個條件：|Φ| ⊆ |Ψ|  ${c1 ? '✓' : '✗'}`)
-    expect(container.textContent).toContain(`第二個條件：⊔|Ψ| ⊐ ⊔|Φ|  ${c2 ? '✓' : '✗'}`)
-    expect(container.textContent).toContain('Φ 的驗證者')
-    expect(container.textContent).toContain('Ψ 的驗證者')
-    expect(container.textContent).not.toContain('Fine')
+describe('two grounds in the truthmaker figure', () => {
+  it('switches between the three claims and shows the condition on each ground separately', () => {
+    const { container, getByRole } = render(<TruthmakerView doc={doc} />)
+    for (const [name, targetLoops, c1, proper, ground] of [
+      ['Fine 的理論', 2, true, [true, true], true],
+      ['條件一不滿足', 1, false, [true, true], false],
+      ['條件二不滿足', 2, true, [true, false], false],
+    ] as const) {
+      const button = getByRole('button', { name })
+      fireEvent.click(button)
+      expect(button.getAttribute('aria-pressed')).toBe('true')
+      expect(container.querySelectorAll('.ca-gs-plane-atom circle')).toHaveLength(3)
+      expect(container.querySelectorAll('[data-verifier="conjunction"]')).toHaveLength(1)
+      expect(container.querySelectorAll('[data-verifier="target"]')).toHaveLength(targetLoops)
+      expect(container.querySelectorAll('[data-fusion="ground"]')).toHaveLength(2)
+      expect(container.querySelectorAll('[data-fusion="target"]')).toHaveLength(1)
+      expect(container.querySelector('.ca-gs-answer')?.textContent).toContain(ground ? '立基成立' : '立基不成立')
+      expect([...container.querySelectorAll('.ca-gs-answer p')].map(n => n.textContent)).toEqual([
+        `第一個條件：|Φ₁∧Φ₂| ⊆ |Ψ|  ${c1 ? '✓' : '✗'}`,
+        ...['Φ₁', 'Φ₂'].map((symbol, i) => `第二個條件：⊔|Ψ| ⊐ ⊔|${symbol}|  ${proper[i] ? '✓' : '✗'}`),
+      ])
+      expect(container.textContent).toContain('Φ₁∧Φ₂ 的驗證者')
+      expect(container.textContent).toContain('Ψ 的驗證者')
+    }
   })
-  it.each(['en', 'zh-TW'] as const)('never prints internal atom ids, even in %s SVG attributes and accessible names', locale => {
+  it('names every contour on hover, focus and tap, and dims only its neighbours', () => {
+    const { container, getByRole, queryByRole } = render(<TruthmakerView doc={doc} />)
+    const contours = [...container.querySelectorAll('.ca-gs-inspectable')]
+    expect(contours).toHaveLength(8)
+    for (const el of contours) {
+      const name = el.getAttribute('aria-label')
+      expect(el.querySelector('title')?.textContent).toBe(name)
+      expect(el.getAttribute('tabindex')).toBe('0')
+      fireEvent.pointerEnter(el, { pointerType: 'mouse' })
+      expect(getByRole('tooltip').textContent).toBe(name)
+      expect(el.getAttribute('aria-describedby')).toBe(getByRole('tooltip').id)
+      expect(container.querySelectorAll('[data-emphasis="dim"]')).toHaveLength(contours.length-1)
+      fireEvent.pointerLeave(el)
+      expect(queryByRole('tooltip')).toBeNull()
+      fireEvent.focus(el)
+      expect(getByRole('tooltip').textContent).toBe(name)
+      fireEvent.keyDown(el, { key: 'Escape' })
+      expect(queryByRole('tooltip')).toBeNull()
+      fireEvent.click(el)
+      fireEvent.pointerLeave(el)
+      expect(el.getAttribute('aria-pressed')).toBe('true')
+      expect(getByRole('tooltip').textContent).toBe(name)
+      fireEvent.click(el)
+      expect(queryByRole('tooltip')).toBeNull()
+    }
+    fireEvent.click(getByRole('button', { name: '⊔|Ψ|：Ψ 所有驗證者的融合' }))
+    fireEvent.click(getByRole('button', { name: '條件一不滿足' }))
+    expect(queryByRole('tooltip')).toBeNull()
+  })
+  it.each(['en', 'zh-TW'] as const)('keeps a fixed embedding available, with no internal atom names even in %s SVG attributes', locale => {
     if (doc.kind !== 'truthmaker-model') throw new Error(doc.kind)
     const renamed = { ...doc, atoms: doc.atoms.map(a => `hidden_${a}`), statements: doc.statements.map(s => ({ ...s, verifiers: s.verifiers.map(v => v.map(a => `hidden_${a}`)) })) }
-    const { container } = render(<TruthmakerView doc={renamed} presets={false} locale={locale} />)
+    const { container } = render(<TruthmakerView doc={renamed} presets={false} initialPreset="fails-c2" locale={locale} />)
     expect(container.innerHTML).not.toMatch(/hidden_|s[₁₂₃]/)
-    expect(container.querySelector('[role="alert"]')).toBeNull()
-    if (locale === 'en') expect(container.textContent).toContain('verifier of Φ')
+    expect(container.querySelector('[role="alert"], [data-preset], .ca-gs-plane-atom text')).toBeNull()
+    expect(container.querySelector('.ca-gs-stage')?.getAttribute('data-ground')).toBe('false')
+    if (locale === 'en') expect(container.textContent).toContain('verifier of Φ₁∧Φ₂')
   })
 })

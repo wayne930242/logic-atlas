@@ -6,16 +6,18 @@
     { "cite": "Justin Zylstra, ‘Essence’, in The Routledge Handbook of Metaphysical Grounding (2020)", "pages": "330" },
     { "cite": "Kit Fine, ‘A Theory of Truthmaker Content II: Subject-matter, Common Content, Remainder and Ground’, Journal of Philosophical Logic 46 (2017)", "pages": "675–702" }
   ],
-  "atoms": ["a", "b"],
+  "atoms": ["a", "b", "c"],
   "statements": [
-    { "id": "one", "symbol": "Φ", "verifiers": [["a"]] },
-    { "id": "either", "symbol": "Φ", "verifiers": [["a"], ["b"]] },
-    { "id": "alternatives", "symbol": "Ψ", "verifiers": [["a"], ["b"]] },
-    { "id": "joint", "symbol": "Ψ", "verifiers": [["a", "b"]] }
+    { "id": "first", "symbol": "Φ₁", "verifiers": [["a"]] },
+    { "id": "second", "symbol": "Φ₂", "verifiers": [["b"]] },
+    { "id": "separate", "symbol": "Ψ", "verifiers": [["a", "b"], ["c"]] },
+    { "id": "triple", "symbol": "Ψ", "verifiers": [["a", "b", "c"]] },
+    { "id": "pair", "symbol": "Φ₂", "verifiers": [["a", "c"]] },
+    { "id": "equalFusion", "symbol": "Ψ", "verifiers": [["a", "c"], ["c"]] }
   ],
   "presets": [
-    { "id": "both", "label": { "zh-TW": "兩個條件都成立", "en": "Both conditions hold" }, "grounds": ["one"], "grounded": "alternatives", "expect": { "c1": true, "c2": true, "ground": true } },
-    { "id": "fails-c1", "label": { "zh-TW": "第一個條件不成立", "en": "The first condition fails" }, "grounds": ["one"], "grounded": "joint", "expect": { "c1": false, "c2": true, "ground": false } },
-    { "id": "fails-c2", "label": { "zh-TW": "第二個條件不成立", "en": "The second condition fails" }, "grounds": ["either"], "grounded": "alternatives", "expect": { "c1": true, "c2": false, "ground": false } }
+    { "id": "fine", "label": { "zh-TW": "Fine 的理論", "en": "Fine’s theory" }, "grounds": ["first", "second"], "grounded": "separate", "expect": { "c1": true, "c2": true, "ground": true } },
+    { "id": "fails-c1", "label": { "zh-TW": "條件一不滿足", "en": "Condition 1 fails" }, "grounds": ["first", "second"], "grounded": "triple", "expect": { "c1": false, "c2": true, "ground": false } },
+    { "id": "fails-c2", "label": { "zh-TW": "條件二不滿足", "en": "Condition 2 fails" }, "grounds": ["first", "pair"], "grounded": "equalFusion", "expect": { "c1": true, "c2": false, "ground": false } }
   ]
 }

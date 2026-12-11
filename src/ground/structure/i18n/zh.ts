@@ -32,7 +32,7 @@ export const STRUCTURE_ZH = {
   list: (xs: readonly string[]) => xs.join('、'),
   none: '沒有',
   modes: { grounding: '立基結構', parthood: '部分關係模型', truthmaker: '真值製造者模型' },
-  truthmaker: { first: '第一個條件：', second: '第二個條件：', verifier: (symbol: string) => `${symbol} 的驗證者`, holds: '立基成立', fails: '立基不成立' },
+  truthmaker: { first: '第一個條件：', second: '第二個條件：', verifier: (symbol: string) => `${symbol} 的驗證者`, fusion: (symbol: string) => `⊔|${symbol}|：${symbol} 所有驗證者的融合`, holds: '立基成立', fails: '立基不成立' },
   grounding: {
     figure: (n: number) => `立基結構，${n} 個節點`,
     holds: '每個非基礎節點都有一組只含基礎節點的完整立基。',

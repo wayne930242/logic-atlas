@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { TruthmakerReport } from '../engine/truthmaker.ts'
+import { ContourTooltip, Inspectable } from './ContourInspection.tsx'
+import { useContourInspection } from './use-contour-inspection.ts'
 import { atomPlane, contour } from './atom-plane.ts'
 import { useStructureMessages } from '../i18n/messages.ts'
 
@@ -10,6 +12,7 @@ const inkStyle = (ink: string): CSSProperties => ({ color: ink })
 
 export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: readonly string[]; report: TruthmakerReport; left: string; right: string }) {
   const t = useStructureMessages()
+  const inspection = useContourInspection()
   const loopRadius = 18
   const { points, fusionRadius, bounds } = atomPlane(atoms, loopRadius)
   const vertices = (s: State) => s.map(id => points.get(id)!)
@@ -37,18 +40,38 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
   const conjunctionKeys = new Set(r.conjunction.map(s => s.join(',')))
   const groundFusions = new Set(r.comparisons.map(c => c.fusion.join(',')))
   const fusionTrack = (s: State, role: Layer['role']) => fusionRadius(s.length) + (role === 'target' && groundFusions.has(s.join(',')) ? 5 : 0)
-  return <svg className="ca-ground-structure ca-gs-svg ca-gs-atom-plane" role="img"
+  const fusionOutline = (state: State, role: Layer['role']) => {
+    const radius = fusionTrack(state, role)
+    const inside = (v: State) => v.every(a => state.includes(a))
+    const verifiers = loops.flatMap(l => l.states).filter(inside)
+    // Stop the waist before the widest enclosed verifier or proper subregion. Equal
+    // fusions use the same contributing verifiers, even when their statements differ.
+    const nested = fusions.filter(f => f.state.length < state.length && inside(f.state))
+    const inset = Math.max(0, fusionRadius(state.length) - 4 - Math.max(loopRadius + 7, ...nested.map(f => fusionTrack(f.state, f.role))))
+    const spans = state.map((a, i) => verifiers.some(v => v.includes(a) && v.includes(state[(i+1) % state.length]!)) ? 0 : inset)
+    return contour(vertices(state), radius, spans)
+  }
+  const itemAt = (id: string, name: string, s: State, radius: number) => {
+    const ps = s.length ? vertices(s) : [emptyPoint]
+    return { id, name, x: ps.reduce((sum, p) => sum+p.x, 0) / ps.length, top: Math.min(...ps.map(p => p.y))-radius, bottom: Math.max(...ps.map(p => p.y))+radius }
+  }
+  return <svg className="ca-ground-structure ca-gs-svg ca-gs-atom-plane" role="group"
+    onPointerDown={e => { if (!(e.target as Element).closest('.ca-gs-inspectable')) inspection.clear() }}
     aria-label={[...loops.map(verifierName), ...fusions.map(f => `⊔${f.label}`)].join('; ')}
     viewBox={`${leftEdge} ${bounds.top} ${width} ${keyY + 17 - bounds.top}`} width={width}>
-    {fusions.map((f, i) => f.state.length > 0 && <path key={i} className="ca-gs-fusion" data-fusion={f.role}
-      style={inkStyle(f.ink)} d={contour(vertices(f.state), fusionTrack(f.state, f.role))}>
-      <title>{`⊔${f.label}`}</title>
-    </path>)}
-    {loops.map((l, i) => l.states.map(s => <path key={`${i}:${s}`} data-verifier={l.role} className="ca-gs-verifier" style={inkStyle(l.ink)}
-      d={contour(s.length ? vertices(s) : [emptyPoint], loopRadius + (l.role === 'ground' ? 7 : l.role === 'target' && conjunctionKeys.has(s.join(',')) ? 3.5 : 0))}
-      strokeWidth="1.8">
-      <title>{verifierName(l)}</title>
-    </path>))}
+    {/* Paint larger regions first so each smaller interior is a pointer target too. */}
+    {fusions.map((f, i) => ({ f, i })).sort((a, b) => fusionTrack(b.f.state, b.f.role) - fusionTrack(a.f.state, a.f.role)).map(({ f, i }) => f.state.length > 0 &&
+      <Inspectable key={i} inspection={inspection} item={itemAt(`fusion-${i}`, t.truthmaker.fusion(f.label.slice(1,-1)), f.state, fusionTrack(f.state, f.role))}>
+        <path className="ca-gs-fusion" data-fusion={f.role} style={inkStyle(f.ink)} d={fusionOutline(f.state, f.role)} />
+      </Inspectable>)}
+    {loops.map((l, i) => l.states.map((s, j) => {
+      const radius = loopRadius + (l.role === 'ground' ? 7 : l.role === 'target' && conjunctionKeys.has(s.join(',')) ? 3.5 : 0)
+      const d = contour(s.length ? vertices(s) : [emptyPoint], radius)
+      return <Inspectable key={`${i}:${j}`} inspection={inspection} item={itemAt(`loop-${i}-${j}`, verifierName(l), s, radius)}>
+        <path className="ca-gs-loop-hit" d={d} />
+        <path data-verifier={l.role} className="ca-gs-verifier" style={inkStyle(l.ink)} d={d} strokeWidth="1.8" />
+      </Inspectable>
+    }))}
     {[...points].map(([atom, p]) => <g key={atom} className="ca-gs-plane-atom">
       <circle cx={p.x} cy={p.y} r="3.4" className="ca-gs-dot" />
     </g>)}
@@ -58,11 +81,12 @@ export function VerifierDiagram({ atoms, report: r, left, right }: { atoms: read
       const ps = vertices(f.state)
       const p = ps.length ? ps.reduce((a, b) => (isTarget ? b.y < a.y : b.y > a.y) ? b : a) : emptyPoint
       return <text key={i} x={p.x} y={p.y + (isTarget ? -1 : 1) * fusionTrack(f.state, f.role) + 5} textAnchor="middle" paintOrder="stroke fill"
-        className="ca-gs-fusion-label" style={inkStyle(f.ink)}>{`⊔${f.label}${ps.length ? '' : ' = ∅'}`}</text>
+        className="ca-gs-fusion-label" data-muted={inspection.selected && inspection.selected.id !== `fusion-${i}` ? true : undefined} style={inkStyle(f.ink)}>{`⊔${f.label}${ps.length ? '' : ' = ∅'}`}</text>
     })}
     {loops.map((l, i) => <g key={i} transform={`translate(${keys[i]!.x} ${keys[i]!.y})`} style={inkStyle(l.ink)}>
       <path className="ca-gs-verifier" data-key={l.role} d="M6,-5h9a5,5 0 0 1 0,10H6a5,5 0 0 1 0,-10Z" strokeWidth="2" />
       <text className="ca-gs-name" x="27" y="5">{verifierName(l)}</text>
     </g>)}
+    {inspection.selected && <ContourTooltip item={inspection.selected} id={inspection.tooltipId} left={leftEdge} width={width} top={bounds.top} bottom={bottom+4} />}
   </svg>
 }

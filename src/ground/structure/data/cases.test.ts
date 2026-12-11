@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { getStructureCase, structureCaseIds } from '../cases/index.ts'
 import { checkStructureExpectations, parseStructureJson } from './load.ts'
+import { analyzeTruthmaker } from '../engine/truthmaker.ts'
 import { structureProblemText } from './problems.ts'
 
 describe('the bundled structure cases', () => {
@@ -14,13 +15,27 @@ describe('the bundled structure cases', () => {
     const r = parseStructureJson(doc)
     expect(r.ok ? [] : r.errors).toEqual([])
     if (!r.ok) return
-    if (r.doc.kind === 'truthmaker-model') expect(r.doc.presets.map(p => p.id)).toEqual(['both', 'fails-c1', 'fails-c2'])
+    if (r.doc.kind === 'truthmaker-model') expect(r.doc.presets.map(p => p.id)).toEqual(['fine', 'fails-c1', 'fails-c2'])
     else expect(r.doc.expect).toBeDefined()
     expect(r.doc.sources.length).toBeGreaterThan(0)
     expect(r.doc.sources.every((s) => s.pages !== undefined)).toBe(true)
     expect(checkStructureExpectations(r.doc)).toEqual([])
     // The same text as JSON reads the same.
     expect(parseStructureJson(JSON.stringify(doc)).ok).toBe(true)
+  })
+
+  it('fuses verifiers from both grounds and compares each ground to the union of the target verifiers', () => {
+    const parsed = parseStructureJson(getStructureCase('truthmaker-abstract'), 'truthmaker-model')
+    if (!parsed.ok) throw new Error('invalid truthmaker case')
+    const actual = parsed.doc.presets.map(p => {
+      const r = analyzeTruthmaker(parsed.doc, p)
+      return [p.id, r.conjunction, r.groundedFusion, r.comparisons.map(g => [g.fusion, g.proper]), r.c1, r.ground]
+    })
+    expect(actual).toEqual([
+      ['fine', [['a','b']], ['a','b','c'], [[['a'], true], [['b'], true]], true, true],
+      ['fails-c1', [['a','b']], ['a','b','c'], [[['a'], true], [['b'], true]], false, false],
+      ['fails-c2', [['a','c']], ['a','c'], [[['a'], true], [['a','c'], false]], true, false],
+    ])
   })
 
   it('report an expectation the engine does not meet', () => {
@@ -39,7 +54,7 @@ describe('structure document problems', () => {
     const result = parseStructureJson(getStructureCase('truthmaker-abstract'), 'truthmaker-model')
     if (!result.ok) throw new Error('case did not load')
     result.doc.presets[0]!.expect = { c1: false, c2: false, ground: false }
-    expect(checkStructureExpectations(result.doc)).toEqual(['c1', 'c2', 'ground'].map(key => ({ preset: 'both', key, expected: false, actual: true })))
+    expect(checkStructureExpectations(result.doc)).toEqual(['c1', 'c2', 'ground'].map(key => ({ preset: 'fine', key, expected: false, actual: true })))
   })
 
   it('reports ambiguous definitions and unresolved truthmaker references at their paths', () => {

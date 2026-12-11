@@ -51,11 +51,9 @@ export function GroundStructureDemo({ locale }: { readonly locale: Locale }) {
           </section>
         ))}
       <h2>{d.truthmaker}</h2>
-      {cases.filter(doc => doc.kind === 'truthmaker-model').flatMap(doc => doc.presets.map(p => (
-        <section key={`${doc.id}:${p.id}`} data-claim={p.id}>
-          <TruthmakerView doc={doc} presets={false} initialPreset={p.id} />
-        </section>
-      )))}
+      {cases.filter(doc => doc.kind === 'truthmaker-model').map(doc => (
+        <section key={doc.id}><TruthmakerView doc={doc} /></section>
+      ))}
     </div>
   )
 }

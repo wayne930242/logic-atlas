@@ -683,7 +683,7 @@ import 'logic-atlas/ground/structure/style.css'
 
 <GroundStructureView client:visible doc={getStructureCase('dixon-s2')} />
 <ParthoodView client:visible doc={getStructureCase('parthood-mutual')} />
-<TruthmakerView client:visible doc={getStructureCase('truthmaker-abstract')} presets={false} initialPreset="fails-c1" />
+<TruthmakerView client:visible doc={getStructureCase('truthmaker-abstract')} initialPreset="fine" />
 ```
 
 All three figures take `doc` (a document value or its JSON text), `locale` and `caption`, render on the
@@ -751,10 +751,11 @@ hold); a host can fail its build on it. `structureCaseIds` and `listStructureCas
   two individuals picks a pair. The drawer lists each individual's parts and the lines drawn.
 - `TruthmakerView` (`doc`, `presets?`, `initialPreset?`): each atom has one unlabelled dot, shared by all statements. A verifier that fuses two atoms has one loop around both dots; two alternative verifiers have separate loops.
   The larger contours show the fusion of each statement’s verifiers: a tinted region for each ground and a dashed outline for Ψ. Equal fusions share a boundary, with both strokes visible.
+  Hover over a loop or region, focus it with Tab, or tap it to see its name and dim the other contours. A second tap or Escape dismisses the name.
   C1 holds if every fusion obtained by choosing one verifier from each ground verifies Ψ.
   C2 holds if the fusion of all verifiers of each ground is a proper part of the fusion of all verifiers of Ψ.
   Both are required for ground (Zylstra 2020, p. 330; Fine 2017, “A Theory of Truthmaker Content II”).
-  The three fixed claims in `truthmaker-abstract` are `both`, `fails-c1` and `fails-c2`. Use `presets={false}` with `initialPreset` to render one without a selector, or pass an array of preset IDs to offer a choice.
+  `truthmaker-abstract` has three selectable claims: `fine`, `fails-c1` and `fails-c2`. Each has two grounds; the diagram marks the conjunction’s verifier and the verdict panel checks the second condition on each ground separately. Use `presets={false}` with `initialPreset` to render one without a selector.
 
 ### Engine
 

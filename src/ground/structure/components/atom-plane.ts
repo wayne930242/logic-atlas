@@ -21,9 +21,11 @@ export function atomPlane(atoms: readonly string[], loopRadius: number) {
 }
 
 /** Boundary of conv(vertices) + a disc. Two vertices make a capsule; one makes a circle.
+ * For fusion regions an unsupported span between separate verifiers can bow inward by
+ * `inset[i]`; the rounded boundary still hugs both end atoms. Verifier loops use straight spans.
  * The input inherits the clockwise order of the plane. The empty state has no atom hull.
  */
-export function contour(vertices: readonly Point[], r: number): string {
+export function contour(vertices: readonly Point[], r: number, inset: readonly number[] = []): string {
   const first = vertices[0]
   if (!first) return ''
   if (vertices.length === 1) return `M${first.x-r},${first.y}a${r},${r} 0 1 1 ${2*r},0a${r},${r} 0 1 1 ${-2*r},0Z`
@@ -35,6 +37,9 @@ export function contour(vertices: readonly Point[], r: number): string {
   })
   return vertices.map((p, i) => {
     const a = normals[(i+vertices.length-1) % vertices.length]!, b = normals[i]!
-    return `${i ? 'L' : 'M'}${xy(p.x+a.x, p.y+a.y)}A${r},${r} 0 0 1 ${xy(p.x+b.x, p.y+b.y)}`
+    const arc = `${i ? '' : `M${xy(p.x+a.x, p.y+a.y)}`}A${r},${r} 0 0 1 ${xy(p.x+b.x, p.y+b.y)}`
+    const q = vertices[(i+1) % vertices.length]!, sag = inset[i] ?? 0
+    const at = (t: number, offset: number) => xy(p.x + t*(q.x-p.x) + b.x*(1-offset/r), p.y + t*(q.y-p.y) + b.y*(1-offset/r))
+    return arc + (sag === 0 ? `L${at(1,0)}` : `C${at(.2,0)} ${at(.25,sag)} ${at(.5,sag)}S${at(.8,0)} ${at(1,0)}`)
   }).join('') + 'Z'
 }

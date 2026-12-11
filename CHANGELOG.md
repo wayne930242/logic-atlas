@@ -2,8 +2,8 @@
 
 ## 0.31.0
 `TruthmakerView` draws exact verifiers as loops around shared atoms and each statement’s fusion as a region in `logic-atlas/ground/structure`.
-The `truthmaker-abstract` case has three claims: both conditions hold, only verifier inclusion fails, or only proper parthood of the fusions fails. Each can be embedded as a fixed figure with unnamed atoms.
-The structure and case entry budgets now allow 61.3/18.5 kB and 18.0/4.25 kB (raw/gzip), respectively, for the third figure and eleventh case.
+The `truthmaker-abstract` case compares two grounds with Ψ in three selectable claims. It shows the conjunction’s verifier loop and checks proper parthood for each ground separately: in the third claim only the second ground fails that check.
+The structure entry, including pointer and keyboard inspection of individual contours, measures 61.9 kB raw and 18.7 kB gzip (budgets: 62.0/18.8 kB). The case entry budgets are 18.0/4.25 kB.
 
 ## 0.30.0
 A tenth case in `logic-atlas/ground/structure/cases`, `bevan-fusion`, draws Bevan's infinitely descending chain of fusions (2025, §3, pp. 11–12) in his notation: each f(n) is the fusion of x_n and f(n+1), laid out like `parthood-atoms` (Varzi, Fig. 6). The `./ground/structure/cases` budget rises to 15.8 kB raw, 3.65 kB gzip (measured 14.3 kB, 3.3 kB).

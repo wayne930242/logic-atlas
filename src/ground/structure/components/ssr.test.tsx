@@ -8,7 +8,7 @@ import { getStructureCase } from '../cases/index.ts'
 const FIGURES = [
   ['GroundStructureView', { doc: getStructureCase('dixon-s2') }, 'data-full-foundations="false"'],
   ['GroundStructureView', { doc: getStructureCase('bevan-h') }, 'data-order="R2"'],
-  ['TruthmakerView', { doc: getStructureCase('truthmaker-abstract'), presets: false, initialPreset: 'both' }, 'data-ground="true" data-c1="true" data-c2="true"'],
+  ['TruthmakerView', { doc: getStructureCase('truthmaker-abstract'), initialPreset: 'fine' }, 'data-ground="true" data-c1="true" data-c2="true"'],
   ['ParthoodView', { doc: getStructureCase('parthood-mutual') }, 'data-verdict="necessitation-conflict"'],
 ] as const
 

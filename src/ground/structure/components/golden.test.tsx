@@ -16,7 +16,7 @@ for (const doc of listStructureCases()) {
     continue
   }
   if (doc.kind === 'truthmaker-model') {
-    for (const p of doc.presets) subjects.TruthmakerView![`${doc.id}:${p.id}`] = () => <TruthmakerView doc={doc} presets={false} initialPreset={p.id} />
+    for (const p of doc.presets) subjects.TruthmakerView![`${doc.id}:${p.id}`] = () => <TruthmakerView doc={doc} initialPreset={p.id} />
     continue
   }
   for (const p of doc.presets ?? []) (subjects.ParthoodView as Record<string, () => ReactNode>)[`${doc.id}:${p.id}`] = () => <ParthoodView doc={doc} initialPreset={p.id} />

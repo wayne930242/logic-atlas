@@ -83,7 +83,7 @@
   stroke-width: 3.5;
 }
 .ca-gs-fusion[data-fusion='target'] {
-  fill: none;
+  fill: transparent;
   stroke-width: 2;
   stroke-dasharray: 8 5;
 }
@@ -104,6 +104,15 @@
   stroke-linejoin: round;
   paint-order: stroke fill;
 }
+.ca-gs-inspectable { cursor: pointer; outline: none; }
+.ca-gs-inspectable[data-emphasis='dim'],
+.ca-gs-fusion-label[data-muted] { opacity: .23; }
+.ca-gs-inspectable[data-emphasis='active'] .ca-gs-fusion { stroke-width: 4.5; }
+.ca-gs-inspectable[data-emphasis='active'] .ca-gs-verifier { stroke-width: 3; }
+.ca-gs-loop-hit { fill: none; stroke: transparent; stroke-width: 6; }
+.ca-gs-contour-tip, .ca-gs-plane-atom, .ca-gs-fusion-label { pointer-events: none; }
+.ca-gs-contour-tip rect { fill: var(--foreground); }
+.ca-gs-contour-tip text { fill: var(--background); font-size: 13px; }
 .ca-gs-truthmaker .ca-gs-answer p {
   color: var(--foreground);
   overflow-wrap: anywhere;
